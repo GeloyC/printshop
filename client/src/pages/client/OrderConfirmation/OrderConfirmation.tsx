@@ -19,8 +19,9 @@ function OrderConfirmation () {
     const { orders } = location.state || {};
 
     const totalAmountToPay = orders.reduce((acc: any, file: fileItem) =>
-        acc + file.total_price, 0
+        acc + Number(file.total_price), 0
     );
+
 
     return (
         <div className='fade-up flex flex-1 flex-col items-center w-full h-full'>

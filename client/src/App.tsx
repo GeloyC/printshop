@@ -13,6 +13,7 @@ import OrderConfirmation from './pages/client/OrderConfirmation/OrderConfirmatio
 import Orders from './pages/client/Orders/Orders'
 import OrdersAdmin from './pages/admin/Orders/OrdersAdmin'
 import OrderDetail from './pages/admin/Orders/OrderDetail'
+import OrderItemDetail from './pages/client/OrderItemDetail/OrderItemDetail'
 
 const router = createBrowserRouter([
     {
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
             { path: '/cart', element: <Cart /> },
             { path: '/order-confirmation', element: <OrderConfirmation /> },
             { path: '/order', element: <Orders /> },
+            { path: '/order/:reference_number', element: <OrderItemDetail /> }
         ],
     },
     {

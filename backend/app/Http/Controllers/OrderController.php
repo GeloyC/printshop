@@ -155,13 +155,13 @@ class OrderController extends Controller
     }
 
 
-    public function getOrderItemData (String $item_id) {
+    public function getOrderItemData (String $reference_number) {
         $userId = auth()->id();
 
         $validator = Validator::make(
-            ['id' => $item_id],
+            ['reference_number' => $reference_number],
             [
-                'id' => ['required', 'uuid', 'exists:order_items,id'],
+                'reference_number' => ['required', 'string', 'exists:orders,reference_number'],
             ]
         );
 
@@ -170,6 +170,7 @@ class OrderController extends Controller
                 o.id,
                 o.reference_number,
                 o.status,
+                o.rfp_proof_image_url,
                 o.created_at,
                 o.updated_at,
 
@@ -220,14 +221,14 @@ class OrderController extends Controller
 
             WHERE
                 o.user_id = ?
-                AND o.id = ?    
+                AND o.reference_number = ?    
 
             GROUP BY
                 o.id,
                 u.name,
                 u.id;
         ", 
-        [$userId, $item_id]);
+        [$userId, $reference_number]);
 
         return response()->json($orderItem[0] ?? null);
     }
@@ -429,4 +430,59 @@ class OrderController extends Controller
             ]
         );
     }   
+
+
+    public function cancelOrder (String $reference_number) {
+        $userId = auth()->id();
+        
+        $orderItems = DB::transaction(function () use ($reference_number, $userId) {
+            
+            $order = Order::query()
+                ->select('id')
+                ->where('reference_number', $reference_number)
+                ->where('user_id', $userId)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $order->update(['status' => 'Cancelled']);
+
+            return OrderItem::query()
+                ->where('order_id', $order->id)
+                ->get(['id', 'file_url']);
+        });
+
+        $disk = Storage::disk('r2');
+
+        foreach ($orderItems as $item) {
+            if (!$item->file_url) {
+                continue;
+            }
+
+            try {   
+                $deleted = $disk->delete($item->file_url);
+
+                if ($deleted) {
+                    OrderItem::query()
+                        ->where('id', $item->id)
+                        ->where('file_url', $item->file_url)
+                        ->update(['file_url' => null]);
+                } else {
+                    Log::warning('Failed to delete cancelled order item file.', [
+                        'order_item_id' => $item->id,
+                        'file_url' => $item->file_url
+                    ]);
+                }
+            } catch (\Throwable $e) {
+                Log::error('R2 cleanup failed for cancelled order item.', [
+                    'order_item_id' => $item->id,
+                    'file_url' => $item->file_url,
+                    'error' => $e->getMessage()
+                ]);
+            }
+        }
+
+        return response()->json([
+            'message' => 'order cancelled successfully'
+        ]);
+    }
 }

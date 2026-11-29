@@ -165,44 +165,36 @@ function OrderDetail () {
                     <div className="flex flex-1 flex-col w-full h-full gap-[0.5rem]">
                         <span className="text-sm text-[#292929] font-bold">File/s</span>
 
-                        <div className="flex w-full">
-                            <div className="flex flex-col gap-[1.5rem] w-full h-fit ">
+                        <div className="flex flex-col w-full bg-[#fafafa] rounded-[5px] border border-[#292929]/15 overflow-hidden">
+                            <div className="grid grid-cols-[50%_10%_10%_10%_10%_10%] w-full bg-[#292929] p-[1rem] border-b border-[#292929]/15">
+                                <span className="text-sm text-[#fafafa] leading-none">File</span>
+                                <span className="text-sm text-[#fafafa] leading-none">Unit price</span>
+                                <span className="text-sm text-[#fafafa] leading-none">Amount</span>
+                                <span className="text-sm text-[#fafafa] leading-none">Size</span>
+                                <span className="text-sm text-[#fafafa] leading-none">Quantity</ span>
+                                <span className="text-sm text-[#fafafa] leading-none text-center">Action</ span>
+                            </div>
 
-                                <div className="flex flex-col w-full">
-                                    <div className="flex flex-col w-full bg-[#fafafa] rounded-[5px] border border-[#292929]/15 overflow-hidden">
-                                        <div className="grid grid-cols-[50%_10%_10%_10%_10%_10%] w-full bg-[#292929] p-[1rem] border-b border-[#292929]/15">
-                                            <span className="text-sm text-[#fafafa] leading-none">File</span>
-                                            <span className="text-sm text-[#fafafa] leading-none">Unit price</span>
-                                            <span className="text-sm text-[#fafafa] leading-none">Amount</span>
-                                            <span className="text-sm text-[#fafafa] leading-none">Size</span>
-                                            <span className="text-sm text-[#fafafa] leading-none">Quantity</ span>
-                                            <span className="text-sm text-[#fafafa] leading-none text-center">Action</ span>
-                                        </div>
+                            {orderItem.map(item => (
+                                <OrderFileItem key={item.id}
+                                    item={item}
+                                    handleDownload={handleDownload}
+                                    downloadedFiles={downloadedFiles}
+                                    downloadPending={downloadPending}
+                                    downloadingFileId={downloadingFileId}
+                                    isSelectedFileIdOpen={isSelectedFileIdOpen}
+                                    handleOpenSelectedFile={handleOpenSelectedFile}
+                                    setIsSelectedFileIdOpen={setIsSelectedFileIdOpen}
+                                />
+                            ))}
 
-                                        {orderItem.map(item => (
-                                            <OrderFileItem key={item.id}
-                                                item={item}
-                                                handleDownload={handleDownload}
-                                                downloadedFiles={downloadedFiles}
-                                                downloadPending={downloadPending}
-                                                downloadingFileId={downloadingFileId}
-                                                isSelectedFileIdOpen={isSelectedFileIdOpen}
-                                                handleOpenSelectedFile={handleOpenSelectedFile}
-                                                setIsSelectedFileIdOpen={setIsSelectedFileIdOpen}
-                                            />
-                                        ))}
-
-                                        <div className="grid grid-cols-[50%_10%_10%_10%_10%_10%] p-[1rem] w-full items-center">
-                                            <span className="text-sm text-[#292929] leading-none"></span>
-                                            <span className="text-sm text-[#292929] leading-none"></span>
-                                            <span className="text-sm text-[#ff6b00] font-bold leading-none">{currencyFormat(Number(order?.order_total))}</span>
-                                            <span className="text-sm text-[#292929] leading-none"></span> 
-                                            <span className="text-sm text-[#292929] leading-none"></ span>
-                                            <span className="text-sm text-[#292929] leading-none text-center"></ span>
-                                        </div>
-                                    </div>
-                                </div>
-
+                            <div className="grid grid-cols-[50%_10%_10%_10%_10%_10%] p-[1rem] w-full items-center">
+                                <span className="text-sm text-[#292929] leading-none"></span>
+                                <span className="text-sm text-[#292929] leading-none"></span>
+                                <span className="text-sm text-[#ff6b00] font-bold leading-none">{currencyFormat(Number(order?.order_total))}</span>
+                                <span className="text-sm text-[#292929] leading-none"></span> 
+                                <span className="text-sm text-[#292929] leading-none"></ span>
+                                <span className="text-sm text-[#292929] leading-none text-center"></ span>
                             </div>
                         </div>
                     </div>

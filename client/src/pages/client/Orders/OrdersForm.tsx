@@ -4,33 +4,35 @@ import { useEffect, useState } from "react"
 // components
 import OrderItem from "./OrderItem"
 import ModalWrapper from "../../../components/wrapper/ModalWrapper"
-import OrderItemModalProp from "./OrderItemModal"
+import OrderItemModal from "./OrderItemModal"
 import StatusTab from "./StatusTab"
 import type { SetURLSearchParams } from "react-router-dom"
 import type { Order } from "../../../types/order.type"
-import { useGetOrderItemData } from "../../../hooks/cart/order_item.hook"
+// import { useGetOrderItemData } from "../../../hooks/cart/order_item.hook"
 
 type OrdersFormProp = {
     setSearchParams: SetURLSearchParams
     status: string
     orders: Order[],
+    isOrderLoading: boolean
 }
 
 function OrdersForm ({
     setSearchParams,
     status,
-    orders 
+    orders,
+    isOrderLoading
 }: OrdersFormProp) {
 
     const [isItemModalOpen, setIsItemModalOpen] = useState<boolean>(false);
     const [selectedId, setSelectedId] = useState<string|null>(null)
 
-    const handleViewOrderData = (item_id: string) => {
-        setSelectedId(item_id);
-        setIsItemModalOpen(true);
-    }
+    // const handleViewOrderData = (item_id: string) => {
+    //     setSelectedId(item_id);
+    //     setIsItemModalOpen(true);
+    // }
 
-    const { data: itemData } = useGetOrderItemData(String(selectedId) ?? '', !!selectedId)
+    // const { data: itemData } = useGetOrderItemData(String(selectedId) ?? '', !!selectedId)
     
 
     return (
@@ -45,36 +47,40 @@ function OrdersForm ({
                     />
                 </div>
 
-                <div className="grid grid-cols-2 flex-col w-full gap-[0.75rem] py-[1rem]">
-                    
-                    {/* <div className="grid grid-cols-5 place-items-center w-full ">
-                        <span className="text-[14px] text-[#fff]/80 leading-tight">Reference number</span>
-                        <span className="text-[14px] text-[#fff]/80 leading-tight">No. of file/s</span>
-                        <span className="text-[14px] text-[#fff]/80 leading-tight">Total paid</span>
-                        <span className="text-[14px] text-[#fff]/80 leading-tight">Status</span>
-                        <span className="text-[14px] text-[#fff]/80 leading-tight">Date</span>
-                    </div> */}
-
-                        
-                    {orders.map(order => (
-                        <OrderItem key={order.id}
-                            viewOrder={()=>handleViewOrderData(order.id)}
-                            order={order}
-                            
-                        />
-                    ))}
-                    
-                </div>
+                    {isOrderLoading   
+                        ? (
+                            <div className="flex flex-1 items-center justify-center w-full">
+                            ... loading
+                            </div>
+                        ): orders.length == 0
+                            ? (
+                            <div className="flex flex-1 items-center justify-center w-full">
+                                <span className="text-md text-[#292929] font-bold">
+                                    {`0 results for ${status} items.`}
+                                </span>
+                            </div>
+                            ):(
+                                <div className="grid grid-cols-2 flex-col w-full gap-[0.75rem] py-[1rem]">
+                                    {orders.map(order => (
+                                        <OrderItem key={order.id}
+                                            // viewOrder={()=>handleViewOrderData(order.id)}
+                                            order={order}
+                                            
+                                        />
+                                    )) }
+                                </div>      
+                            )
+                    }
             </div>
 
-            {isItemModalOpen && (
+            {/* {isItemModalOpen && (
                 <ModalWrapper>
-                    <OrderItemModalProp 
+                    <OrderItemModal 
                         closeModal={()=>setIsItemModalOpen(false)}
                         data={itemData}
                     />
                 </ModalWrapper>
-            )}
+            )} */}
         </>
     )
 }

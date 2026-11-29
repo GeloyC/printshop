@@ -21,7 +21,8 @@ return new class extends Migration
             $table->foreignUuid('service_id')
                 ->constrained('services')
                 ->nullOnDelete();
-            $table->string('file_url');
+            $table->string('file_url')
+                ->nullable();
             $table->jsonb('metadata');
             $table->jsonb('configuration');
             $table->string('slug');

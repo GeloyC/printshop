@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import type { Order } from "../../../types/order.type";
 import currencyFormat from "../../../utils/currencyFormat";
 import { formatDate } from "../../../utils/formatDate";
@@ -7,12 +8,12 @@ import Document from '/src/assets/icon/document.svg?react'
 
 
 type FolderItem = {
-    viewOrder: () => void;
+    // viewOrder: () => void;
     order: Order
 }
 
 function OrderItem ({
-    viewOrder,
+    // viewOrder,
     order
 }:FolderItem) {
 
@@ -25,7 +26,7 @@ function OrderItem ({
     */
 
     return (
-        <div onClick={viewOrder} className="group grid grid-rows-[6fr_4fr] w-full h-[150px] border-2 border-[#ffc36d] rounded-[25px] shadow-sm cursor-pointer hover:rotate-1 active:scale-98 transition-all duration-100 overflow-hidden">
+        <Link to={`/order/${order.reference_number}`} className="group grid grid-rows-[6fr_4fr] w-full h-[150px] border-2 border-[#ffc36d] rounded-[25px] shadow-sm cursor-pointer hover:rotate-1 active:scale-98 transition-all duration-100 overflow-hidden">
             <div className="flex items-start justify-between w-full bg-[#fff0d3] group-hover:bg-[#ffdca5]/75 p-[1.5rem] border-b border-dashed border-[#ff6b00]/50 transition-all duration-100">
                 <div className="flex flex-col gap-[0.2rem]">
                     <span className="text-sm text-[#292929] leading-none">Reference #</span>
@@ -47,7 +48,7 @@ function OrderItem ({
                     <span className="text-2xl text-[#292929] font-bold leading-none">{currencyFormat(Number(order.total_paid))}</span>
                 </div>
             </div>
-        </div>
+        </Link>
     )
 }
 

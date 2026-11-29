@@ -131,12 +131,12 @@ export function useUpdateCartItemConfiguration (item_id: string,user_id?: string
 
 
 
-export function useGetOrderItemData (item_id: string, enabled: boolean) {
+export function useGetOrderItemData (reference_number: string, enabled: boolean) {
 
     return useQuery({
-        queryKey: ['order-item', item_id],
+        queryKey: ['order-item', reference_number],
         queryFn: async () => {
-            return await getOrderItemData(item_id)
+            return await getOrderItemData(reference_number)
         },
         enabled
     });

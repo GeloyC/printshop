@@ -13,7 +13,7 @@ function Orders () {
     const [searchParams, setSearchParams] = useSearchParams();
     const status = searchParams.get('status') ?? '';
 
-    const { data: orders = [] } = useGetOrdersByStatus(String(status));
+    const { data: orders = [], isLoading:isOrderLoading } = useGetOrdersByStatus(String(status));
 
 
 
@@ -21,6 +21,7 @@ function Orders () {
         setSearchParams={setSearchParams}
         status={status}
         orders={orders}
+        isOrderLoading={isOrderLoading}
     />
 }
 

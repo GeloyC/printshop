@@ -60,94 +60,91 @@ function StatusDropdown ({
 
 
     return (
-        <div className="flex flex-col w-full h-auto gap-[0.5rem]">
+        <div className="flex items-center justify-center w-full">
+            {statuses.map((item, index) => {
 
-            <div className="flex items-center justify-center w-full h-full">
-                {statuses.map((item, index) => {
+                const Icon = item.icon;
+                const passed = index < currentStatusIndex;
+                const notPassed = index > currentStatusIndex+1; // the status beside the next status of the current status
+                const current = index === currentStatusIndex;
 
-                    const Icon = item.icon;
-                    const passed = index < currentStatusIndex;
-                    const notPassed = index > currentStatusIndex+1; // the status beside the next status of the current status
-                    const current = index === currentStatusIndex;
+                console.log('passed: ', passed);
 
-                    console.log('passed: ', passed);
+                const history = statusHistory.find(
+                    history => history.status === item.name
+                );
 
-                    const history = statusHistory.find(
-                        history => history.status === item.name
-                    );
-
-                    const updatedAt = history
-                        ? formatDate(String(history.updated_at))
-                        : '...';
-                    
-                    return (
-                        <button 
-                            onClick={()=>handleSetStatus(item.name)}
-                            disabled={current || passed || notPassed || updateStatusPending}
-                            className={`
-                                group flex w-full gap-[0.5rem] items-start p-[0.75rem] border-y border-[#292929]/50
-                                ${passed
-                                    ? 'bg-[#fafafa] border-r border-dashed border-[#292929] opacity-50' 
-                                    : current
-                                        ? 'bg-[#292929] border-solid'
-                                        : notPassed
-                                            ? 'bg-[#f2f2f2] border-l border-dashed border-[#292929] opacity-50'
-                                            : 'bg-[#B1B2B5]/80 hover:bg-[#404040]/50 active:bg-[#B1B2B5] border-dashed cursor-pointer transition-all duration-200'
-                                }
-                            `}
-                        >
-                            <div className={`flex items-center justify-center rounded-full
-                                ${passed 
-                                    ? 'bg-[#292929]' 
-                                    : current 
+                const updatedAt = history
+                    ? formatDate(String(history.updated_at))
+                    : '...';
+                
+                return (
+                    <button 
+                        onClick={()=>handleSetStatus(item.name)}
+                        disabled={current || passed || notPassed || updateStatusPending}
+                        className={`
+                            group flex w-full gap-[0.5rem] items-start p-[0.75rem] border-y border-[#292929]/50
+                            ${passed
+                                ? 'bg-[#fafafa] border-r border-dashed border-[#292929] opacity-50' 
+                                : current
+                                    ? 'bg-[#292929] border-solid'
+                                    : notPassed
+                                        ? 'bg-[#f2f2f2] border-l border-dashed border-[#292929] opacity-50'
+                                        : 'bg-[#B1B2B5]/80 hover:bg-[#404040]/50 active:bg-[#B1B2B5] border-dashed cursor-pointer transition-all duration-200'
+                            }
+                        `}
+                    >
+                        <div className={`flex items-center justify-center rounded-full
+                            ${passed 
+                                ? 'bg-[#292929]' 
+                                : current 
+                                    ? 'bg-[#fafafa]'
+                                    : notPassed
                                         ? 'bg-[#fafafa]'
-                                        : notPassed
-                                            ? 'bg-[#fafafa]'
-                                            : 'bg-[#fafafa]' 
+                                        : 'bg-[#fafafa]' 
 
-                                }`}>
-                                {passed
-                                    ? <Passed className="size-5" color="#fff" />
-                                    : current 
-                                        ? <Passed className="size-5" color="#292929" />
-                                        : updateStatusPending && !notPassed
-                                            ? <LoadingSpinner size={20} color="#292929" />
-                                            : <Icon className="size-5" color="#404040" />
-                                }
-                            </div>
-                            
-                            <div className="flex flex-col w-full items-start">
-                                <span 
-                                    className={`
-                                        text-md leading-none
-                                        ${passed 
-                                            ? 'text-[#292929] font-bold' 
-                                            : current
-                                                ? 'text-[#fafafa] font-bold'
-                                                : notPassed
-                                                    ? 'text-[#404040] font-bold'
-                                                    : 'text-[#404040] font-bold group-hover:text-[#292929] transition-all duration-200' // next
-                                        }
-                                    `}
-                                >{item.name}</span>
-                                <span 
-                                    className={`
-                                        text-sm 
-                                        ${passed 
-                                            ? 'text-[#292929]' 
-                                            : current
-                                                ? 'text-[#fafafa]'
-                                                : notPassed
-                                                    ? 'text-[#404040]'
-                                                    : 'text-[#404040] group-hover:text-[#141414] transition-all duration-200' // next
-                                        }
-                                    `}
-                                >{updatedAt}</span>
-                            </div>
-                        </button>
-                    )
-                })}
-            </div>
+                            }`}>
+                            {passed
+                                ? <Passed className="size-5" color="#fff" />
+                                : current 
+                                    ? <Passed className="size-5" color="#292929" />
+                                    : updateStatusPending && !notPassed
+                                        ? <LoadingSpinner size={20} color="#292929" />
+                                        : <Icon className="size-5" color="#404040" />
+                            }
+                        </div>
+                        
+                        <div className="flex flex-col w-full items-start">
+                            <span 
+                                className={`
+                                    text-md leading-none
+                                    ${passed 
+                                        ? 'text-[#292929] font-bold' 
+                                        : current
+                                            ? 'text-[#fafafa] font-bold'
+                                            : notPassed
+                                                ? 'text-[#404040] font-bold'
+                                                : 'text-[#404040] font-bold group-hover:text-[#292929] transition-all duration-200' // next
+                                    }
+                                `}
+                            >{item.name}</span>
+                            <span 
+                                className={`
+                                    text-sm 
+                                    ${passed 
+                                        ? 'text-[#292929]' 
+                                        : current
+                                            ? 'text-[#fafafa]'
+                                            : notPassed
+                                                ? 'text-[#404040]'
+                                                : 'text-[#404040] group-hover:text-[#141414] transition-all duration-200' // next
+                                    }
+                                `}
+                            >{updatedAt}</span>
+                        </div>
+                    </button>
+                )
+            })}
         </div>
     )
 }

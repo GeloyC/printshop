@@ -55,7 +55,7 @@ export async function updateCartItemConfiguration (
 
 
 
-export async function getOrderItemData (item_id: string): Promise<OrderData> {
-    const response = await api.get(`/api/order/item/${item_id}`);
+export async function getOrderItemData (reference_number: string): Promise<OrderData> {
+    const response = await api.get(`/api/order/item/${reference_number}`);
     return response.data;
 }
