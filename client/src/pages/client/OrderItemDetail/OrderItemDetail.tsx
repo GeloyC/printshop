@@ -15,6 +15,7 @@ function OrderItemDetail () {
     
     return <OrderItemDetailForm 
         referenceNumber={reference_number}
+        IsOrderDataLoading={IsOrderDataLoading}
         orderData={orderData}
     />
 }

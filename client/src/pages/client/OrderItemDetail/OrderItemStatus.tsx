@@ -8,13 +8,15 @@ import LoadingSpinner from '../../../components/ui/LoadingSpinner/LoadingSpinner
 
 type OrderItemStatusProp = {
     status?: string,
-    statusHistory: OrderStatusHistoriesType[]
+    statusHistory: OrderStatusHistoriesType[],
+    IsOrderDataLoading: boolean,
     lastUpdate?: string
 }
 
 function OrderItemStatus ({
     status,
     statusHistory,
+    IsOrderDataLoading,
     lastUpdate
 }: OrderItemStatusProp) {
 
@@ -33,18 +35,27 @@ function OrderItemStatus ({
 
     if (status === 'Cancelled' && lastUpdate) {
         return (
-            <div className='flex items-center w-full gap-[0.5rem] bg-[#e6e6e6]/50 p-[0.5rem] rounded-[5px]'>
-                <span className='text-md text-[#ff0000] font-bold leading-none'>Order cancelled</span>
-                <span className='text-md text-[#292929] leading-none'>on {formatDate(lastUpdate)}</span>
-            </div>
+            <>
+                {IsOrderDataLoading ? (
+                    <div className='flex items-center w-full h-[2rem] gap-[0.5rem] bg-[#e6e6e6]/50 rounded-[5px]'>
+                    </div>
+                ):(
+                    <div className='flex items-center w-full gap-[0.5rem] bg-[#e6e6e6]/50 p-[0.5rem] rounded-[5px]'>
+                        <span className='text-md text-[#ff0000] font-bold leading-none'>Order cancelled</span>
+                        <span className='text-md text-[#292929] leading-none'>on {formatDate(lastUpdate)}</span>
+                    </div>
+                )}
+            </>
         )
     }
 
 
     return (
         <div className="flex items-center justify-center w-full">
-
-            {statuses.map((item, index) => {
+            {IsOrderDataLoading ? (
+                <div className='flex items-center w-full h-[4rem] gap-[0.5rem] bg-[#e6e6e6]/50 rounded-[5px]'>
+                </div>
+            ):statuses.map((item, index) => {
 
                 const Icon = item.icon;
                 const current = index === currentStatusIndex;

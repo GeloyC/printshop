@@ -18,6 +18,15 @@ export async function getOrdersByStatus (status: string) {
     return response.data ?? [];
 }
 
+export async function getOrderCounts (status?: string) {
+    const response = await api.get(`/api/order/status/item-count`,
+        {
+            params: { status }
+        }
+    );
+    return response.data;
+}
+
 export async function getOrderPlacedCount () {
     const response = await api.get('/api/order/list/count');
     return response.data;

@@ -22,6 +22,16 @@ export type OrderItem = {
 }
 
 
+export type OrderCounts = {
+    '': number;
+    'Order placed': number;
+    'Order confirmed': number;
+    'Processing': number;
+    'Ready-for-pickup': number;
+    'Completed': number;
+    'Cancelled': number;
+};
+
 export type OrderStatusHistoriesType = {
     id: string,
     status: string,

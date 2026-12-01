@@ -1,39 +1,28 @@
 
-import { useEffect, useState } from "react"
 
 // components
 import OrderItem from "./OrderItem"
-import ModalWrapper from "../../../components/wrapper/ModalWrapper"
-import OrderItemModal from "./OrderItemModal"
 import StatusTab from "./StatusTab"
 import type { SetURLSearchParams } from "react-router-dom"
-import type { Order } from "../../../types/order.type"
+import type { Order, OrderCounts } from "../../../types/order.type"
 // import { useGetOrderItemData } from "../../../hooks/cart/order_item.hook"
 
 type OrdersFormProp = {
     setSearchParams: SetURLSearchParams
     status: string
     orders: Order[],
-    isOrderLoading: boolean
+    isOrderLoading: boolean,
+    orderCounts: Partial<OrderCounts>
 }
 
 function OrdersForm ({
     setSearchParams,
     status,
     orders,
-    isOrderLoading
+    isOrderLoading,
+    orderCounts
 }: OrdersFormProp) {
 
-    const [isItemModalOpen, setIsItemModalOpen] = useState<boolean>(false);
-    const [selectedId, setSelectedId] = useState<string|null>(null)
-
-    // const handleViewOrderData = (item_id: string) => {
-    //     setSelectedId(item_id);
-    //     setIsItemModalOpen(true);
-    // }
-
-    // const { data: itemData } = useGetOrderItemData(String(selectedId) ?? '', !!selectedId)
-    
 
     return (
         <>
@@ -44,6 +33,8 @@ function OrdersForm ({
                     <StatusTab 
                         setSearchParams={setSearchParams}
                         status={status}
+                        orders={orders}
+                        orderCounts={orderCounts}
                     />
                 </div>
 
@@ -72,15 +63,6 @@ function OrdersForm ({
                             )
                     }
             </div>
-
-            {/* {isItemModalOpen && (
-                <ModalWrapper>
-                    <OrderItemModal 
-                        closeModal={()=>setIsItemModalOpen(false)}
-                        data={itemData}
-                    />
-                </ModalWrapper>
-            )} */}
         </>
     )
 }

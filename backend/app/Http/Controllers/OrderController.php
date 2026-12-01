@@ -101,6 +101,26 @@ class OrderController extends Controller
     }
 
 
+    public function getOrderCounts(Request $request)
+    {
+        $orders = Order::query()
+            ->when($request->status, function ($query, $status) {
+                $query->where('status', $status);
+            })
+            ->latest()
+            ->paginate(10);
+
+        $orderCounts = Order::query()
+            ->select('status', DB::raw('COUNT(*) as total'))
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return response()->json([
+            'orders' => $orders,
+            'counts' => $orderCounts
+        ]);
+    }
+
     public function getOrdersByStatus (Request $request) {
         
         $userId = auth()->id();
@@ -444,14 +464,14 @@ class OrderController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($order->status === 'Cancelled') {
+            if ($order->status === OrderStatus::Cancelled) {
                 return response()->json([
                     'message' => 'Order is already cancelled'
                 ]);
             }
 
-            if ($order->status !== 'Order placed') {
-                throw ValidationException::withMessage([
+            if ($order->status !== OrderStatus::OrderPlaced) {
+                throw ValidationException::withMessages([
                     'order' => 'This order can no longer be cancelled'
                 ]);
             }

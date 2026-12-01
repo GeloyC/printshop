@@ -35,6 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get("/order/list/count", [OrderController::class, 'getOrderPlacedCount']);
     Route::get("/order/item/{reference_number}", [OrderController::class, 'getOrderItemData']);
     Route::patch("/order/item/cancel-order/{reference_number}", [OrderController::class, 'cancelOrder']);
+    Route::get("/order/status/item-count", [OrderController::class, 'getOrderCounts']);
 });
 
 

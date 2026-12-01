@@ -1,17 +1,18 @@
-import { useCancelOrder } from "../../../hooks/orders/order.hook";
+import type { UseMutateAsyncFunction } from "@tanstack/react-query";
 
 
 type CancelModalAlertProp = {
-    referenceNumber?: string
+    cancelOrder: UseMutateAsyncFunction,
+    cancelOrderPending: boolean,
     cancel: () => void
 }
 
 function CancelModalAlert ({
-    referenceNumber,
+    cancelOrder,
+    cancelOrderPending,
     cancel
 }: CancelModalAlertProp) {
 
-    const { mutateAsync: cancelOrder, isPending:cancelOrderPending } = useCancelOrder(referenceNumber);
 
     const handleCancelOrder = async () => {
         try {

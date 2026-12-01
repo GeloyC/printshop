@@ -1,8 +1,7 @@
-import { useState } from 'react';
 import axios from 'axios';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof, cancelOrder } from '../../api/order.api';
+import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof, cancelOrder, getOrderCounts } from '../../api/order.api';
 import { useGetUser } from '../useGetUser';
 
 
@@ -22,6 +21,13 @@ export function useGetOrderPlacedCount () {
         queryKey: ['order-placed-count'],
         queryFn: () => getOrderPlacedCount(),
         enabled: !!user
+    });
+}
+
+export function useGetOrderCount (status?: string) {
+    return useQuery({
+        queryKey: ['order-count', status],
+        queryFn: () => getOrderCounts(status)
     });
 }
 

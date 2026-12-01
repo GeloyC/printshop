@@ -12,14 +12,17 @@ import ProofImage from '../../admin/Orders/ProofImage';
 import FileItemModal from './FileItemModal';
 import FileItemsTable from './FileItemsTable';
 import CancelModalAlert from '../../../components/modal/client/CancelOrderAlert';
+import { useCancelOrder } from '../../../hooks/orders/order.hook';
 
 type OrderItemDetailsFormProp = {
     referenceNumber?: string,
+    IsOrderDataLoading: boolean,
     orderData?: OrderData
 }
 
 function OrderItemDetailForm ({
     referenceNumber,
+    IsOrderDataLoading,
     orderData
 }: OrderItemDetailsFormProp) {
 
@@ -43,6 +46,8 @@ function OrderItemDetailForm ({
     }
 
     const selectedItemConfigurations: OrderItem|null = orderItems.find(item => item.id === selectedItemId) ?? null;
+    const { mutateAsync:cancelOrder, isPending:cancelOrderPending } =
+        useCancelOrder(referenceNumber);
 
     return (
         <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">
@@ -98,6 +103,7 @@ function OrderItemDetailForm ({
                 status={orderData?.status}
                 statusHistory={orderStatusHistory}
                 lastUpdate={orderData?.updated_at}
+                IsOrderDataLoading={IsOrderDataLoading}
             />
             
 
@@ -129,7 +135,8 @@ function OrderItemDetailForm ({
             {isCancelModalOpen && (
                 <ModalWrapper>
                     <CancelModalAlert 
-                        referenceNumber={orderData?.reference_number}
+                        cancelOrder={cancelOrder}
+                        cancelOrderPending={cancelOrderPending}
                         cancel={()=>setIsCancelModalOpen(false)}
                     />
                 </ModalWrapper>
