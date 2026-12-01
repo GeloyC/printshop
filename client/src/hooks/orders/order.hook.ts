@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof } from '../../api/order.api';
+import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof, cancelOrder } from '../../api/order.api';
 import { useGetUser } from '../useGetUser';
 
 
@@ -23,6 +23,26 @@ export function useGetOrderPlacedCount () {
         queryFn: () => getOrderPlacedCount(),
         enabled: !!user
     });
+}
+
+
+export function useCancelOrder (reference_number: string|undefined) {
+
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async () => {
+            if (!reference_number) {
+                throw new Error('Missing reference number');
+            }
+
+            return await cancelOrder(reference_number);
+        }, onSuccess: () => Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['order-placed-count'] }),
+            queryClient.invalidateQueries({ queryKey: ['order-item', reference_number] }),
+        ])
+    });
+
 }
 
 

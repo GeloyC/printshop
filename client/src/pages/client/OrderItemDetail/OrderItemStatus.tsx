@@ -9,11 +9,13 @@ import LoadingSpinner from '../../../components/ui/LoadingSpinner/LoadingSpinner
 type OrderItemStatusProp = {
     status?: string,
     statusHistory: OrderStatusHistoriesType[]
+    lastUpdate?: string
 }
 
 function OrderItemStatus ({
     status,
-    statusHistory
+    statusHistory,
+    lastUpdate
 }: OrderItemStatusProp) {
 
     const statuses = [
@@ -29,8 +31,19 @@ function OrderItemStatus ({
     );
 
 
+    if (status === 'Cancelled' && lastUpdate) {
+        return (
+            <div className='flex items-center w-full gap-[0.5rem] bg-[#e6e6e6]/50 p-[0.5rem] rounded-[5px]'>
+                <span className='text-md text-[#ff0000] font-bold leading-none'>Order cancelled</span>
+                <span className='text-md text-[#292929] leading-none'>on {formatDate(lastUpdate)}</span>
+            </div>
+        )
+    }
+
+
     return (
         <div className="flex items-center justify-center w-full">
+
             {statuses.map((item, index) => {
 
                 const Icon = item.icon;
@@ -47,7 +60,7 @@ function OrderItemStatus ({
                     : '...';
                 
                 return (
-                    <div 
+                    <div key={item.name}
                         className={`
                             flex w-full gap-[0.5rem] items-start p-[0.75rem] 
                             ${passed

@@ -24,6 +24,12 @@ export async function getOrderPlacedCount () {
 }
 
 
+export async function cancelOrder (reference_number: string) {
+    const response = await api.patch(`/api/order/item/cancel-order/${reference_number}`);
+    return response.data;
+}
+
+
 
 // Admin api calls
 

@@ -31,6 +31,12 @@ class OrderItem extends Model
         return $this->belongsTo(Service::class);
     }
 
+    protected $primaryKey = 'id';
+
+    public $incrementing = false;
+
+    protected $keyType = 'string';
+
     public function casts(): array {
         return [
             'configuration' => 'array',

@@ -9,7 +9,6 @@ import OrderItemStatus from './OrderItemStatus';
 import HashTag from '/src/assets/icon/reference.svg?react'
 import ModalWrapper from '../../../components/wrapper/ModalWrapper';
 import ProofImage from '../../admin/Orders/ProofImage';
-import currencyFormat from '../../../utils/currencyFormat';
 import FileItemModal from './FileItemModal';
 import FileItemsTable from './FileItemsTable';
 import CancelModalAlert from '../../../components/modal/client/CancelOrderAlert';
@@ -44,7 +43,6 @@ function OrderItemDetailForm ({
     }
 
     const selectedItemConfigurations: OrderItem|null = orderItems.find(item => item.id === selectedItemId) ?? null;
-
 
     return (
         <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">
@@ -99,8 +97,8 @@ function OrderItemDetailForm ({
             <OrderItemStatus 
                 status={orderData?.status}
                 statusHistory={orderStatusHistory}
+                lastUpdate={orderData?.updated_at}
             />
-
             
 
             <FileItemsTable
@@ -131,6 +129,7 @@ function OrderItemDetailForm ({
             {isCancelModalOpen && (
                 <ModalWrapper>
                     <CancelModalAlert 
+                        referenceNumber={orderData?.reference_number}
                         cancel={()=>setIsCancelModalOpen(false)}
                     />
                 </ModalWrapper>

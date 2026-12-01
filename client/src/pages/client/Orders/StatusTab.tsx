@@ -62,6 +62,15 @@ function StatusTab ({ setSearchParams, status }: StatusTablProp) {
                 </span>
 
             </button>
+
+            <button onClick={() => setSearchParams({ status: 'Cancelled' })} 
+                className={`relative group flex items-center justify-center min-w-[100px] py-[0.5rem] px-[1rem] bg-gradient-to-b rounded-t-[15px] cursor-pointer ${status === 'Cancelled' ? 'from-[#ffc36d] via-[#ffc36d] to-[#fff8ec] border-t-2 border-[#ff6b00] -translate-y-2' : 'translate-y0 from-transparent border-t-2 border-[#fff8ec]'} transition-all duration-100`}
+            >
+                <span className={`text-[16px] text-[#292929] font-bold transition-all duration-100`}>
+                    Cancelled
+                </span>
+
+            </button>
         </div>
     )
 }

@@ -16,7 +16,6 @@ type OptionProp = {
 function CheckboxType ({ id, selectedFileId, option, price, onSelect, selected, labelKey }: OptionProp) {
 
     const isDisabled = !selectedFileId;
-    console.log(isDisabled);
 
     return (
         <div 

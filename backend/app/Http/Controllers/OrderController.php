@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 use App\Models\OrderItem;
 use App\Models\CartItem;
@@ -438,17 +439,29 @@ class OrderController extends Controller
         $orderItems = DB::transaction(function () use ($reference_number, $userId) {
             
             $order = Order::query()
-                ->select('id')
                 ->where('reference_number', $reference_number)
                 ->where('user_id', $userId)
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            if ($order->status === 'Cancelled') {
+                return response()->json([
+                    'message' => 'Order is already cancelled'
+                ]);
+            }
+
+            if ($order->status !== 'Order placed') {
+                throw ValidationException::withMessage([
+                    'order' => 'This order can no longer be cancelled'
+                ]);
+            }
+
             $order->update(['status' => 'Cancelled']);
 
             return OrderItem::query()
+                ->select('id', 'file_url')
                 ->where('order_id', $order->id)
-                ->get(['id', 'file_url']);
+                ->get();
         });
 
         $disk = Storage::disk('r2');
@@ -467,13 +480,15 @@ class OrderController extends Controller
                         ->where('file_url', $item->file_url)
                         ->update(['file_url' => null]);
                 } else {
-                    Log::warning('Failed to delete cancelled order item file.', [
+                    return response()->json([
+                        'error'=>'Failed to delete cancelled order item file.',
                         'order_item_id' => $item->id,
                         'file_url' => $item->file_url
                     ]);
                 }
             } catch (\Throwable $e) {
-                Log::error('R2 cleanup failed for cancelled order item.', [
+                return response()->json([
+                    'error'=>'R2 cleanup failed for cancelled order item',
                     'order_item_id' => $item->id,
                     'file_url' => $item->file_url,
                     'error' => $e->getMessage()
