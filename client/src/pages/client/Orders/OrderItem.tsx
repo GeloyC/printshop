@@ -26,8 +26,8 @@ function OrderItem ({
     */
 
     return (
-        <Link to={`/order/${order.reference_number}`} className="group grid grid-rows-[6fr_4fr] w-full h-[150px] border-2 border-[#ffc36d] rounded-[25px] shadow-sm cursor-pointer hover:rotate-1 active:scale-98 transition-all duration-100 overflow-hidden">
-            <div className="flex items-start justify-between w-full bg-[#fff0d3] group-hover:bg-[#ffdca5]/75 p-[1.5rem] border-b border-dashed border-[#ff6b00]/50 transition-all duration-100">
+        <Link to={`/order/${order.reference_number}`} className="group grid grid-rows-[6fr_4fr] w-full h-[150px] border-2 border-[#ffc36d] rounded-[10px] shadow-sm cursor-pointer hover:rotate-1 active:scale-98 transition-all duration-100 overflow-hidden">
+            <div className="flex items-start justify-between w-full bg-[#fff0d3] group-hover:bg-[#ffdca5]/75 p-[1.5rem] border-b-2 border-dashed border-[#ff6b00]/50 transition-all duration-100">
                 <div className="flex flex-col gap-[0.2rem]">
                     <span className="text-sm text-[#292929] leading-none">Reference #</span>
                     <span className="text-2xl text-[#ff6b00] leading-none font-bold">{order?.reference_number}</span>

@@ -106,7 +106,7 @@ function ServiceClientForm ({ service, configurations }: ServiceClientFormProp) 
     return (
         <>
             <TopLoadingBar isLoading={AddToCartPending} />
-            <div className={`grid grid-cols-[6fr_3fr] w-full gap-[1rem]`}>
+            <div className={`grid grid-cols-[6fr_3fr] w-full gap-[1rem] px-[6rem]`}>
                 <DisplayFiles 
                     setSelectedFile={setSelectedFile}
                     selectedFile={selectedFile}

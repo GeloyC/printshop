@@ -131,8 +131,10 @@ function ConfigurationSetupModal ({
 
                     <span className='text-xl text-[#292929] font-bold leading-none'>Specification</span>
 
-                    <div className='flex items-center w-full gap-[0.5rem] opacity-75'>
-                        <ExclamationMark className="size-5 bg-[#292929] p-[0.2rem] rounded-full" color="#fafafa" />
+                    <div className='flex items-start w-full gap-[0.5rem] opacity-75'>
+                        <div className='flex max-w-[1.5rem] max-h-[1.5rem] p-[0.2rem] bg-[#292929] rounded-full'>
+                            <ExclamationMark className="size-3" color="#fafafa" />
+                        </div>
                         <p className='text-sm text-[#292929] font-bold leading-none'>
                             Click a file to configure its print setup. Select from each specification below according to how you want your file to be printed.
                         </p>

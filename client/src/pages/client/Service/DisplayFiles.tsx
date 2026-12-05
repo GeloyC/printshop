@@ -7,7 +7,7 @@ import NoFilesWrapper from "./NoFilesWrapper";
 
 // icon
 import ArrowWithTail from '/src/assets/icon/arrow-with-tail.svg?react'
-import Delete from "/src/assets/icon/delete_v2.svg?react";
+import Delete from "/src/assets/icon/folder_delete.svg?react";
 import AddIcon from '/src/assets/icon/add.svg?react'
 import CartIcon from '/src/assets/icon/cart.svg?react'
 
@@ -44,8 +44,8 @@ function DisplayFiles ({
 
     // ----------------------------------  ---------------------------------- //
 
-    const stringedRequiredFiles = requiredFiles.join(', ');
     const MAX_FILE_SIZE = 20 * 1024 * 1024;
+    const stringedRequiredFiles = requiredFiles.join(', ');
 
     const [dragOver, setDragOver] = useState<boolean>(false);
     
@@ -102,7 +102,6 @@ function DisplayFiles ({
                         file => file.file?.name
                     )
                 );
-
 
                 const filename = newFile.file.name;
                 
@@ -224,9 +223,9 @@ function DisplayFiles ({
                         <label 
                             htmlFor="service_addmore"
                             title="Upload file/s"
-                            className="group flex items-center p-[0.75rem] gap-[0.5rem] hover:gap-[1rem] active:opacity-75 cursor-pointer transition-all duration-200"
+                            className="group flex items-center p-[0.75rem] gap-[0.5rem] active:opacity-75 cursor-pointer transition-all duration-200"
                         >
-                            <AddIcon className='size-4 opacity-25 group-hover:opacity-100 transition-all duration-100' color="#292929"/>
+                            <AddIcon className='size-5 opacity-25 group-hover:opacity-100 transition-all duration-100' color="#292929"/>
 
                             <div className={`flex items-center transition-all duration-200 ${AddToCartPending && 'opacity-50'}`}>
                                 <span className="flex text-sm text-[#292929] text-nowrap font-bold leading-none">Upload file</span>
@@ -239,35 +238,40 @@ function DisplayFiles ({
                         onClick={handleRemoveAllFiles} 
                         disabled={AddToCartPending}
                         title="Remove all file/s"
-                        className="group flex items-center p-[0.75rem] gap-[0.5rem] hover:gap-[1rem] active:opacity-75 cursor-pointer transition-all duration-100"
+                        className="group flex items-center p-[0.75rem] gap-[0.5rem] active:opacity-75 cursor-pointer transition-all duration-100"
                     >
-                        <Delete className="size-4 opacity-25 group-hover:opacity-100 transition-all duration-100" color="#292929"/>
+                        <Delete className="size-5 opacity-25 group-hover:opacity-100 transition-all duration-100" color="#292929"/>
                         <span className={`flex text-sm text-[#292929] text-nowrap font-bold leading-none ${AddToCartPending && 'opacity-50'}`}>Remove all files</span>
                     </button>
                 </div>
 
                 <div className="flex flex-1 h-full bg-[#ffdca3]">
-                    <div className="flex items-center px-[1rem] w-full h-full rounded-b-[15px] bg-[#fff8ec]">
+                    <div className="flex items-center px-[1rem] w-full h-full rounded-bl-[15px] bg-[#fff8ec]">
                         <span className="text-sm font-bold text-[#404040]">Total files: {files.length}</span>
                     </div>
                 </div>
 
                 
-                <button onClick={()=>handleAddToCart()} disabled={isAddToCartDisabled} className={`group flex items-center gap-[0.5rem]  p-[0.75rem] px-[1rem] ${isAddToCartDisabled ? 'cursor-not-allowed' : 'hover:gap-[1rem] active:opacity-75 cursor-pointer'} transition-all duration-100 bg-[#ffdca3] rounded-t-[15px]`}>
-                    <CartIcon className={`size-4 ${isAddToCartDisabled ? 'opacity-25' : 'opacity-25 group-hover:opacity-100'} transition-all duration-200`} color="#292929" />
+                <button onClick={()=>handleAddToCart()} disabled={isAddToCartDisabled} className={`group flex items-center gap-[0.5rem] p-[0.5rem] px-[0.75rem] ${isAddToCartDisabled ? 'cursor-not-allowed' : 'active:opacity-75 cursor-pointer'} transition-all duration-100 bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-full transition-all duration-200`}>
+                    <CartIcon className={`size-5 ${isAddToCartDisabled ? 'opacity-50' : 'opacity-100 group-hover:opacity-100'} transition-all duration-200`} color={`${isAddToCartDisabled ? '#fafafa' : '#fafafa'}`} />
 
                     <div className="flex items-center ">
-                        <span className={`text-sm text-[#292929] text-nowrap font-bold leading-none ${isAddToCartDisabled && 'opacity-25'}`}>Add to cart</span>
+                        <span className={`text-sm text-nowrap font-bold leading-none ${isAddToCartDisabled ? 'opacity-50 text-[#fafafa]' : 'opacity-100 text-[#fafafa]'}`}>
+                            {AddToCartPending 
+                                ? 'Adding...'
+                                : 'Add to Cart'
+                            }
+                        </span>
                     </div>
 
-                    <span className="text-[12px] text-[#fafafa] p-[0.1rem] px-[0.3rem] bg-[#ff6b00] leading-none rounded-full">{totalConfiguredFiles}</span>
+                    <span className={`text-sm text-[#fafafa] font-bold leading-tight rounded-full ${isAddToCartDisabled && 'opacity-50'}`}>{totalConfiguredFiles}</span>
                 </button>
             </div>
 
 
             
             <div onDragOver={handleDragOver} onDrop={handleDrop} onDragEnd={()=>setDragOver(false)}
-                className={`flex flex-1 w-full h-full overflow-y-auto thin-scrollbar rounded-b-[15px]
+                className={`flex flex-1 w-full h-full overflow-y-auto thin-scrollbar rounded-b-[15px] rounded-tr-[15px]
                     ${ dragOver && files.length > 0 
                         ? 'bg-[#ffdca3] blur-[5px]'  // when dragging file
                         : files.length === 0 
@@ -287,12 +291,13 @@ function DisplayFiles ({
                                         onSelectFile={()=>handleOpenFileConfigurationSetupModal(file)}
                                         handleRemoveFile={()=>handleRemoveFile(index)}
                                         selectedFile={selectedFile}
+                                        AddToCartPending={AddToCartPending}
                                     />
                                 )}
                             }
                         )}
                     </div>
-                    : <div className={`flex flex-1 justify-center items-center bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
+                    : <div className={`flex flex-1 justify-center items-center rounded-tr-[15px] bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
                         <span className="text-md text-[#404040] font-bold">No files uploaded yet</span>
                     </div>
                 }

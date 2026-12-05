@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\NotificationController;
 
 
 Route::get('/test', function () {
@@ -36,6 +37,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get("/order/item/{reference_number}", [OrderController::class, 'getOrderItemData']);
     Route::patch("/order/item/cancel-order/{reference_number}", [OrderController::class, 'cancelOrder']);
     Route::get("/order/status/item-count", [OrderController::class, 'getOrderCounts']);
+    Route::get("/notifications", [NotificationController::class, 'getNotifications']);
 });
 
 

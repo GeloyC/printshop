@@ -16,6 +16,7 @@ use App\Models\Order;
 use App\Models\Service;
 
 use App\Enums\OrderStatus;
+use App\Enums\NotificationType;
 
 class OrderController extends Controller
 {
@@ -102,7 +103,8 @@ class OrderController extends Controller
 
 
     public function getOrderCounts(Request $request)
-    {
+    {   
+        $userId = auth()->id();
         $orders = Order::query()
             ->when($request->status, function ($query, $status) {
                 $query->where('status', $status);
@@ -112,6 +114,7 @@ class OrderController extends Controller
 
         $orderCounts = Order::query()
             ->select('status', DB::raw('COUNT(*) as total'))
+            ->where('user_id', $userId)
             ->groupBy('status')
             ->pluck('total', 'status');
 
@@ -366,6 +369,7 @@ class OrderController extends Controller
             
             $referenceNumber = $validated['reference_number'];
             $status = $validated['status'];
+            $notificationMessage = null;
 
             $orders = Order::where(
                 'reference_number',
@@ -388,6 +392,45 @@ class OrderController extends Controller
                 Str::uuid7(),
                 $orders->id,
                 $status, 
+            ]);
+
+
+            switch ($status) {
+                case OrderStatus::OrderConfirmed->value:
+                    $message = 'confirmed';
+                    break;
+                case OrderStatus::Processing->value:
+                    $message = 'processing';
+                    break;
+                case OrderStatus::ReadyForPickup->value:
+                    $message = 'ready for pickup';
+                    break;
+                case OrderStatus::Completed->value:
+                    $message = 'completed';
+                    break;
+                default:
+                    $message = null;
+            }
+
+
+            DB::insert("
+                INSERT INTO notifications 
+                    (
+                        user_id,
+                        type,
+                        title,
+                        message,
+                        target_url,
+                        created_at
+                    )
+                VALUES 
+                    ( ?, ?, ?, ?, ?, NOW())
+            ", [
+                $orders->user_id,
+                NotificationType::OrderNotification->value,
+                $status,
+                "Your order {$referenceNumber} is now {$message}.",
+                "/order/{$referenceNumber}"
             ]);
         });
 

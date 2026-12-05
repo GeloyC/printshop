@@ -13,17 +13,19 @@ import { getDocxPageCount } from '../../../utils/getDocxPageCount'
 
 
 interface DocumentItemProp  {
-    file: fileItem
-    handleRemoveFile: ()=>void
-    onSelectFile: ()=>void
-    selectedFile: fileItem|null
+    file: fileItem, 
+    handleRemoveFile: ()=>void,
+    onSelectFile: ()=>void,
+    selectedFile: fileItem|null,
+    AddToCartPending: boolean
 }
 
 function DocumentItem ({ 
     file,
     handleRemoveFile,
     onSelectFile,
-    selectedFile
+    selectedFile,
+    AddToCartPending
 }:DocumentItemProp) {
     
 
@@ -38,7 +40,7 @@ function DocumentItem ({
 
     return (
         <div 
-            className={`flex items-center justify-start w-full h-[75px] transition-all duration-100 cursor-pointer overflow-hidden border-b border-[#404040]/15`}
+            className={`flex items-center justify-start w-full h-[75px] transition-all duration-100 cursor-pointer overflow-hidden border-b border-[#404040]/15 ${AddToCartPending && 'opacity-50'}`}
         >
             <div onClick={onSelectFile}  
                 className={
@@ -105,7 +107,7 @@ function DocumentItem ({
                 <button 
                     title='Delete'
                     onClick={handleRemoveFile}
-                    disabled={isSelected}
+                    disabled={isSelected || AddToCartPending}
                     className={`group 
                         ${isSelected 
                             ? 'bg-[#404040]' 

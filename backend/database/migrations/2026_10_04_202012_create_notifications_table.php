@@ -19,8 +19,9 @@ return new class extends Migration
                 ->constrained('users')
                 ->cascadeOnDelete();
             $table->string('type');
+            $table->string('title');
             $table->string('message');
-            $table->string('target')
+            $table->string('target_url')
                 ->nullable();
             $table->timestampTz('read_at')
                 ->nullable();
