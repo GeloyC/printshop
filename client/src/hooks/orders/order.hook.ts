@@ -32,7 +32,7 @@ export function useGetOrderCount (status?: string) {
 }
 
 
-export function useCancelOrder (reference_number: string|undefined) {
+export function useCancelOrder (reference_number: string|undefined, user_id: string) {
 
     const queryClient = useQueryClient();
 
@@ -46,6 +46,7 @@ export function useCancelOrder (reference_number: string|undefined) {
         }, onSuccess: () => Promise.all([
             queryClient.invalidateQueries({ queryKey: ['order-placed-count'] }),
             queryClient.invalidateQueries({ queryKey: ['order-item', reference_number] }),
+            queryClient.invalidateQueries({ queryKey: ['notifications', user_id] }),
         ])
     });
 

@@ -23,6 +23,8 @@ return new class extends Migration
             $table->string('message');
             $table->string('target_url')
                 ->nullable();
+            $table->boolean('is_read')
+                ->default('false');
             $table->timestampTz('read_at')
                 ->nullable();
             $table->timestampTz('created_at');

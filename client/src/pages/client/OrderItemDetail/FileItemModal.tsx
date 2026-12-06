@@ -34,7 +34,7 @@ function FileItemModal ({
 
                 <div className="flex flex-col w-full gap-[0.5rem] bg-[#e6e6e6]/50 rounded-[5px] py-[0.5rem]">
                     <div className='flex items-center justify-between w-full px-[0.5rem] py-[0.2rem] border-b border-dashed border-[#292929]/15'>
-                        <span className='text-sm text-[#292929]/75 font-bold'>Size</span>
+                        <span className='text-sm text-[#292929]/75 font-bold'>File size</span>
                         
                         {Number((Number(fileDetail?.metadata.file_size) / 1024).toFixed(2)) > 1024 
                             ? <span className='text-sm text-[#292929] font-bold'>{(Number(fileDetail?.metadata.file_size) / 1024 / 1024).toFixed(2)} mb</span>

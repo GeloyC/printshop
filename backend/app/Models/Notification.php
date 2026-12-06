@@ -11,7 +11,9 @@ use App\Enums\NotificationType;
     'type',
     'title',
     'message',
-    'target_url'
+    'target_url',
+    'is_read',
+    'read_at'
 ])]
 class Notification extends Model
 {

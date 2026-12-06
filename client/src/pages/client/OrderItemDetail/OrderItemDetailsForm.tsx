@@ -13,6 +13,7 @@ import FileItemModal from './FileItemModal';
 import FileItemsTable from './FileItemsTable';
 import CancelModalAlert from '../../../components/modal/client/CancelOrderAlert';
 import { useCancelOrder } from '../../../hooks/orders/order.hook';
+import { useUserContext } from '../../../context/userContext';
 
 type OrderItemDetailsFormProp = {
     referenceNumber?: string,
@@ -26,6 +27,7 @@ function OrderItemDetailForm ({
     orderData
 }: OrderItemDetailsFormProp) {
 
+    const { user } = useUserContext();
     const orderStatusHistory = orderData?.order_status_histories
         ? JSON.parse(String(orderData.order_status_histories))
         : []
@@ -47,7 +49,7 @@ function OrderItemDetailForm ({
 
     const selectedItemConfigurations: OrderItem|null = orderItems.find(item => item.id === selectedItemId) ?? null;
     const { mutateAsync:cancelOrder, isPending:cancelOrderPending } =
-        useCancelOrder(referenceNumber);
+        useCancelOrder(referenceNumber, user?.id);
 
     return (
         <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">

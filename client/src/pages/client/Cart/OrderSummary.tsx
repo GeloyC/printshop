@@ -51,7 +51,8 @@ function OrderSummary ({
         },
         onSuccess: () => Promise.all([
             queryClient.invalidateQueries({ queryKey: ['cart', user?.id] }),
-            queryClient.invalidateQueries({ queryKey: ['order-placed-count']}),
+            queryClient.invalidateQueries({ queryKey: ['order-placed-count'] }),
+            queryClient.invalidateQueries({ queryKey: ['notifications', user?.id] }),
             handleConfirmOrder()
         ])
         , onError: (err: unknown) => {

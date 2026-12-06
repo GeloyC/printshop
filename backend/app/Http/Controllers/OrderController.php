@@ -14,6 +14,7 @@ use App\Models\CartItem;
 use App\Models\OrderStatusHistories;
 use App\Models\Order;
 use App\Models\Service;
+use App\Models\Notification;
 
 use App\Enums\OrderStatus;
 use App\Enums\NotificationType;
@@ -44,8 +45,8 @@ class OrderController extends Controller
                 'status' => OrderStatus::OrderPlaced
             ]);
 
-            if (!$order->id) {
-                throw new \Exception('Order ID was not generated.');
+            if (!$order->exists || !$order->id) {
+                throw new \Exception('Order does not exist or has no ID.');
             }
 
             OrderStatusHistories::create([
@@ -85,15 +86,36 @@ class OrderController extends Controller
                 ], $validated['items'])
             );
 
-            
+            DB::insert("
+                INSERT INTO notifications (
+                    user_id,
+                    type,
+                    title,
+                    message,
+                    target_url,
+                    created_at,
+                    read_at
+                ) VALUES (
+                    ?, ?, ?, ?, ?, ?, ? 
+                )
+            ", [
+                $order->user_id,
+                NotificationType::OrderNotification->value,
+                OrderStatus::OrderPlaced->value,
+                "Your order {$order->reference_number}",
+                "/order/{$order->reference_number}",
+                now(),
+                null
+            ]);
 
             CartItem::query()
             ->where('user_id', auth()->id())
             ->delete();
-            
 
             return $order;
         });
+
+        
 
         return response()->json([
             'message' => 'Order successfully placed!',
@@ -408,6 +430,9 @@ class OrderController extends Controller
                 case OrderStatus::Completed->value:
                     $message = 'completed';
                     break;
+                case OrderStatus::Cancelled->value:
+                    $message = 'cancelled successfully';
+                    break;
                 default:
                     $message = null;
             }
@@ -429,7 +454,7 @@ class OrderController extends Controller
                 $orders->user_id,
                 NotificationType::OrderNotification->value,
                 $status,
-                "Your order {$referenceNumber} is now {$message}.",
+                "Your order {$referenceNumber} is {$message}.",
                 "/order/{$referenceNumber}"
             ]);
         });
@@ -520,6 +545,27 @@ class OrderController extends Controller
             }
 
             $order->update(['status' => 'Cancelled']);
+
+            $notification = DB::insert("
+                INSERT INTO notifications 
+                    (
+                        user_id,
+                        type,
+                        title,
+                        message,
+                        target_url,
+                        created_at
+                    )
+                VALUES 
+                    ( ?, ?, ?, ?, ?, ?)
+            ", [
+                $userId,
+                NotificationType::OrderNotification->value,
+                OrderStatus::Cancelled->value,
+                "Your order {$reference_number} is successfully cancelled.",
+                "/order/{$reference_number}",
+                now()
+            ]);
 
             return OrderItem::query()
                 ->select('id', 'file_url')

@@ -4,19 +4,19 @@ import {
     useState,
     type SetStateAction
 } from 'react'
+import type { Notification } from '../types/notification.type'
 
-import type { NotificationItem } from '../components/client/NavBar/NotificationItem'
 
 type NotificationContextProp = {
-    notifications: NotificationItem[]
-    setNotifications: React.Dispatch<SetStateAction<NotificationItem[]>>
+    notifications: Notification[]
+    setNotifications: React.Dispatch<SetStateAction<Notification[]>>
 }
 
 export const NotificationContext = createContext<NotificationContextProp|null>(null)
 
 export function NotificationProvider ({ children }: {children:React.ReactNode}) {
 
-    const [notifications, setNotifications] = useState<NotificationItem[]>([])
+    const [notifications, setNotifications] = useState<Notification[]>([])
 
     return (
         <NotificationContext.Provider value={{

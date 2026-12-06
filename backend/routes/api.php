@@ -38,6 +38,8 @@ Route::middleware(['auth'])->group(function () {
     Route::patch("/order/item/cancel-order/{reference_number}", [OrderController::class, 'cancelOrder']);
     Route::get("/order/status/item-count", [OrderController::class, 'getOrderCounts']);
     Route::get("/notifications", [NotificationController::class, 'getNotifications']);
+    Route::patch("/notification/{id}/mark-as-read", [NotificationController::class, 'markAsReadNotificaiton']);
+    Route::delete("/notification/{id}", [NotificationController::class, 'deleteNotification']);
 });
 
 

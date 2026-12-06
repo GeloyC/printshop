@@ -42,7 +42,9 @@ function OrderItemAdmin ({
                                             ? 'text-[#292929] bg-[#B1B2B5]'
                                             : order.status === 'Ready-for-pickup'
                                                 ? 'text-[#fafafa] bg-[#292929]'
-                                                : 'text-[#fff] bg-[#498d49]'
+                                                :  order.status === 'Completed'
+                                                    ? 'text-[#fff] bg-[#498d49]'
+                                                    : 'text-[#fff] bg-[#b90000]/50'
                             }
                         `}
                 >

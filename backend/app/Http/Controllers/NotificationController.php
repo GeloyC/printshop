@@ -24,4 +24,39 @@ class NotificationController extends Controller
 
         return response()->json($notifications);
     }
+
+
+    public function markAsReadNotificaiton (String $id) {
+        $userId = auth()->id();
+
+        $notification = DB::update("
+            UPDATE notifications
+                SET is_read = ?,
+                read_at = ?
+            WHERE user_id = ? AND id = ?
+        ", [
+            true, now(), $userId, $id
+        ]);
+
+        return response()->json([
+            'message' => 'marked as read success',
+            $notification
+        ]);
+    }
+
+
+    public function deleteNotification (String $id) {
+        $userId = auth()->id();
+
+        $deleted = DB::delete("
+            DELETE FROM notifications
+            WHERE user_id = ?
+                AND id = ?
+        ", [ $userId, $id ]);
+
+        return response()->json([
+            'message' => 'notification deleted',
+            $deleted
+        ]);
+    }
 }
