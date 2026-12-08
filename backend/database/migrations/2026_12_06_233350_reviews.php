@@ -20,6 +20,9 @@ return new class extends Migration
                 ->nullable()
                 ->constrained('users')
                 ->nullOnDelete();
+            $table->foreignUuid('order_item_id')
+                ->constrained('order_items')
+                ->nullOnDelete();
             $table->boolean('is_anonymous');
             $table->string('message')->nullable();
             $table->integer('rating');

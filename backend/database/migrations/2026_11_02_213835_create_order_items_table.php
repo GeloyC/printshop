@@ -27,10 +27,11 @@ return new class extends Migration
             $table->jsonb('configuration');
             $table->string('slug');
             $table->longtext('additional_instruction')
-                ->nullable();
+            ->nullable();
             $table->integer('quantity');
             $table->decimal('unit_price', 10, 2);
             $table->decimal('total_price', 10, 2);
+            $table->boolean('is_rated');
             $table->timestamps();
         });
     }

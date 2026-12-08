@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 use App\Models\Reviews;
+use App\Models\Order;
 
 class ReviewController extends Controller
 {
@@ -17,22 +18,38 @@ class ReviewController extends Controller
         $validated = $request->validate([
             'service_name' => ['required', 'string'],
             'user_id' => ['nullable', 'uuid'],
+            'order_id' => ['required', 'uuid'],
             'is_anonymous' => ['required', 'boolean'],
             'message' => ['nullable', 'sometimes', 'string', 'max:5000'],
             'rating' => ['required', 'integer']
         ]);
 
-        $review = Reviews::create([
-            'service_name' => $validated['service_name'],
-            'user_id' => $validated['user_id'] ?? null,
-            'is_anonymous' => $validated['is_anonymous'],
-            'message' => $validated['message'] ?? null,
-            'rating' => $validated['rating']
-        ]);
+        $transaction = DB::transaction(function () use ($validated) {
+            
+            $review = Reviews::create([
+                'service_name' => $validated['service_name'],
+                'user_id' => $validated['user_id'] ?? null,
+                'order_id' => $validated['order_id'],
+                'is_anonymous' => $validated['is_anonymous'],
+                'message' => $validated['message'] ?? null,
+                'rating' => $validated['rating']
+            ]);
+
+            $orderItem = Order::query()
+                ->where('id', $review->order_id)
+                ->firstOrFail();
+
+            Order::query()
+                ->where('id', $review->order_id)
+                ->update([ 'is_rated' => true]);
+
+            return $review;
+        });
+
 
         return response()->json([
             'message' => 'review sent successfully',
-            $review
+            $transaction
         ]);
     }
 }

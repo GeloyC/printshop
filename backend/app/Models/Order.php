@@ -15,6 +15,7 @@ use App\Enums\OrderStatus;
     'user_id',
     'reference_number',
     'rfp_proof_image_url',
+    'is_rated',
     'status'
 ])]
 

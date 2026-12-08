@@ -217,6 +217,7 @@ class OrderController extends Controller
                 o.reference_number,
                 o.status,
                 o.rfp_proof_image_url,
+                o.is_rated,
                 o.created_at,
                 o.updated_at,
                 s.name AS service_name,
@@ -321,6 +322,7 @@ class OrderController extends Controller
                 o.reference_number,
                 o.status,
                 o.rfp_proof_image_url,
+                o.is_rated,
                 o.created_at,
                 o.updated_at,
 

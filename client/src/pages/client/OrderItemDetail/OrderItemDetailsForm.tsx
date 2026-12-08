@@ -53,6 +53,13 @@ function OrderItemDetailForm ({
     const { mutateAsync:cancelOrder, isPending:cancelOrderPending } =
         useCancelOrder(referenceNumber, user?.id);
 
+
+    const canReview =
+        orderData?.status === 'Completed' &&
+        orderData?.is_rated === false;
+    
+
+
     return (
         <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">
             <div className='flex items-start justify-between w-full'>
@@ -89,19 +96,23 @@ function OrderItemDetailForm ({
                         </button>
                         
                         <button 
-                            disabled={orderData?.status !== 'Completed'}
+                            disabled={!canReview}
                             onClick={()=>{
                                 setIsReviewModalOpen(true);
-                                
                             }}
-                            className={`flex p-[0.75rem] bg-[#ff6b00] 
-                                ${orderData?.status === 'Completed' 
-                                    ? 'hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
-                                    : 'opacity-50 cursor-not-allowed'
+                            className={`flex p-[0.75rem] 
+                                ${canReview
+                                    ? 'bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
+                                    : 'bg-[#292929]/50 opacity-50 cursor-not-allowed'
                                 }  border border-[#292929]/25 rounded-[10px] transition-all duration-200
                             `}
                         >
-                            <span className='text-sm text-[#fafafa] text-nowrap leading-none'>Write a review</span>
+                            <span className='text-sm text-[#fafafa] text-nowrap leading-none'>
+                                {orderData?.is_rated === false
+                                    ? 'Write a review'
+                                    : 'Review sent'
+                                }
+                            </span>
                         </button>
                     </div>
                 </div>

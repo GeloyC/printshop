@@ -39,7 +39,7 @@ export type OrderStatusHistoriesType = {
 }
 
 
-export interface OrderData {
+export type OrderData = {
     id: string,
     reference_number: string,
     customer_name?: string,
@@ -50,7 +50,9 @@ export interface OrderData {
     order_total: number,
     order_status_histories: OrderStatusHistoriesType[],
     order_items: string
-    rfp_proof_image_url?: string
+    rfp_proof_image_url?: string,
+    service_name: string,
+    is_rated: boolean
 }
 
 // admin order

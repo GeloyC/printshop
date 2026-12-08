@@ -11,11 +11,13 @@ import { useUserContext } from '../../../context/userContext';
 type ReviewModalProp = {
     close: () => void,
     serviceName: string,
+    orderItemId: string
 }
 
 function ReviewModal ({
     close,
-    serviceName
+    serviceName,
+    orderItemId
 }: ReviewModalProp) {
 
     const {user} = useUserContext();
@@ -41,6 +43,7 @@ function ReviewModal ({
         const payload = {
             service_name: serviceName,
             user_id: isAnonymous ? null : user.id,
+            order_id: orderItemId,
             is_anonymous: isAnonymous,
             message: message ?? null,
             rating: selectedRate
@@ -51,11 +54,11 @@ function ReviewModal ({
 
     return (
         <div className="fade-up flex flex-col p-[2rem] w-[400px] bg-[#fafafa] rounded-[15px] gap-[1rem]">
-            <span className="text-xl text-[#292929] font-bold">Rate & Review</span>
+            <span className="text-xl text-[#292929] font-bold">Share Your Experience</span>
 
             <div className='flex flex-col w-full gap-[2rem]'>
-                <div className='flex flex-col items-center gap-[0.5rem]'>
-                    <span className='text-sm font-bold text-[#292929] leading-normal'>Rate your overall experience with our {serviceName} service</span>
+                <div className='flex flex-col items-start gap-[0.5rem]'>
+                    <span className='text-sm font-bold text-[#292929] leading-normal'>How would you rate your overall experience?</span>
 
                     <div className='flex items-center gap-[0.3rem] w-full'>
                         {starRating.map((star) => {
@@ -79,7 +82,7 @@ function ReviewModal ({
                 </div>
 
                 <div className='flex flex-col w-full gap-[0.3rem]'>
-                    <span className='text-sm font-bold text-[#292929] leading-none'>Write a review</span>
+                    <span className='text-sm font-bold text-[#292929] leading-none'>Tell us about your experience</span>
                     <textarea 
                         name="" 
                         id="" 
@@ -87,7 +90,7 @@ function ReviewModal ({
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         className='border border-[#f2f2f2] bg-[#f2f2f2] rounded-[10px] focus:outline-none focus:border-[#ff6b00] text-sm p-[0.5rem]'
-                        placeholder='Tell us about your experience'
+                        placeholder='Share your thoughts about our service, print quality, and overall experience...'
                     ></textarea>
 
                     <div className='flex items-center gap-[0.3rem]'>
