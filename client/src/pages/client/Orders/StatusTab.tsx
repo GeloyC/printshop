@@ -20,7 +20,6 @@ function StatusTab ({ setSearchParams, status,  orders, orderCounts }: StatusTab
                 <span className={`text-[16px] text-[#292929] font-bold transition-all duration-100`}>
                     All
                 </span>
-                <span>({orders.length})</span>
             </button>
 
             <button onClick={() => setSearchParams({ status: 'Order placed' })} 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type SetStateAction } from 'react';
 
 
 // icon
@@ -18,13 +18,15 @@ import { useUserContext } from '../../../context/userContext';
 type OrderItemDetailsFormProp = {
     referenceNumber?: string,
     IsOrderDataLoading: boolean,
-    orderData?: OrderData
+    orderData?: OrderData,
+    setIsReviewModalOpen: React.Dispatch<SetStateAction<boolean>>
 }
 
 function OrderItemDetailForm ({
     referenceNumber,
     IsOrderDataLoading,
-    orderData
+    orderData,
+    setIsReviewModalOpen
 }: OrderItemDetailsFormProp) {
 
     const { user } = useUserContext();
@@ -54,7 +56,7 @@ function OrderItemDetailForm ({
     return (
         <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">
             <div className='flex items-start justify-between w-full'>
-                <div className="flex flex-col items-start gap-[0.5rem]">
+                <div className="flex flex-col items-start gap-[0.5rem]"> 
                     <div className="flex items-center gap-[1rem]">
                         <HashTag className="size-8 opacity-50" color='#292929'/>
                         <span className="text-3xl text-[#ff6b00] font-bold leading-none">{referenceNumber}</span>
@@ -88,6 +90,10 @@ function OrderItemDetailForm ({
                         
                         <button 
                             disabled={orderData?.status !== 'Completed'}
+                            onClick={()=>{
+                                setIsReviewModalOpen(true);
+                                
+                            }}
                             className={`flex p-[0.75rem] bg-[#ff6b00] 
                                 ${orderData?.status === 'Completed' 
                                     ? 'hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
@@ -111,6 +117,7 @@ function OrderItemDetailForm ({
 
             <FileItemsTable
                 orderItems={orderItems} 
+                serviceName={orderData?.service_name}
                 openFileDetail={(id: string)=>handleSelectFileItem(id)}
                 orderTotal={Number(orderData?.order_total)}
             />

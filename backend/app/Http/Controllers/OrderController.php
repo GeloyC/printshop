@@ -102,7 +102,7 @@ class OrderController extends Controller
                 $order->user_id,
                 NotificationType::OrderNotification->value,
                 OrderStatus::OrderPlaced->value,
-                "Your order {$order->reference_number}",
+                "Your order {$order->reference_number} is successfully placed!",
                 "/order/{$order->reference_number}",
                 now(),
                 null
@@ -219,6 +219,7 @@ class OrderController extends Controller
                 o.rfp_proof_image_url,
                 o.created_at,
                 o.updated_at,
+                s.name AS service_name,
 
                 COALESCE(SUM(oi.total_price), 0) AS order_total,
 
@@ -264,6 +265,8 @@ class OrderController extends Controller
                 ON oi.order_id = o.id
             LEFT JOIN users AS u
                 ON o.user_id = u.id
+            LEFT JOIN services AS s
+                ON s.id = oi.service_id
 
             WHERE
                 o.user_id = ?
@@ -272,7 +275,8 @@ class OrderController extends Controller
             GROUP BY
                 o.id,
                 u.name,
-                u.id;
+                u.id,
+                s.name;
         ", 
         [$userId, $reference_number]);
 
@@ -431,7 +435,7 @@ class OrderController extends Controller
                     $message = 'completed';
                     break;
                 case OrderStatus::Cancelled->value:
-                    $message = 'cancelled successfully';
+                    $message = 'succesfully cancelled';
                     break;
                 default:
                     $message = null;

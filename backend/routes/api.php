@@ -6,6 +6,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ReviewController;
 
 
 Route::get('/test', function () {
@@ -31,15 +32,21 @@ Route::middleware(['auth'])->group(function () {
     Route::patch("/order/cart/item/{id}/subtract", [CartItemController::class, 'subtractItemQuantity']);
     Route::patch("order/cart/item/{id}/configuration", [CartItemController::class, 'updateItemConfiguration']);
     Route::delete("/order/cart/item/{id}/delete", [CartItemController::class, 'destroy']);
+
+
     Route::post("/order/cart/checkout", [OrderController::class, 'checkout']);
     Route::get("/order/list" , [OrderController::class, 'getOrdersByStatus']);
     Route::get("/order/list/count", [OrderController::class, 'getOrderPlacedCount']);
     Route::get("/order/item/{reference_number}", [OrderController::class, 'getOrderItemData']);
     Route::patch("/order/item/cancel-order/{reference_number}", [OrderController::class, 'cancelOrder']);
     Route::get("/order/status/item-count", [OrderController::class, 'getOrderCounts']);
+
+
     Route::get("/notifications", [NotificationController::class, 'getNotifications']);
     Route::patch("/notification/{id}/mark-as-read", [NotificationController::class, 'markAsReadNotificaiton']);
     Route::delete("/notification/{id}", [NotificationController::class, 'deleteNotification']);
+
+    Route::post("/review", [ReviewController::class, 'sendReview']);
 });
 
 

@@ -1,5 +1,5 @@
 import './App.css'
-import { createBrowserRouter, BrowserRouter, Routes, Route, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 import ClientLayout from './layouts/client.layout'
 import Home from './pages/client/Home/Home' 
