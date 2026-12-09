@@ -73,8 +73,8 @@ function NavBar () {
                 </div>
 
 
-                <div className="relative flex items-center justify-end w-full h-full gap-[0.75rem]">
-                    <div className="flex items-center gap-[0.5rem] border-r border-[#fff]/50 pr-[0.75rem]">
+                <div className="relative flex items-center justify-end w-full h-full">
+                    <div className="flex items-centerborder-r border-[#fff]/50 pr-[0.75rem]">
                         <CartButton 
                             closeDropdowns={handleCloseDropdowns}
                             itemCount={cartCount}

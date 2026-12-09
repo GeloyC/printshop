@@ -21,7 +21,7 @@ function OrderItemConfiguration ({
 }: OrderItemConfigurationProp) {
 
     
-
+    console.log(itemDetail);
     return (
         <div className="move-to-left flex flex-1 flex-col max-w-[400px] h-full bg-[#fafafa] border-l border-[#292929]/15">
             <div className="flex justify-between items-center p-[1rem] w-full bg-[#fafafa] border-b border-[#292929]/15">
@@ -42,6 +42,11 @@ function OrderItemConfiguration ({
                 >
                     <span className="text-sm text-[#b90000] leading-none font-bold">Close</span>
                 </button>
+            </div>
+
+            <div className="flex flex-col w-full p-[1rem] gap-[0.5rem] border-b border-[#292929]/15">
+                <span className="text-sm text-[#292929]/75 font-bold">Service</span>
+                <span className="text-sm text-[#292929] font-bold">{itemDetail?.service_name}</span>
             </div>
 
             <div className="flex flex-col w-full p-[1rem] gap-[0.5rem] border-b border-[#292929]/15">

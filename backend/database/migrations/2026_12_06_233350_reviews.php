@@ -15,7 +15,6 @@ return new class extends Migration
             $table->uuid()
                 ->primary()
                 ->default(DB::raw('uuidv7()'));
-            $table->string('service_name');
             $table->foreignUuid('user_id')
                 ->nullable()
                 ->constrained('users')

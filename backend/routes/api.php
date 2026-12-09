@@ -61,4 +61,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::patch("/admin/order/status", [OrderController::class, 'updateOrderStatus']);
     Route::get("/admin/order/{id}/file-download", [OrderController::class, 'downloadFile']);
     Route::patch("/admin/order/{reference_number}/proof-image", [OrderController::class, 'uploadReadyForPickUpImageProof']);
+
+    Route::get("/admin/reviews", [ReviewController::class, 'getReviews']);
 });

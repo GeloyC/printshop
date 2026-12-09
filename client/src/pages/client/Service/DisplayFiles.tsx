@@ -238,7 +238,7 @@ function DisplayFiles ({
                         onClick={handleRemoveAllFiles} 
                         disabled={AddToCartPending}
                         title="Remove all file/s"
-                        className="group flex items-center p-[0.75rem] gap-[0.5rem] active:opacity-75 cursor-pointer transition-all duration-100"
+                        className="group flex items-center p-[0.75rem] px-[1rem] gap-[0.5rem] active:opacity-75 cursor-pointer transition-all duration-100"
                     >
                         <Delete className="size-5 opacity-25 group-hover:opacity-100 transition-all duration-100" color="#292929"/>
                         <span className={`flex text-sm text-[#292929] text-nowrap font-bold leading-none ${AddToCartPending && 'opacity-50'}`}>Remove all files</span>
@@ -246,13 +246,11 @@ function DisplayFiles ({
                 </div>
 
                 <div className="flex flex-1 h-full bg-[#ffdca3]">
-                    <div className="flex items-center px-[1rem] w-full h-full rounded-bl-[15px] bg-[#fff8ec]">
-                        <span className="text-sm font-bold text-[#404040]">Total files: {files.length}</span>
-                    </div>
+                    <div className="flex items-center px-[1rem] w-full h-full rounded-bl-[15px] bg-[#fff8ec]"/>
                 </div>
 
                 
-                <button onClick={()=>handleAddToCart()} disabled={isAddToCartDisabled} className={`group flex items-center gap-[0.5rem] p-[0.5rem] px-[0.75rem] ${isAddToCartDisabled ? 'cursor-not-allowed' : 'active:opacity-75 cursor-pointer'} transition-all duration-100 bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-full transition-all duration-200`}>
+                <button onClick={()=>handleAddToCart()} disabled={isAddToCartDisabled} className={`group flex items-center gap-[0.5rem] p-[0.5rem] px-[0.75rem] ${isAddToCartDisabled ? 'cursor-not-allowed' : 'active:opacity-75 cursor-pointer hover:bg-[#cc4c02] active:bg-[#ff6b00]'} transition-all duration-100 bg-[#ff6b00] rounded-full transition-all duration-200`}>
                     <CartIcon className={`size-5 ${isAddToCartDisabled ? 'opacity-50' : 'opacity-100 group-hover:opacity-100'} transition-all duration-200`} color={`${isAddToCartDisabled ? '#fafafa' : '#fafafa'}`} />
 
                     <div className="flex items-center ">

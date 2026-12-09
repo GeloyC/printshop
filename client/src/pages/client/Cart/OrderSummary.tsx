@@ -16,6 +16,8 @@ import { useUserContext } from "../../../context/userContext";
 import LoadingSpinner from "../../../components/ui/LoadingSpinner/LoadingSpinner";
 
 
+import ExclamationIcon from '/src/assets/icon/exclamation-mark.svg?react';
+
 type OrderSummaryProp = {
     fileQuantity: number
     subTotalPrice: number
@@ -67,6 +69,7 @@ function OrderSummary ({
         }
     });
 
+    const isAdmin = user?.role === 'admin';
 
 
     return (
@@ -78,7 +81,14 @@ function OrderSummary ({
                 <span className="text-[16px] text-[#292929] font-bold">{currencyFormat(Number(subTotalPrice))}</span>
             </div>
 
-            <button onClick={() => handleCheckout.mutate()} className="flex items-center justify-center gap-[0.3rem] bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] w-full py-[0.5rem] rounded-[5px] cursor-pointer transition-all duration-200">
+            <button 
+                onClick={() => handleCheckout.mutate()} 
+                className={`flex items-center justify-center gap-[0.3rem] bg-[#ff6b00] 
+                    ${isAdmin
+                        ? 'opacity-50 cursor-not-allowed'
+                        : 'hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
+                    } w-full py-[0.5rem] rounded-[5px] transition-all duration-200`}
+            >
                 {handleCheckout.isPending ? (
                     <>
                         <span className="text-[16px] text-[#fff]">Confirming order </span>
@@ -88,6 +98,13 @@ function OrderSummary ({
                     <span className="text-[16px] text-[#fff]">Confirm Order</span>
                 )}
             </button>
+            
+            {isAdmin && (
+                <div className="flex items-center justify-center w-full gap-[0.5rem]">
+                    <ExclamationIcon className="size-3 opacity-50" color="#b90000"/>
+                    <span className="text-sm text-[#b90000] leading-none">Placing an order is disabled for Admin user.</span>
+                </div>
+            )}
         </section>
     )
 }

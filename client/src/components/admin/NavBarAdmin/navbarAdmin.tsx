@@ -4,7 +4,10 @@ import { useState } from "react";
 // icon
 import Service from '/src/assets/icon/service.svg?react'
 import Orders from '/src/assets/icon/orders.svg?react'
+import Reviews from '/src/assets/icon/reviews.svg?react'
 import AdminUserIcon from "./AdminUserIcon";
+
+
 import { useUserContext } from "../../../context/userContext";
 
 
@@ -44,6 +47,18 @@ function NavbarAdmin () {
                         <Orders className={`size-4 opacity-50 group-hover:opacity-100 transition-all duration-200`} />
                         <span className={`text-sm text-[#292929] font-[600]`}>
                             Orders
+                        </span>
+                    </Link>
+
+                    <Link to="/admin/reviews" 
+                        className={`
+                            group flex items-center jsutify-start w-full hover:bg-[#e6e6e6] active:bg-[#ffdca5] rounded-[5px] p-[0.5rem] gap-[0.5rem]
+                            ${location.pathname === '/admin/reviews' && 'bg-[#e6e6e6]'}
+                        `}
+                    >
+                        <Reviews className={`size-4 opacity-50 group-hover:opacity-100 transition-all duration-200`} />
+                        <span className={`text-sm text-[#292929] font-[600]`}>
+                            Reviews
                         </span>
                     </Link>
                 </div>

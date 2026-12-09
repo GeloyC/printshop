@@ -220,7 +220,6 @@ class OrderController extends Controller
                 o.is_rated,
                 o.created_at,
                 o.updated_at,
-                s.name AS service_name,
 
                 COALESCE(SUM(oi.total_price), 0) AS order_total,
 
@@ -248,6 +247,7 @@ class OrderController extends Controller
                         JSON_BUILD_OBJECT(
                             'id', oi.id,
                             'file_url', oi.file_url,
+                            'service_name', s.name,
                             'metadata', oi.metadata,
                             'configuration', oi.configuration,
                             'slug', oi.slug,
@@ -276,8 +276,7 @@ class OrderController extends Controller
             GROUP BY
                 o.id,
                 u.name,
-                u.id,
-                s.name;
+                u.id;
         ", 
         [$userId, $reference_number]);
 
@@ -355,6 +354,7 @@ class OrderController extends Controller
                             'metadata', oi.metadata,
                             'configuration', oi.configuration,
                             'slug', oi.slug,
+                            'service_name', s.name,
                             'additional_instruction', oi.additional_instruction,
                             'quantity', oi.quantity,
                             'unit_price', oi.unit_price,
@@ -370,6 +370,8 @@ class OrderController extends Controller
                 ON oi.order_id = o.id
             LEFT JOIN users AS u
                 ON o.user_id = u.id
+            LEFT JOIN services AS s
+                ON s.id = oi.service_id
 
             WHERE
                 o.reference_number = ?

@@ -10,13 +10,11 @@ import { useUserContext } from '../../../context/userContext';
 
 type ReviewModalProp = {
     close: () => void,
-    serviceName: string,
     orderItemId: string
 }
 
 function ReviewModal ({
     close,
-    serviceName,
     orderItemId
 }: ReviewModalProp) {
 
@@ -41,7 +39,6 @@ function ReviewModal ({
 
     const handleSendReview = () => {
         const payload = {
-            service_name: serviceName,
             user_id: isAnonymous ? null : user.id,
             order_id: orderItemId,
             is_anonymous: isAnonymous,

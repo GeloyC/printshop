@@ -15,6 +15,7 @@ export type OrderItem = {
     metadata: Metadata,
     configuration: SelectedOption[],
     slug: string,
+    service_name: string,
     additional_instruction?: string,
     quantity: number,
     unit_price: string,
@@ -51,7 +52,6 @@ export type OrderData = {
     order_status_histories: OrderStatusHistoriesType[],
     order_items: string
     rfp_proof_image_url?: string,
-    service_name: string,
     is_rated: boolean
 }
 

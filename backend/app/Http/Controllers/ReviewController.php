@@ -16,7 +16,6 @@ class ReviewController extends Controller
     public function sendReview(Request $request) {
         
         $validated = $request->validate([
-            'service_name' => ['required', 'string'],
             'user_id' => ['nullable', 'uuid'],
             'order_id' => ['required', 'uuid'],
             'is_anonymous' => ['required', 'boolean'],
@@ -27,7 +26,6 @@ class ReviewController extends Controller
         $transaction = DB::transaction(function () use ($validated) {
             
             $review = Reviews::create([
-                'service_name' => $validated['service_name'],
                 'user_id' => $validated['user_id'] ?? null,
                 'order_id' => $validated['order_id'],
                 'is_anonymous' => $validated['is_anonymous'],
@@ -51,5 +49,11 @@ class ReviewController extends Controller
             'message' => 'review sent successfully',
             $transaction
         ]);
+    }
+
+
+    public function getReviews () {
+        $reviews = Reviews::query()->get();
+        return response()->json($reviews);
     }
 }

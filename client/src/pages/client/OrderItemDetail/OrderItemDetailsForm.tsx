@@ -128,7 +128,6 @@ function OrderItemDetailForm ({
 
             <FileItemsTable
                 orderItems={orderItems} 
-                serviceName={orderData?.service_name}
                 openFileDetail={(id: string)=>handleSelectFileItem(id)}
                 orderTotal={Number(orderData?.order_total)}
             />

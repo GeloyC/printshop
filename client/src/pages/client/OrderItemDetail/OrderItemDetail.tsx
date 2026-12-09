@@ -17,7 +17,7 @@ function OrderItemDetail () {
     const { reference_number } = useParams();
     const { data: orderData, isLoading:IsOrderDataLoading } = useGetOrderItemData(String(reference_number) ?? '', !!reference_number);
 
-    console.log(orderData?.is_rated);
+    console.log(orderData);
 
     return (
         <>
@@ -32,7 +32,6 @@ function OrderItemDetail () {
                 <ModalWrapper>
                     <ReviewModal 
                         close={()=>setIsReviewModalOpen(false)}
-                        serviceName={orderData?.service_name ?? ""}
                         orderItemId={orderData?.id ?? ""}
                     />
                 </ModalWrapper>
