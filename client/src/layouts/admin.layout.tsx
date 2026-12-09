@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom"
 import NavbarAdmin from "../components/admin/NavBarAdmin/navbarAdmin"
 import TopNavAdmin from "../components/admin/NavBarAdmin/topnavAdmin"
+import Breadcrumb from "../components/Breadcrumb"
 
 
 function AdminLayout () {

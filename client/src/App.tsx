@@ -29,14 +29,14 @@ const router = createBrowserRouter([
         ],
     },
     {
-        element: <AdminLayout />,
+        element: <AdminLayout />, handle: { breadcrumb: 'Admin' },
         children: [
-            { path: '/admin/service', element: <ServiceAdmin /> },
-            { path: '/admin/service/:slug', element: <SelectedService /> },
-            { path: '/admin/service/create', element: <CreateService /> },
-            { path: '/admin/orders', element: <OrdersAdmin /> },
-            { path: '/admin/orders/:reference_number', element: <OrderDetail /> },
-            { path: '/admin/reviews', element: <Reviews /> }
+            { path: '/admin/service', element: <ServiceAdmin />, handle: { breadcrumb: 'Service' } },
+            { path: '/admin/service/:slug', element: <SelectedService />, handle: { breadcrumb: 'Service details' } },
+            { path: '/admin/service/create', element: <CreateService />, handle: { breadcrumb: 'Create service' } },
+            { path: '/admin/orders', element: <OrdersAdmin />, handle: { breadcrumb: 'Orders' } },
+            { path: '/admin/orders/:reference_number', element: <OrderDetail />, handle: { breadcrumb: 'Order details' } },
+            { path: '/admin/reviews', element: <Reviews />, handle: { breadcrumb: 'Reviews' } }
         ],
     },
 ]);
