@@ -7,6 +7,7 @@ import StarOutlineIcon from '/src/assets/icon/star-rating-outline.svg?react'
 import { useEffect } from 'react';
 import { useSendReview } from '../../../hooks/reviews/review.hook';
 import { useUserContext } from '../../../context/userContext';
+import LoadingSpinner from '../../ui/LoadingSpinner/LoadingSpinner';
 
 type ReviewModalProp = {
     close: () => void,
@@ -35,7 +36,7 @@ function ReviewModal ({
         setSelectedRate(rating)
     }
 
-    const { mutate:sendReview } = useSendReview();
+    const { mutate:sendReview, isPending:sendReviewPending } = useSendReview();
 
     const handleSendReview = () => {
         const payload = {
@@ -47,7 +48,10 @@ function ReviewModal ({
         }
 
         sendReview(payload);
+        close();
     }
+
+    
 
     return (
         <div className="fade-up flex flex-col p-[2rem] w-[400px] bg-[#fafafa] rounded-[15px] gap-[1rem]">
@@ -123,6 +127,9 @@ function ReviewModal ({
                     className='flex p-[0.75rem] bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-[10px] cursor-pointer'
                 >
                     <span className='text-md text-[#fafafa] font-bold leading-none'>Send review</span>
+                    {sendReviewPending && (
+                        <LoadingSpinner size={15} color='#ffffff' />
+                    )}
                 </button>
             </div>
         </div>

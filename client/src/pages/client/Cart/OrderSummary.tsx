@@ -82,6 +82,7 @@ function OrderSummary ({
             </div>
 
             <button 
+                disabled={isAdmin}
                 onClick={() => handleCheckout.mutate()} 
                 className={`flex items-center justify-center gap-[0.3rem] bg-[#ff6b00] 
                     ${isAdmin

@@ -30,7 +30,7 @@ const Breadcrumb = () => {
                             className="flex items-center gap-2"
                         >
                             {index > 0 && (
-                                <span className="text-sm text-gray-400">{`>`}</span>
+                                <span className="text-sm text-gray-400">/</span>
                             )}
 
                             {isLast ? (

@@ -53,7 +53,23 @@ class ReviewController extends Controller
 
 
     public function getReviews () {
-        $reviews = Reviews::query()->get();
+        // $reviews = Reviews::query()->get();
+        $reviews = DB::select("
+            SELECT
+                rev.is_anonymous,
+                rev.message,
+                rev.rating,
+                rev.created_at,
+                u.name AS customer_name,
+                o.reference_number
+            FROM 
+                reviews rev
+            LEFT JOIN users u ON
+                u.id = rev.user_id
+            LEFT JOIN orders o ON
+                o.id = rev.order_id;
+        ");
+
         return response()->json($reviews);
     }
 }
