@@ -10,6 +10,7 @@ import ServiceListAdmin from './ServiceListAdmin';
 
 // component
 import AdminToast from '../../../components/ui/ToastAdmin';
+import Breadcrumb from '../../../components/Breadcrumb';
 
 
 function ServiceAdmin () {
@@ -37,7 +38,7 @@ function ServiceAdmin () {
 
     return (
         <>
-            <div className="flex flex-col w-full h-full bg-[#f2f2f2] gap-[1rem]">
+            <div className="flex flex-col w-full h-full bg-[#f2f2f2]">
 
                 <div className="flex items-center justify-between h-[3.5rem] p-[0.5rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/10">
                     <span className="text-lg text-[#292929] font-bold">Service</span>
@@ -50,8 +51,10 @@ function ServiceAdmin () {
                     </Link>
                 </div>
 
-
-                <ServiceListAdmin services={services}/>
+                <div className='flex flex-col w-full gap-[1rem] p-[1rem]'>
+                    <Breadcrumb />
+                    <ServiceListAdmin services={services}/>
+                </div>
             </div>
 
             {message && (

@@ -17,6 +17,7 @@ import OrderItemConfiguration from "./OrderItemConfiguration";
 import OrderPickupProof from "./OrderPickupProof";
 import ModalWrapper from "../../../components/wrapper/ModalWrapper";
 import ProofImage from "./ProofImage";
+import Breadcrumb from "../../../components/Breadcrumb";
 
 
 
@@ -112,11 +113,10 @@ function OrderDetail () {
                 <span className="text-xl text-[#292929] font-bold">Order details</span>
             </div>
 
+
             <div className="flex w-full h-full transition-all duration-200">
-
-                <section className="flex flex-col w-full h-full p-[2rem] gap-[1.5rem]">
-                    
-
+                <section className="flex flex-col w-full h-full p-[1rem] gap-[1rem]">
+                    <Breadcrumb />  
 
                     <div className="flex flex-col w-full gap-[1rem]">
                         <div className="flex items-start justify-between w-full">

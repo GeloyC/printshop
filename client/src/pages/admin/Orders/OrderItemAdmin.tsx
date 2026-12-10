@@ -16,13 +16,9 @@ function OrderItemAdmin ({
 
     return (
         <div 
-            className="grid grid-cols-[1fr_4fr_4fr_4fr_4fr] w-full bg-[#fafafa] hover:bg-[#f2f2f2] border-b border-[#292929]/10 transition-all duration-200"
+            className="grid grid-cols-[4fr_4fr_4fr_4fr] w-full bg-[#fafafa] hover:bg-[#f2f2f2] border-b border-[#292929]/10 transition-all duration-200"
         >
-            <div className="flex items-center justify-center p-[0.75rem]">
-                <input type="checkbox" name="" id="" />
-            </div>
-
-            <Link to={`/admin/orders/${order.reference_number}`} className="flex items-center justify-start w-full py-[0.75rem]">
+            <Link to={`/admin/orders/${order.reference_number}`} className="flex items-center justify-start w-full pl-[1rem] py-[0.75rem]">
                 <span className="text-sm text-[#292929] font-bold leading-none hover:underline cursor-pointer">{order.reference_number}</span>
             </Link>
 
