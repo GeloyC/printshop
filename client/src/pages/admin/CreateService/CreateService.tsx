@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
 // icon
 import Save from '/src/assets/icon/save.svg?react'
+import CheckIcon from '/src/assets/icon/check.svg?react'
 
 
 // component
@@ -24,7 +26,6 @@ import type {
 import { createService } from "../../../api/service";
 import CSFileRequirement from "./CSFileRequirement";
 import AdminToast from "../../../components/ui/ToastAdmin";
-import LoadingSpinner from "../../../components/ui/LoadingSpinner/LoadingSpinner";
 
 
 
@@ -35,31 +36,35 @@ import LoadingSpinner from "../../../components/ui/LoadingSpinner/LoadingSpinner
 
 function CreateService () {
 
+    const [isThumbnailUploaded, setIsThumbnailUploaded] = useState<boolean>(false);
     const [thumbnailBlob, setThumbnailBlob] = useState<File|null>(null);
     const [thumbnailPrev, setThumbnailPrev] = useState<string>('')
 
-
+    // step 1
     const [basicInfo, setBasicInfo] = useState<BasicInformationType>({
         name: '',
-        description: '',
-        base_price: ''
+        description: ''
     })
-    
+    const [isBasicInfoFinished, setIsBasicInfoFinished] = useState<boolean>(false);
+
+    // step 2
     type extensionType = { extension: string }
     const [acceptedFiles, setAcceptedFiles] = useState<extensionType[]>([]);
+    const [isAcceptedFilesSelected, setIsAcceptedFilesSelected] = useState<boolean>(false);
 
+    const [isConfigurationFinished, setIsConfigurationFinished] = useState<boolean>(false);
     const [newConfig, setNewConfig] = useState<Configuration>({
         id: crypto.randomUUID(),
-        key: '',
         label: '',
+        type: '',
         options: []
     });
 
     const [configs, setConfigs] = useState<Configuration[]>([]);
     const [selectedConfigEdit, setSelectedConfigEdit] = useState<Configuration>({
         id: crypto.randomUUID(),
-        key: '',
         label: '',
+        type: '',
         options: []
     });
 
@@ -72,8 +77,8 @@ function CreateService () {
         setIsConfigFieldOpen(false);
         setNewConfig({
             id: "",
-            key: '',
             label: '',
+            type: '',
             options: []
         })
     };
@@ -87,19 +92,25 @@ function CreateService () {
         color: '#fff600'
     });
 
+    
+
     const queryClient = useQueryClient();
     const handleCreateService = useMutation({
         mutationFn: async () => {
             
-            console.log('Thumbnail:', thumbnailBlob);
-            console.log('Is File:', thumbnailBlob instanceof File); 
-            console.log('File name:', thumbnailBlob?.name);
-            console.log('File type:', thumbnailBlob?.type);
-
             const ServiceFormData = new FormData();
             ServiceFormData.append('name', basicInfo.name);
             ServiceFormData.append('description', basicInfo.description);
-            ServiceFormData.append('base_price', String(basicInfo.base_price));
+
+            const base_price = configs.reduce((total, config) => {
+                const lowestPrice = config.options.reduce((lowest, option) => {
+                    return Math.min(lowest, Number(option.price));
+                }, Infinity);
+
+                return total + lowestPrice;
+            }, 0);
+
+            ServiceFormData.append('base_price', String(base_price));
             ServiceFormData.append('file_requirements', JSON.stringify(acceptedFiles));
 
             if (thumbnailBlob) {
@@ -126,17 +137,12 @@ function CreateService () {
 
             setThumbnailBlob(null);
             setThumbnailPrev('');
-            setBasicInfo({
-                name: '',
-                description: '',
-                base_price: ''
-            });
             setAcceptedFiles([]);
             setConfigs([]);
             setNewConfig({
                 id: '',
-                key: '',
                 label: '',
+                type: '',
                 options: []
             });
 
@@ -177,47 +183,67 @@ function CreateService () {
         <>
             <div className="relative flex flex-col w-full h-full bg-[#f2f2f2]">
                 
-                <div className="sticky top-0 flex items-center justify-between w-full h-[3.5rem] bg-[#fafafa] border-b border-[#292929]/10 px-[1rem] z-10 overflow-hidden">
+                <div className="sticky top-0 flex items-center justify-between h-[3.5rem] p-[0.5rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/10">
 
                     <div className="flex items-center gap-[0.5rem]">
                         <ReturnButton/>
                         <span className="text-lg font-bold text-[#292929]">Create Service</span>
                     </div>
-
-                    <button onClick={()=>handleCreateService.mutate()} 
-                        className="flex items-center bg-gradient-to-b from-[#cc4c02] via-[#cc4c02] to-[#9a3902] hover:from-[#ff6b00] active:from-[#cc4c02] border border-[#9a3902] rounded-[10px] p-[0.75rem] gap-[0.5rem] cursor-pointer transition-all duration-200"
-                    >
-                        <span className="text-[#fff] text-[14px] leading-none">Save</span>
-                        {handleCreateService.isPending ? (
-                            <LoadingSpinner 
-                                size={20}
-                                color="#fff"
-                            />
-                        ):(
-                            <Save className="size-4" color="#fff"/>
-                        )}
-                    </button>
                 </div>
 
-                {handleCreateService.isPending && ( 
-                    <div className={`absolute inset-0 flex h-full bg-[#292929]/15 ${handleCreateService.isPending ? 'opacity-100' : 'opacity-0'} z-10 transition-all duration-200`}/>
+                {!handleCreateService.isSuccess && (
+                    <div className="grid grid-cols-4 items-center w-full gap-[0.3rem]">
+                        {basicInfo.name && basicInfo.description && (
+                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                                <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
+                                <span className="text-sm text-[#292929] font-bold leading-none">1. Basic Information</span>
+                            </div>
+                        )}
+
+                        {acceptedFiles.length > 0 && (
+                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                                <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
+                                <span className="text-sm text-[#292929] font-bold leading-none">2. File requirements</span>
+                            </div>
+                        )}
+
+                        {configs.length > 0 && (
+                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                                <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
+                                <span className="text-sm text-[#292929] font-bold leading-none">3. Service Configuration</span>
+                            </div>
+                        )}
+
+                        {(thumbnailBlob || thumbnailPrev) && (
+                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                                <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
+                                <span className="text-sm text-[#292929] font-bold leading-none">4. Thumbnail</span>
+                            </div>
+                        )}
+                    </div>
                 )}
 
-                <div className={`grid grid-cols-[6fr_4fr] w-full flex-1 h-full gap-[1rem] p-[2rem] overflow-y-auto thin-scrollbar`}>
+                <div className={`flex flex-col w-full h-[calc(100dvh-3.5rem)] items-center justify-center gap-[2rem] p-[2rem] overflow-y-auto thin-scrollbar`}>
 
-                    
-
-                    <div className="flex flex-col w-full gap-[1.5rem]">
+                    {!isBasicInfoFinished && (
                         <CreateServiceBasicInformation 
                             basicInfo={basicInfo}
                             setBasicInfo={setBasicInfo}
+                            setIsBasicInfoFinished={setIsBasicInfoFinished}
                         />
+                    )}
 
+                    {isBasicInfoFinished && !isAcceptedFilesSelected && (
                         <CSFileRequirement 
                             acceptedFiles={acceptedFiles}
                             setAcceptedFiles={setAcceptedFiles}
+                            setIsAcceptedFilesSelected={setIsAcceptedFilesSelected}
+                            setIsConfigurationFinished={setIsConfigurationFinished}
+                            goBack={()=>setIsBasicInfoFinished(false)}
                         />
+                    )}
 
+                    {!isConfigurationFinished && isAcceptedFilesSelected && (
                         <CSConfiguration 
                             isConfigFieldOpen={isConfigFieldOpen}
                             setIsConfigFieldOpen={setIsConfigFieldOpen}
@@ -225,15 +251,48 @@ function CreateService () {
                             setConfigs={setConfigs}
                             setSelectedConfigEdit={setSelectedConfigEdit}
                             openEditModal={()=>setIsConfigEditModalOpen(true)}
+                            setIsConfigurationFinished={setIsConfigurationFinished}
+                            setIsThumbnailUploaded={setIsThumbnailUploaded}
+                            goBack={() => {
+                                setIsConfigurationFinished(true);
+                                setIsAcceptedFilesSelected(false);
+                                setIsThumbnailUploaded(true)
+                            }}
                         />
-                    </div>
+                    )}
 
-                    <ThumbnailComp 
-                        thumbnailPrev={thumbnailPrev}
-                        thumbnailBlob={thumbnailBlob}
-                        setThumbnailBlob={setThumbnailBlob}
-                        setThumbnailPrev={setThumbnailPrev}
-                    />
+                    {!isThumbnailUploaded && !handleCreateService.isSuccess && isConfigurationFinished &&(
+                        <ThumbnailComp 
+                            thumbnailPrev={thumbnailPrev}
+                            thumbnailBlob={thumbnailBlob}
+                            setThumbnailBlob={setThumbnailBlob}
+                            setThumbnailPrev={setThumbnailPrev}
+                            setIsThumbnailUploaded={setIsThumbnailUploaded}
+                            handleCreateService={()=>handleCreateService.mutate()}
+                            isPending={handleCreateService.isPending}
+                            goBack={()=>{
+                                setIsThumbnailUploaded(true)
+                                setIsConfigurationFinished(false)
+                            }}
+                        /> 
+                    )}
+
+                    {handleCreateService.isSuccess && (
+                        <div className="flex flex-col items-center justify-center gap-[2rem]">
+                            <div className="flex items-center justify-center p-[0.5rem] bg-[#498d49] rounded-full">
+                                <CheckIcon className="size-10" color="#ffffff"/>
+                            </div>
+
+                            <div className="flex flex-col items-center gap-[0.5rem]">
+                                <span className="text-2xl leading-none font-bold text-[#292929]">Success!</span>
+                                <span className="text-md leading-none text-[#292929]">{`${basicInfo.name} was created successfully. Users can now view and avail the service.`}</span>
+                            </div>
+
+                            <Link to="/admin/service" className="flex items-center p-[0.75rem] rounded-[10px] bg-[#292929] cursor-pointer">
+                                <span className="text-sm font-bold text-[#fafafa] leading-none">Go back to Services</span>
+                            </Link>
+                        </div>
+                    )}
                 </div>
 
             </div>

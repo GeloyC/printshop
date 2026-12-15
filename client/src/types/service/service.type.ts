@@ -2,12 +2,11 @@
 export type BasicInformationType = {
     name: string,
     description: string,
-    base_price: string
+    base_price?: string // remove this later
 }
 
 export type ConfigurationType = 
     '' 
-    | "text" 
     | "select" 
     | "checkbox" 
     | "radio";
@@ -15,15 +14,14 @@ export type ConfigurationType =
 export type ConfigurationOptions = { 
     id: string, 
     option: string, 
-    price: number 
+    price: string 
 }
 
 
 export type Configuration = {
     id: string,
-    key: string,
     label: string,
-    type?: ConfigurationType | null,   
+    type: ConfigurationType | string,   
     options: ConfigurationOptions[]
 }
 

@@ -14,10 +14,10 @@ function ServiceItem ({
 }: ServiceItemProp) {
 
     return (
-        <Link to={`/admin/service/${service.slug}`} className='group flex flex-col gap-[0.5rem] h-[300px] p-[0.5rem] bg-[#fafafa] hover:border-[#ffc36d] hover:bg-[#fff0d3] rounded-[10px] w-full border border-[#292929]/20 cursor-pointer transition-all duration-200'>
+        <Link to={`/admin/service/${service.slug}`} className='group flex flex-col gap-[0.5rem] h-[300px] p-[0.5rem] bg-[#fafafa] hover:border-[#ff6b00] rounded-[10px] w-full border-2 border-[#292929]/20 cursor-pointer transition-all duration-200'>
 
             <div className='flex items-center justify-center bg-[#fff0d3] overflow-hidden rounded-[5px]'>
-                <img src={`${cloudflare_url}${service.thumbnail_url}`} alt="" className='object-cover w-full h-full'/>
+                <img src={`${cloudflare_url}${service.thumbnail_url}`} alt="" loading='lazy' className='object-cover w-full h-full'/>
             </div>
             <div className='flex flex-col w-full px-[0.2rem]'>
                 <span className='group-hover:underline group-active:text-[#292929]/75 text-[16px] text-[#292929] font-bold'>{service?.name}</span>

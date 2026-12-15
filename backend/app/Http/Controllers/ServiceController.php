@@ -107,8 +107,8 @@ class ServiceController extends Controller
     }
 
 
-    public function store (Request $request) {
-        
+    public function store(Request $request) {
+
         $request->merge([
             'file_requirements' => json_decode(
                 $request->input('file_requirements', ''),
@@ -123,7 +123,7 @@ class ServiceController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string'],
             'description' => ['required', 'string', 'max:5000'],
-            'base_price' => ['required', 'numeric', 'decimal:0,2', 'min:0' ],
+            'base_price' => ['required', 'numeric', 'decimal:0,2'],
             'file_requirements' => ['required', 'array'],
             'thumbnail_file' => [
                 'nullable',
@@ -135,14 +135,8 @@ class ServiceController extends Controller
             'slug' => ['required', 'string'],
         ]);
 
-        $name = $validated['name'];
-        $description = $validated['description'];
-        $base_price = $validated['base_price'];
-        $file_requirements = $validated['file_requirements'];
-        $thumbnail_file = $validated['thumbnail_file'] ?? null;
-
         $check_exist = Service::query()
-            ->where('name', $name)
+            ->where('name', $validated['name'])
             ->exists();
 
         if ($check_exist) {
@@ -153,27 +147,50 @@ class ServiceController extends Controller
 
         $path = null;
 
-        if ($thumbnail_file) {
-            $path = $thumbnail_file->store('service/thumbnail', 'r2');
+        try {
+            $service = DB::transaction(function () use ($validated, &$path) {
+
+                if (!empty($validated['thumbnail_file'])) {
+                    $path = $validated['thumbnail_file']->store(
+                        'service/thumbnail',
+                        'r2'
+                    );
+
+                    if (!$path) {
+                        throw new \RuntimeException('Thumbnail upload failed.');
+                    }
+                }
+
+                return Service::create([
+                    'name' => $validated['name'],
+                    'description' => $validated['description'],
+                    'base_price' => $validated['base_price'],
+                    'file_requirements' => $validated['file_requirements'],
+                    'thumbnail_url' => $path,
+                    'configuration' => $validated['configuration'],
+                    'slug' => $validated['slug']
+                ]);
+
+            });
+
+            return response()->json([
+                'message' => 'new service created successfully',
+                'service' => $service,
+            ]);
+
+        } catch (\Throwable $e) {
+
+            // Remove uploaded image if database operation fails
+            if ($path) {
+                Storage::disk('r2')->delete($path);
+            }
+
+            report($e);
+
+            return response()->json([
+                'message' => 'Failed to create service.'
+            ], 500);
         }
-
-        $configuration = $validated['configuration'];
-        $slug = $validated['slug'];
-
-        $service = Service::create([
-            'name' => $name,
-            'description' => $description,
-            'base_price' => $base_price,
-            'file_requirements' => $file_requirements,
-            'thumbnail_url' => $path,
-            'configuration' => $configuration,
-            'slug' => $slug
-        ]);
-
-        return response()->json([
-            'message' => 'new service created successfully',
-            'service' => $service,
-        ]);
     }
 
 

@@ -44,14 +44,14 @@ function ServiceAdmin () {
                     <span className="text-lg text-[#292929] font-bold">Service</span>
                     
                     <Link to={'/admin/service/create'} 
-                        className="flex items-center h-full bg-gradient-to-b from-[#cc4c02] via-[#cc4c02] to-[#9a3902] hover:from-[#ff6b00] active:from-[#cc4c02] border border-[#9a3902] rounded-[10px] p-[0.75rem] gap-[0.5rem] cursor-pointer transition-all duration-200"
+                        className="flex items-center h-full bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-[10px] p-[0.75rem] gap-[0.5rem] cursor-pointer transition-all duration-100"
                     >
-                        <span className="text-[#fff] leading-none text-[14px]">New Service</span>
+                        <span className="text-[#fff] leading-none text-sm font-bold">New Service</span>
                         <Add className="size-4" color='#fff'/>
                     </Link>
                 </div>
 
-                <div className='flex flex-col w-full gap-[1rem] p-[1rem]'>
+                <div className='flex flex-col w-full h-[calc(100dvh-3.5rem)] gap-[1rem] p-[1rem] overflow-y-auto thin-scrollbar'>
                     <Breadcrumb />
                     <ServiceListAdmin services={services}/>
                 </div>

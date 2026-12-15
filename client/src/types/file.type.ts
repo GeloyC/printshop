@@ -44,7 +44,7 @@ export type SelectedOption = { // for confiugred file
     id: string,
     category: string,
     option: string,
-    price: number
+    price: string
 }
 
 export type SelectedOptions = Record<string, SelectedOption[]>;

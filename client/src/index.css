@@ -44,6 +44,15 @@ body {
     }
 }
 
+@keyframes loadStepProgress {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
 @keyframes toastPop {
     0% {
         opacity: 0%;
@@ -82,6 +91,10 @@ body {
 
 .load-progress {
     animation: loadProgress 2s ease-in-out infinite
+}
+
+.load-step-progress {
+    animation: loadStepProgress 1s ease-in-out forwards
 }
 
 .toast-pop {

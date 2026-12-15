@@ -24,7 +24,7 @@ function ConfigurationItem ({
     const isNotCreatingService = location.pathname === '/admin/service/create' ? !isEditing : isEditing;
 
     return (
-        <div className={`group flex flex-col items-start w-full ${isNotCreatingService ? 'bg-[#fff0d3]' : 'bg-[#fafafa]'} border border-[#292929]/20 rounded-[5px] p-[1rem]`}>
+        <div className={`group flex flex-col items-start w-full ${isNotCreatingService ? 'bg-[#ffc16b]' : 'bg-[#fafafa]'} rounded-[10px] p-[1rem]`}>
             <div className="flex items-center justify-between gap-[0.5rem] w-full transition-all duration-100">
                 <div className="flex items-center gap-[0.5rem]">
                     <Folder className="size-5" />
@@ -48,13 +48,8 @@ function ConfigurationItem ({
 
             <div className="flex items-center w-full gap-[1rem] opacity-50">
                 <div className="flex items-center gap-[0.3rem] border-r border-dashed border-r-[#292929]/25 pr-[1rem]">
-                    <span className="text-[14px]">Key: </span>
-                    <span className="text-[14px] font-bold">{config?.key}</span>
-                </div>
-
-                <div className="flex items-center gap-[0.3rem] border-r border-dashed border-r-[#292929]/25 pr-[1rem]">
                     <span className="text-[14px]">type: </span>
-                    <span className="text-[14px] font-bold">{config?.type}</span>
+                    <span className="text-[14px] font-bold">{config?.type.split('')[0].toUpperCase() + config.type.split('').splice(1).join('')}</span>
                 </div>
 
                 <span className="text-[14px] font-bold">{config?.options.length} options</span>

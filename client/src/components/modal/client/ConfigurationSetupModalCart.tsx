@@ -120,9 +120,9 @@ function ConfigurationSetupModalCart ({
                                         key={opt.id}
                                         id={opt.id}
                                         selectedFileId={selectedItem?.id ?? ''}
-                                        labelKey={config.key}
+                                        labelKey={config.label.toLowerCase()}
                                         option={opt.option}
-                                        price={opt.price}
+                                        price={Number(opt.price)}
                                         selected={selectedOptions[config.id]?.some(
                                             item => item.id === opt.id 
                                         ) ?? false}
@@ -159,9 +159,9 @@ function ConfigurationSetupModalCart ({
                                         key={opt.id}
                                         id={opt.id}
                                         selectedFileId={selectedItem?.id ?? ''}
-                                        labelKey={config.key}
+                                        labelKey={config.label.toLowerCase()}
                                         option={opt.option}
-                                        price={opt.price}
+                                        price={Number(opt.price)}
                                         selected={selectedOptions[config.id]?.some(
                                             item => item.id === opt.id 
                                         ) ?? false}
