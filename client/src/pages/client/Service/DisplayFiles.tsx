@@ -236,12 +236,12 @@ function DisplayFiles ({
 
                     <button 
                         onClick={handleRemoveAllFiles} 
-                        disabled={AddToCartPending}
+                        disabled={AddToCartPending || files.length === 0}
                         title="Remove all file/s"
-                        className="group flex items-center p-[0.75rem] px-[1rem] gap-[0.5rem] active:opacity-75 cursor-pointer transition-all duration-100"
+                        className={`group flex items-center p-[0.75rem] px-[1rem] gap-[0.5rem]  ${AddToCartPending || files.length === 0 ? 'cursor-not-allowed' : 'active:opacity-75 cursor-pointer'} transition-all duration-100`}
                     >
-                        <Delete className="size-5 opacity-25 group-hover:opacity-100 transition-all duration-100" color="#292929"/>
-                        <span className={`flex text-sm text-[#292929] text-nowrap font-bold leading-none ${AddToCartPending && 'opacity-50'}`}>Remove all files</span>
+                        <Delete className={`size-5 ${AddToCartPending || files.length === 0 ? 'opacity-25' : 'opacity-25 group-hover:opacity-100'} transition-all duration-100`} color="#292929"/>
+                        <span className={`flex text-sm text-[#292929] text-nowrap font-bold leading-none ${AddToCartPending || files.length === 0 && 'opacity-50'}`}>Remove all files</span>
                     </button>
                 </div>
 
@@ -295,8 +295,9 @@ function DisplayFiles ({
                             }
                         )}
                     </div>
-                    : <div className={`flex flex-1 justify-center items-center rounded-tr-[15px] bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
-                        <span className="text-md text-[#404040] font-bold">No files uploaded yet</span>
+                    : <div className={`flex flex-col flex-1 justify-center items-center rounded-tr-[15px] bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
+                        <span className="text-md text-[#292929] font-bold">No files uploaded yet</span>
+                        <span className="text-sm text-[#292929]">(Upload only {stringedRequiredFiles} files)</span>
                     </div>
                 }
             </div>

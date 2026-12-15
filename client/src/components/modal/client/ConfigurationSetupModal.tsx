@@ -224,6 +224,7 @@ function ConfigurationSetupModal ({
                                         config={config}
                                         selectedOptions={selectedOptions}
                                         setSelectedOptions={setSelectedOptions}
+                                        selectedFileId={selectedFile?.id ?? ''}
                                     />
                                 </ConfigItemWrapper>
                             )}

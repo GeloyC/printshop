@@ -4,16 +4,11 @@
 import type { 
     Configuration,
     ConfigurationOptions,
-    ConfigurationType
 } from "../../../types/service/service.type";
 
 import { useState, type SetStateAction } from "react";
 
 // icons
-import Cancel from '/src/assets/icon/close.svg?react'
-import Check from '/src/assets/icon/save-check.svg?react'
-import Delete from '/src/assets/icon/delete_v2.svg?react'
-import Edit from '/src/assets/icon/edit.svg?react'
 import ArrowDown from '/src/assets/icon/arrow-no-tail.svg?react'
 import OptionItem from "../../admin/ServiceConfiguration/OptionItem";
 

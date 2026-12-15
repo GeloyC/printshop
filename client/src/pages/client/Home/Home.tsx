@@ -9,7 +9,7 @@ function Home () {
     console.log('check useServices: ', services);
 
     return (
-        <div className="flex flex-col w-full h-full items-center justify-start gap-[2rem] px-[6rem]">
+        <div className="flex flex-col w-full h-full items-center justify-start gap-[2rem] px-[6rem] mb-[2rem]">
             
             <div className='flex flex-col items-center justify-center w-full gap-[2rem] py-[4rem]'>
                 <h1 className='text-8xl text-[#292929] text-center font-[900] leading-none'>We print your files,<br/> you pick them up later</h1>

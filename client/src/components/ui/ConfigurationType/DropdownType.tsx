@@ -10,12 +10,13 @@ import type { fileConfigType } from '../../../types/file.type';
 
 type DropdownTypeProp = {
     options: ConfigurationOptions[]
+    selectedFileId: string
     config: any
     selectedOptions: SelectedOptions
     setSelectedOptions: React.Dispatch<SetStateAction<SelectedOptions>>
 }
 
-function DropdownType ({ options, config, selectedOptions, setSelectedOptions }: DropdownTypeProp) {
+function DropdownType ({ options, selectedFileId, config, selectedOptions, setSelectedOptions }: DropdownTypeProp) {
 
     const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
 
@@ -33,11 +34,17 @@ function DropdownType ({ options, config, selectedOptions, setSelectedOptions }:
         setDropdownOpen(false);
     }
 
+    const isDisabled = !selectedFileId;
+
     return (
         <>
             <div className="relative flex items-center w-full ConfigurationOptions z-20">
-                <button onClick={()=>setDropdownOpen(open=>!open)} className="flex items-center justify-between w-full p-[0.75rem] bg-[#f2f2f2]/50 border border-[#292929]/15 hover:border-[#292929]/35 active:border-[#292929]/15 cursor-pointer rounded-[5px]">
-                    <span className="text-[14px] text-[#292929] font-bold leading-none">{selectedOptions[config.id]?.[0]?.option}</span>
+                <button 
+                    disabled={isDisabled} 
+                    onClick={()=>setDropdownOpen(open=>!open)} 
+                    className={`flex items-center justify-between w-full p-[0.75rem] bg-[#f2f2f2]/50 border border-[#292929]/15 ${!isDisabled && 'hover:border-[#292929]/35 active:border-[#292929]/15 cursor-pointer'} rounded-[5px]`}
+                >
+                    <span className="text-[14px] text-[#292929] font-bold leading-none">{selectedOptions[config.id]?.[0]?.option || `Select from ${config.label}`}</span>
                     <Arrow className='size-5 -rotate-90' color='#292929' />
                 </button>
 
