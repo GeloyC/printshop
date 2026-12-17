@@ -181,7 +181,7 @@ function CreateService () {
 
     return (
         <>
-            <div className="relative flex flex-col w-full h-full bg-[#f2f2f2]">
+            <div className="relative flex flex-col w-full h-full bg-[#fafafa]">
                 
                 <div className="sticky top-0 flex items-center justify-between h-[3.5rem] p-[0.5rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/10">
 
@@ -194,30 +194,30 @@ function CreateService () {
                 {!handleCreateService.isSuccess && (
                     <div className="grid grid-cols-4 items-center w-full gap-[0.3rem]">
                         {basicInfo.name && basicInfo.description && (
-                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                            <div className="flex flex-col w-full items-start gap-[0.3rem]">
                                 <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
-                                <span className="text-sm text-[#292929] font-bold leading-none">1. Basic Information</span>
+                                <span className="text-sm text-[#292929] font-bold leading-none pl-[0.5rem]">1. Basic Information</span>
                             </div>
                         )}
 
                         {acceptedFiles.length > 0 && (
-                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                            <div className="flex flex-col w-full items-start gap-[0.3rem]">
                                 <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
-                                <span className="text-sm text-[#292929] font-bold leading-none">2. File requirements</span>
+                                <span className="text-sm text-[#292929] font-bold leading-none pl-[0.5rem]">2. File requirements</span>
                             </div>
                         )}
 
                         {configs.length > 0 && (
-                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                            <div className="flex flex-col w-full items-start gap-[0.3rem]">
                                 <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
-                                <span className="text-sm text-[#292929] font-bold leading-none">3. Service Configuration</span>
+                                <span className="text-sm text-[#292929] font-bold leading-none pl-[0.5rem]">3. Service Configuration</span>
                             </div>
                         )}
 
                         {(thumbnailBlob || thumbnailPrev) && (
-                            <div className="flex flex-col w-full items-start gap-[0.5rem]">
+                            <div className="flex flex-col w-full items-start gap-[0.3rem]">
                                 <div className={`load-step-progress flex h-[0.3rem] w-full bg-[#498d49] rounded-full`}/>
-                                <span className="text-sm text-[#292929] font-bold leading-none">4. Thumbnail</span>
+                                <span className="text-sm text-[#292929] font-bold leading-none pl-[0.5rem]">4. Thumbnail</span>
                             </div>
                         )}
                     </div>

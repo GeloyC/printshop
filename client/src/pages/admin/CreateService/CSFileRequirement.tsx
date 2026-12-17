@@ -77,11 +77,10 @@ function CSFileRequirement ({
                             onChange={()=>handleSelectExtension(ext.extension)}
                         />
                         <span 
-                            className={`text-[14px] ${selected ? 'text-[#fafafa]' : 'text-[#292929]'} font-bold leading-none`}
+                            className={`text-sm ${selected ? 'text-[#fafafa]' : 'text-[#292929]'} font-bold leading-none`}
                             >
                             {ext.extension}
                         </span>
-                        {/* {selected && <Check className="size-5" color="#fafafa" /> } */}
                     </label>
                 )})}
             </div>

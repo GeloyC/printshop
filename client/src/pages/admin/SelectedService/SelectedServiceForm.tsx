@@ -12,8 +12,8 @@ import type {
 } from "../../../types/service/service.type";
 
 // components
-import SelectedServiceBasicInformation from "./SelectedServiceBasicInformation";
-import SelectedServiceThumbnail from "./SelectedServiceThumbnail";
+import SSBasicInformation from "./SSBasicInformation";
+import SSThumbnail from "./SelectedServiceThumbnail";
 import SSConfiguration from "./SSConfiguration";
 import ReturnButton from "../../../components/ui/ReturnButton";
 import ModalWrapper from "../../../components/wrapper/ModalWrapper";
@@ -60,7 +60,6 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
     const [basicInformation, setBasicInformation] = useState<BasicInformationType>({
         name: service.name,
         description: service.description,
-        base_price: String(service.base_price)
     })
 
     const parsedFileRequirements = JSON.parse(String(service.file_requirements));
@@ -72,15 +71,15 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
 
     const [newConfig, setNewConfig] = useState<Configuration>({
         id: crypto.randomUUID(),
-        key: '',
         label: '',
+        type: '',
         options: []
     });
 
     const [selectedConfigEdit, setSelectedConfigEdit] = useState<Configuration>({
         id: crypto.randomUUID(),
-        key: '',
         label: '',
+        type: '',
         options: []
     });
 
@@ -95,12 +94,19 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
         setIsAddConfigModalOpen(false);
         setNewConfig({
             id: "",
-            key: '',
             label: '',
+            type: '',
             options: []
         })
     };
 
+    const base_price = configs.reduce((total, config) => {
+        const lowestPrice = config.options.reduce((lowest, option) => {
+            return Math.min(lowest, Number(option.price));
+        }, Infinity);
+
+        return total + lowestPrice;
+    }, 0);
 
     const queryClient = useQueryClient();
     const handleDeleteService = useMutation({
@@ -135,7 +141,6 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
     
     const serviceNameUpdated = service.name !== basicInformation.name;
     const serviceDescriptionUpdated = service.description !== basicInformation.description;
-    const serviceBasePriceUpdated = String(service.base_price) !== basicInformation.base_price;
 
     const fileRequirementUpdated =
         parsedFileRequirements.length !== acceptedFiles.length ||
@@ -156,7 +161,6 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
     const hasChanges = 
         serviceNameUpdated ||
         serviceDescriptionUpdated ||
-        serviceBasePriceUpdated ||
         fileRequirementUpdated || 
         serviceThumbnailUpdated ||
         serviceConfigUpdated;
@@ -175,8 +179,8 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                 formData.append('description', basicInformation.description);
             }
 
-            if (serviceBasePriceUpdated && basicInformation.base_price !== String(0)) {
-                formData.append('base_price', basicInformation.base_price);
+            if (base_price) {
+                formData.append('base_price', String(base_price));
             }
 
             if (fileRequirementUpdated && acceptedFiles.length !== 0) {
@@ -237,7 +241,6 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
         setBasicInformation({
             name: service.name,
             description: service.description,
-            base_price: String(service.base_price)
         });
 
         setAcceptedFiles(parsedFileRequirements);
@@ -253,14 +256,19 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
     return (
         <>
             <TopLoadingBar isLoading={checkIfLoading} />
-            <main className="relative flex flex-col w-full h-full bg-[#f2f2f2]">
+            <main className="relative flex flex-col w-full h-full bg-[#fafafa]">
                 <div className="sticky top-0 flex items-center justify-between w-full h-[3.5rem] bg-[#fafafa] p-[1rem] border-b border-[#292929]/10">
-                    <div className="flex items-center w-full gap-[0.5rem]">
-                        <ReturnButton path="/admin/service" />
-                        <span className="text-[20px] font-bold leading-none text-[#292929]">{service?.name}</span>
+                    <div className="flex items-center w-full gap-[2rem]">
+                        <div className="flex items-center gap-[0.5rem]">
+                            <ReturnButton path="/admin/service" />
+                            <span className="text-[20px] font-bold leading-none text-[#292929]">{service?.name}</span>
+                        </div>
 
                         {isEditing && (
-                            <span className="text-[14px] font-bold opacity-50">Currently editing</span>
+                            <div className="flex items-center gap-[0.3rem] bg-[#ff0000]/15 p-[0.5rem] rounded-[10px]">
+                                <div className="size-2 rounded-full bg-[#ff0000]" />
+                                <span className="text-sm text-[#b90000] font-bold leading-none">Currently editing</span>
+                            </div>
                         )}
                     </div>
 
@@ -268,11 +276,11 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
 
                         {!isEditing ? (
                             <>
-                                <button onClick={()=>setDeleteModalOpen(true)} className="flex items-center gap-[0.3rem] p-[0.75rem] px-[1rem] cursor-pointer opacity-100 hover:bg-[#b90000]/10 active:bg-transparent active:opacity-100 rounded-[5px] transition-all duration-200">
+                                <button onClick={()=>setDeleteModalOpen(true)} className="flex items-center gap-[0.3rem] p-[0.75rem] px-[1rem] cursor-pointer opacity-100 hover:bg-[#b90000]/10 active:bg-transparent active:opacity-100 rounded-[10px] transition-all duration-200">
                                     <span className="text-[14px] text-[#ff0000] font-bold leading-none">Delete</span>
                                 </button>
 
-                                <button onClick={()=>setIsEditing(true)} className="flex items-center gap-[0.3rem] bg-[#292929] hover:bg-[#292929]/80 active:bg-[#141414] p-[0.75rem] px-[1rem] rounded-[5px] cursor-pointer transition-all duration-200">
+                                <button onClick={()=>setIsEditing(true)} className="flex items-center gap-[0.3rem] bg-[#292929] hover:bg-[#292929]/80 active:bg-[#141414] p-[0.75rem] px-[1rem] rounded-[10px] cursor-pointer transition-all duration-200">
                                     <span className="text-[14px] text-[#fff] font-bold leading-none text-nowrap">Edit details</span>
                                 </button>
                             </>
@@ -281,13 +289,13 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                                 <button onClick={()=>{
                                     setIsEditing(false)
                                     handleCancelEdit()
-                                }} className="flex bg-[#f2f2f2] hover:bg-[#B1B2B5]/50 active:bg-[#f2f2f2] p-[0.75rem] px-[1rem] cursor-pointer rounded-[5px] transition-all duration-200">
+                                }} className="flex bg-[#f2f2f2] hover:bg-[#B1B2B5]/50 active:bg-[#f2f2f2] p-[0.75rem] px-[1rem] cursor-pointer rounded-[10px] transition-all duration-200">
                                     <span className="text-[14px] text-[#292929] font-bold leading-none text-nowrap">Cancel</span>
                                 </button>
 
                                 <button onClick={()=>handleUpdateService.mutate()} 
                                 disabled={!hasChanges}
-                                className={`flex items-center gap-[0.3rem] bg-[#008000] p-[0.75rem] px-[1rem] rounded-[5px] transition-all duration-200 ${!hasChanges ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0F4D0F] active:bg-[#008000] cursor-pointer'}`}>
+                                className={`flex items-center gap-[0.3rem] bg-[#008000] p-[0.75rem] px-[1rem] rounded-[10px] transition-all duration-200 ${!hasChanges ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#0F4D0F] active:bg-[#008000] cursor-pointer'}`}>
                                     <span className="text-[14px] text-[#fff] font-bold leading-none text-nowrap">Save Changes</span>
                                 </button>
                             </>
@@ -297,10 +305,11 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                 </div>
 
 
-                <div className="grid grid-cols-[6fr_4fr] flex-1 items-start w-full h-full gap-[1rem] p-[2rem] overflow-y-auto thin-scrollbar">
-                    <section className="flex flex-col w-[full] gap-[2rem]">
-                        <SelectedServiceBasicInformation 
+                <div className="grid grid-cols-[6fr_4fr] items-start w-full h-[calc(100dvh-3.5rem)] gap-[2rem] p-[2rem] px-[3rem]  overflow-y-auto thin-scrollbar">
+                    <section className="flex flex-col w-[full] gap-[3rem]">
+                        <SSBasicInformation 
                             basicInformation={basicInformation}
+                            basePrice={base_price}
                             setBasicInformation={setBasicInformation}
                             isEditing={isEditing}
                         />
@@ -321,7 +330,7 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                         />
                     </section>
 
-                    <SelectedServiceThumbnail 
+                    <SSThumbnail 
                         currentImage={thumbnailPreview}
                         setNewThumbnail={setNewThumbnail}
                         setThumbnailPreview={setThumbnailPreview}
@@ -329,6 +338,7 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                     />
                 </div>
             </main>
+
 
             {isConfigEditModalOpen && (
                 <ModalWrapper>

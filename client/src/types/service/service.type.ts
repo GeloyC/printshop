@@ -2,7 +2,6 @@
 export type BasicInformationType = {
     name: string,
     description: string,
-    base_price?: string // remove this later
 }
 
 export type ConfigurationType = 
@@ -56,6 +55,15 @@ export type ServiceItemType = {
     description: string,
     file_requirements: fileRequirement[], 
     thumbnail_url: string,
+    slug: string,
+    created_at?: string
+}
+
+export type ServiceItemAdmin = {
+    id: string,
+    name: string,
+    is_active: boolean,
+    base_price?: number,
     slug: string,
     created_at?: string
 }

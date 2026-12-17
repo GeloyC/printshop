@@ -9,7 +9,7 @@ function ReviewsForm () {
     const { data: reviews = [] } = useGetReviews();
 
     return (
-        <div className="reltive flex flex-col w-full h-full bg-[#f2f2f2]">
+        <div className="reltive flex flex-col w-full h-full bg-[#fafafa]">
             <div className="sticky top-0 flex items-center justify-between h-[3.5rem] p-[0.5rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/10">
                 <span className="text-lg text-[#292929] font-bold">Customer Reviews</span>
             </div>

@@ -37,7 +37,12 @@ function SSFileRequirement ({ acceptedFiles, setAcceptedFiles, isEditing }: File
     return (
         <div className="flex flex-col w-full gap-[1rem]">
             <div className='flex flex-col gap-[0.5rem] w-full'>
-                <span className="text-[16px] text-[#292929] font-bold leading-none">Accepted file/s</span>
+                <div className="flex items-center gap-[0.5rem]">
+                    <div className="flex items-center justify-center size-5 rounded-full bg-[#404040]">
+                        <span className="text-xs font-bold text-[#fafafa]">2</span>
+                    </div>
+                    <span className="text-md font-bold text-[#292929]">File Requirements</span>
+                </div>
                 <span className='text-[14px] leading-none opacity-75'>Select the type of file that users are allowed to upload when availing this service. This will prevent user from uploading unnecessary file/s.</span>
             </div>
 
@@ -49,7 +54,7 @@ function SSFileRequirement ({ acceptedFiles, setAcceptedFiles, isEditing }: File
                     
                     return (
                         <label htmlFor={`file_${ext.extension}`} key={ext.extension}
-                        className={`flex items-center px-[1rem] h-[2.5rem] border-2 ${selected ? 'border-[#ff6b00]' : 'border-[#292929]'} rounded-full ${isEditing && 'cursor-pointer'} bg-[#fafafa]`}>
+                        className={`flex items-center px-[1rem] h-[2.5rem] border-2 ${selected ? 'border-[#292929] bg-[#292929]' : 'border-[#292929] bg-[#fafafa]'} rounded-full ${isEditing && 'cursor-pointer'}`}>
                             <input 
                                 type="checkbox" 
                                 name={`file_${ext.extension}`} 
@@ -60,8 +65,7 @@ function SSFileRequirement ({ acceptedFiles, setAcceptedFiles, isEditing }: File
                                 onChange={()=>handleSelectExtension(ext.extension)}
                             />
                             
-                            {selected && <Check className="size-4" color="#ff6b00" /> }
-                            <span className={`text-[14px] ${selected ? 'text-[#ff6b00]' : 'text-[#292929]'} font-bold leading-none`}>{ext.extension}</span>
+                            <span className={`text-sm ${selected ? 'text-[#fafafa]' : 'text-[#292929]'} font-bold leading-none`}>{ext.extension}</span>
                         </label>
                     )}
                 )}

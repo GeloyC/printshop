@@ -51,6 +51,7 @@ Route::middleware(['auth'])->group(function () {
 
 
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/services', [ServiceController::class, 'getServicesAdmin']);
     Route::post('/service/new', [ServiceController::class, 'store']);
     Route::get("/admin/service/{slug}", [ServiceController::class, 'show']);
     Route::patch("/service/{id}", [ServiceController::class, 'update']);

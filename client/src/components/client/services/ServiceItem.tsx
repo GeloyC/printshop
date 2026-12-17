@@ -28,7 +28,7 @@ function ServiceItem ({ service }: ServiceItemProp) {
                 <ArrowDiagonal className={'size-7'} color="#FFF"/>
             </div>
 
-            <div className="flex w-full h-[250px] bg-[#fff] rounded-[10px] overflow-hidden transition-all duration-200">
+            <div className="flex w-full h-[250px] bg-[#fff] rounded-[10px] overflow-hidden shadow-lg transition-all duration-200">
                 <img src={`${cloudflare_url}${service?.thumbnail_url}`} alt="" className="object-cover w-full h-full transition-all duration-300"/>
             </div>
 

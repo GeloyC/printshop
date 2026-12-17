@@ -19,7 +19,7 @@ function NavbarAdmin () {
     const [dropdown, setDropdown] = useState<boolean>(false);
 
     return (
-        <div className={`relative flex flex-col h-full items-start justify-between bg-[#fafafa] border-r border-[#292929]/15`}>
+        <div className={`relative flex flex-col h-full items-start justify-between bg-[#f2f2f2] border-r border-[#292929]/15`}>
             <div className={`sticky top-0 flex flex-col w-full `}>
                 <div className={`flex items-center justify-start h-[3.5rem] w-full p-[0.5rem] px-[1rem] gap-[0.5rem] border-b border-[#292929]/15`}>
                     <span className="font-bold text-lg text-[#292929] leading-none">Admin PrintShop</span> 

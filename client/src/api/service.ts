@@ -11,6 +11,11 @@ export const getAllService = async () => {
     return response.data ?? [];
 }
 
+export const getAllServiceAdmin = async () => {
+    const response = await api.get('/api/admin/services');
+    return response.data;
+}
+
 export const getAdminServiceBySlug = async (slug: string) => {
     const response = await api.get(`/api/admin/service/${slug}`);
     return response.data;

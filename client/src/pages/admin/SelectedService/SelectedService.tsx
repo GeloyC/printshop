@@ -5,7 +5,7 @@ import SelectedServiceForm from "./SelectedServiceForm";
 
 // service
 
-import { useAdminSelectedService } from "../../../hooks/services/selected_service.hook";
+import { useAdminSelectedService } from "../../../hooks/services/service.hooks";
 
 function SelectedService () {
 

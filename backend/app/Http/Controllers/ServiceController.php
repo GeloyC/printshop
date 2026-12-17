@@ -24,7 +24,24 @@ class ServiceController extends Controller
                 'created_at',
                 'base_price'
             )
+            ->where('is_active', true)
             ->orderBy('created_at', 'asc')
+            ->get();
+
+        return response()->json($service);
+    }
+
+    public function getServicesAdmin () {
+        $service = Service::query()
+            ->select(
+                'id',
+                'name',
+                'slug',
+                'base_price',
+                'created_at',
+                'is_active'
+            )
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return response()->json($service);

@@ -14,7 +14,7 @@ function ReviewItem ({
 }: ReviewItemProp) {
 
     return (
-        <div key={review.uuid} className="flex flex-col items-start justify-between gap-[1rem] w-[475px] h-fit p-[1rem] bg-[#fafafa] rounded-[5px] border border-[#292929]/15 break-inside-avoid mb-[0.5rem]">
+        <div key={review.uuid} className="flex flex-col items-start justify-between gap-[1rem] w-[475px] h-fit p-[1rem] bg-[#fafafa] shadow-xs rounded-[10px] border border-[#292929]/15 break-inside-avoid mb-[0.5rem]">
 
             <div className="flex flex-col w-full gap-[0.5rem]">
                 <div className="flex flex-col w-full gap-[0.3rem]">

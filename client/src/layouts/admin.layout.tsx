@@ -7,7 +7,7 @@ import Breadcrumb from "../components/Breadcrumb"
 function AdminLayout () {
 
     return (
-        <div className="flex flex-col items-start w-full h-screen bg-[#fafafa]">
+        <div className="flex flex-col items-start w-full h-screen">
             {/* <TopNavAdmin /> */}
 
             <div className="grid grid-cols-[15%_85%] w-full h-full overflow-y-auto thin-scrollbar">

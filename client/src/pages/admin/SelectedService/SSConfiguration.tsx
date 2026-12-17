@@ -38,11 +38,16 @@ function SSConfiguration ({
     return (
         <div className="flex flex-col gap-[1rem]">
             <div className="flex items-center justify-between w-full">
-                <span className="text-[16px] font-bold">Configuration</span>
+                <div className="flex items-center gap-[0.5rem]">
+                    <div className="flex items-center justify-center size-5 rounded-full bg-[#404040]">
+                        <span className="text-xs font-bold text-[#fafafa]">3</span>
+                    </div>
+                    <span className="text-md font-bold text-[#292929]">Configuration</span>
+                </div>
 
                 {isEditing && (
-                    <button onClick={openAddConfigModal} className={`bg-[#292929] hover:bg-[#404040] active:bg-[#292929] rounded-[5px] px-[0.5rem] py-[0.3rem] cursor-pointer`}>
-                        <span className="text-[#fff] text-[14px]">+ Add configuration</span>
+                    <button onClick={openAddConfigModal} className={`flex bg-[#292929] hover:bg-[#404040] active:bg-[#292929] rounded-[10px] p-[0.75rem] cursor-pointer`}>
+                        <span className="text-[#fff] text-sm leading-none">+ Add Configuration</span>
                     </button>
                 )}
             </div>

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 // icon
 import Add from '/src/assets/icon/add.svg?react'
+import SearchIcon from '/src/assets/icon/search.svg?react'
 
 // hooks
 import { useServices } from '../../../hooks/services/useServices';
@@ -11,11 +12,13 @@ import ServiceListAdmin from './ServiceListAdmin';
 // component
 import AdminToast from '../../../components/ui/ToastAdmin';
 import Breadcrumb from '../../../components/Breadcrumb';
+import { useGetAllServiceAdmin } from '../../../hooks/services/service.hooks';
 
 
 function ServiceAdmin () {
 
-    const { data: services = [], isLoading } = useServices();
+    // const { data: services = [], isLoading } = useServices();
+    const { data: services = [], isLoading } = useGetAllServiceAdmin();
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -38,21 +41,38 @@ function ServiceAdmin () {
 
     return (
         <>
-            <div className="flex flex-col w-full h-full bg-[#f2f2f2]">
+            <div className="flex flex-col w-full h-full bg-[#fafafa]">
 
-                <div className="flex items-center justify-between h-[3.5rem] p-[0.5rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/10">
+                <div className="flex items-center h-[3.5rem] p-[0.5rem] px-[1rem] gap-[2rem] bg-[#fafafa] border-b border-[#292929]/10">
                     <span className="text-lg text-[#292929] font-bold">Service</span>
                     
-                    <Link to={'/admin/service/create'} 
-                        className="flex items-center h-full bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-[10px] p-[0.75rem] gap-[0.5rem] cursor-pointer transition-all duration-100"
-                    >
-                        <span className="text-[#fff] leading-none text-sm font-bold">New Service</span>
-                        <Add className="size-4" color='#fff'/>
-                    </Link>
+                    {/* <Breadcrumb /> */}
                 </div>
 
-                <div className='flex flex-col w-full h-[calc(100dvh-3.5rem)] gap-[1rem] p-[1rem] overflow-y-auto thin-scrollbar'>
-                    <Breadcrumb />
+                <div className='flex flex-col w-full h-[calc(100dvh-3.5rem)] gap-[2rem] p-[1rem] overflow-y-auto thin-scrollbar'>
+
+                    <div className='flex items-center justify-between w-full'>
+
+                        <div className='flex items-center h-[2rem] px-[0.3rem] gap-[0.5rem] border border-[#292929]/25 rounded-[5px]'>
+                            <SearchIcon className="size-6" />
+                            <input 
+                                type="search" 
+                                name="" 
+                                id="" 
+                                placeholder='Search'
+                                className='w-[300px] focus:outline-none text-sm text-[#292929] font-bold leading-none'
+                            />
+                        </div>
+
+                        <Link to={'/admin/service/create'} 
+                            className="flex items-center h-full w-fit bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] rounded-[5px] px-[0.75rem] gap-[0.3rem] cursor-pointer transition-all duration-100"
+                        >
+                            {/* <Add className="size-4" color='#fff'/> */}
+                            <span className="text-[#fff] leading-none text-sm font-bold">New Service</span>
+                        </Link>
+                    </div>
+
+                    
                     <ServiceListAdmin services={services}/>
                 </div>
             </div>
