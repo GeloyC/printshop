@@ -10,7 +10,6 @@ import { formatDate } from "../../../utils/formatDate";
 // icon
 import ReferenceIcon from '/src/assets/icon/reference.svg?react';
 
-
 import OrderFileItem from "./OrderFileItem";
 import currencyFormat from "../../../utils/currencyFormat";
 import OrderItemConfiguration from "./OrderItemConfiguration";
@@ -108,7 +107,7 @@ function OrderDetail () {
     
 
     return (
-        <div className="flex flex-col w-full h-full bg-[#f2f2f2]">
+        <div className="flex flex-col w-full h-full bg-[#fafafa]">
             <div className="flex items-center justify-between min-h-[3.5rem] p-[0.75rem] px-[1rem] bg-[#fafafa] border-b border-[#292929]/15">
                 <span className="text-xl text-[#292929] font-bold">Order details</span>
             </div>

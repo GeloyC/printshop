@@ -17,7 +17,7 @@ function ServiceList ({ services }: ServiceListProp) {
 
             <span className="text-xl text-[#292929] font-bold">Our Services</span>
 
-            <div className="grid grid-cols-4 w-full h-fit">
+            <div className="grid grid-cols-4 w-full h-fit gap-[1rem]">
                 {services?.map(service => (
                     <ServiceItem key={service.id}
                         service={service}

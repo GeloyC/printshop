@@ -102,8 +102,10 @@ function OrderSummary ({
             
             {isAdmin && (
                 <div className="flex items-center justify-center w-full gap-[0.5rem]">
-                    <ExclamationIcon className="size-3 opacity-50" color="#b90000"/>
-                    <span className="text-sm text-[#b90000] leading-none">Placing an order is disabled for Admin user.</span>
+                    <div className="flex items-center justify-center rounded-full bg-[#b90000] p-[0.2rem]">
+                        <ExclamationIcon className="size-2" color="#fafafa"/>
+                    </div>
+                    <span className="text-xs text-[#b90000] font-bold leading-none">Placing an order is disabled for Admin user.</span>
                 </div>
             )}
         </section>

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams, useBlocker, useNavigate } from "react-router-dom";
 import type { BlockerFunction } from 'react-router-dom';
 
@@ -42,50 +42,57 @@ function ServiceClientForm ({ service, configurations }: ServiceClientFormProp) 
     const { slug } = useParams();   
     const navigate = useNavigate();
 
-    const [selectedFile, setSelectedFile] = useState<fileItem|null>(null);
-    const [isAddingToCard, setIsAddingToCart] = useState<boolean>(false);
+    const [selectedFile, setSelectedFile] = useState<fileItem | null>(null);
+    const [isAddingToCart, setIsAddingToCart] = useState<boolean>(false);
+    const isProceedingToCartRef = useRef<boolean>(false);
     const [files, setFiles] = useState<fileItem[]>([]);
     const [error, setError] = useState<string>('');
 
     const [fileSetupModalOpen, setFileSetupModalOpen] = useState<boolean>(false);
-    
 
     const requiredFiles = service?.file_requirements.map(
         (req: { extension: string }) => req.extension
     ) ?? [];
 
-
     const currentServiceFiles = files.filter(file => file.slug === slug);
-    const allFilesConfigured = currentServiceFiles.every(
-        file => (file.configuration?.length ?? 0) > 0
-    );
     const hasCurrentServiceFiles = currentServiceFiles.length > 0;
+    const allFilesConfigured =
+        hasCurrentServiceFiles &&
+        currentServiceFiles.every(file => (file.configuration?.length ?? 0) > 0);
 
-    const shouldBlock = hasCurrentServiceFiles && !allFilesConfigured;
+    const shouldBlockNavigation = useCallback<BlockerFunction>(
+        ({ currentLocation, nextLocation }) => {
+            if (isProceedingToCartRef.current || isAddingToCart) {
+                return false;
+            }
 
-    const shouldBlockNavigation = useCallback<BlockerFunction> (
-        ({ currentLocation, nextLocation }) =>
-            currentLocation.pathname.startsWith('/service/') &&
-            shouldBlock &&
-            !isAddingToCard && 
-            currentLocation.pathname !== nextLocation.pathname,
-            
-        [shouldBlock, hasCurrentServiceFiles]
+            if (
+                !currentLocation.pathname.startsWith('/service/') ||
+                currentLocation.pathname === nextLocation.pathname ||
+                !hasCurrentServiceFiles
+            ) {
+                return false;
+            }
+
+            // If all files are configured, only allow navigating to /cart
+            if (allFilesConfigured) {
+                return nextLocation.pathname !== '/cart';
+            }
+
+            // Otherwise, files exist and at least one is unconfigured -> block
+            return true;
+        },
+        [hasCurrentServiceFiles, allFilesConfigured, isAddingToCart]
     );
-    
+
     const blocker = useBlocker(shouldBlockNavigation);
 
     const proceedToCheckOut = () => {
-        setIsAddingToCart(true)
+        isProceedingToCartRef.current = true;
+        setIsAddingToCart(true);
         setFiles([]);
-
-        if (blocker.state === 'blocked') {
-            blocker.proceed();
-            return;
-        }
-
         navigate('/cart');
-    } 
+    };
 
 
     const cartFormData = new FormData();
@@ -140,6 +147,8 @@ function ServiceClientForm ({ service, configurations }: ServiceClientFormProp) 
                     <RedirectAlert 
                         stayPage={() => blocker.reset()}
                         leavePage={() =>  {
+                            isProceedingToCartRef.current = false;
+                            setIsAddingToCart(false);
                             setFiles(prev => prev.filter(file => file.slug !== slug));
                             setSelectedFile(null);
                             blocker.proceed()

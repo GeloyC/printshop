@@ -105,7 +105,7 @@ function NavBar () {
                             <button onClick={()=>{
                                 handleOpenLogin()
                                 handleCloseDropdowns()
-                            }} className="flex items-center border-2 border-[#fff8ec] bg-transparent hover:bg-[#ffdca5] hover:border-[#ffdca5] active:bg-transparent active:border-transparent px-[1rem] h-[2.5rem] rounded-[10px] cursor-pointer transition-all duration-100">
+                            }} className="flex items-center border-2 border-transparent bg-transparent hover:bg-[#ffdca5] active:bg-transparent active:border-transparent px-[1rem] h-[2.5rem] rounded-[10px] cursor-pointer transition-all duration-100">
                                 <span className="px-[1rem] text-[14px] text-[#292929] font-bold">Login</span>
                             </button>
                             <button onClick={()=>{
