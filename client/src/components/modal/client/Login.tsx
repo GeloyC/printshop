@@ -85,7 +85,7 @@ function Login ({
                             setError(prev => ({ ...prev, email: '' }));
                         }}
                         disabled={handleLogin.isPending}
-                    className={`text-[14px] font-bold p-[0.75rem] border ${error.email ? 'border-[#ff0000]' : 'border-[#292929]/15'} focus:outline-[#ff6b00] bg-[#f2f2f2] rounded-[5px]`}/>
+                    className={`text-[14px] font-bold p-[0.75rem] border ${error.email ? 'border-[#ff0000]' : 'border-[#292929]/15'} focus:outline-[#ff6b00] bg-[#fafafa] rounded-[10px]`}/>
                     {error.email && (
                         <span className='text-[#ff0000] text-sm leading-none'>{error.email}</span>
                     )}
@@ -103,7 +103,7 @@ function Login ({
                             setError(prev => ({ ...prev, password: '' }));
                         }}
                         disabled={handleLogin.isPending}
-                    className={`text-[14px] font-bold p-[0.75rem] border ${error.password ? 'border-[#ff0000]' : 'border-[#292929]/15'} bg-[#f2f2f2] focus:outline-[#ff6b00] rounded-[5px]
+                    className={`text-[14px] font-bold p-[0.75rem] border ${error.password ? 'border-[#ff0000]' : 'border-[#292929]/15'} bg-[#fafafa] focus:outline-[#ff6b00] rounded-[10px]
                     `}/>
                     {error.password && (
                         <span className='text-[#ff0000] text-sm leading-none'>{error.password}</span>

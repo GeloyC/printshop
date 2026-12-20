@@ -24,10 +24,11 @@ function UserAccountIcon ({
     const queryClient = useQueryClient();
     const handleLogout = useMutation({
         mutationFn: () => logout(), 
-        onSuccess:  () => {
-            queryClient.invalidateQueries({ queryKey: ['user'] })
-            navigate('/');
-        }
+        onSuccess:  () => Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['user'] }),
+            queryClient.invalidateQueries({ queryKey: ['order-placed-count'] }),
+            navigate('/')
+        ])
     }); 
 
     return (

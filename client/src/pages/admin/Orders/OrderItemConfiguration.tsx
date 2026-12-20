@@ -54,10 +54,14 @@ function OrderItemConfiguration ({
                 
                 <div className="flex flex-col w-full gap-[0.5rem]">
 
-                    <div className="flex flex-1 flex-col items-start border-r border-[#292929]/15">
-                        <span className="text-sm text-[#292929]">Page/s: </span>
-                        <span className="text-sm text-[#292929] font-bold">3 Pages</span> {/* Modify this after file analyzer */}
-                    </div>
+                    {Number(itemDetail?.metadata.num_pages) !== 0 && (
+                        <div className="flex flex-1 flex-col items-start border-r border-[#292929]/15">
+                            <span className="text-sm text-[#292929]">Page/s: </span>
+                            <span className="text-sm text-[#292929] font-bold">
+                                {itemDetail?.metadata.num_pages} {`${Number(itemDetail?.metadata.num_pages) > 1 ? 'pages' : 'page'}`}
+                            </span> {/* Modify this after file analyzer */}
+                        </div>
+                    )}
 
                     <div className="flex flex-1 flex-col items-start">
                         <span className="text-sm text-[#292929]">Size: </span>

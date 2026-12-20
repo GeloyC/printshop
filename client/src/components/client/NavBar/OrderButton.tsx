@@ -23,7 +23,7 @@ function OrderButton ({closeDropdowns}:OrderButtonProp) {
                     {/* <span className="text-[14px] text-[#292929] font-bold leading-none">Folder</span> */}
                 </div>
 
-                {orderCount >= 1 && (
+                {orderCount > 0 && user && (
                     <div className='absolute -top-1 -left-1 h-[1.2rem] w-[1.2rem] flex items-center justify-center bg-[#ff6b00] rounded-full'>
                         <span className='text-[#fff] text-[12px] font-bold leading-none'>
                             {user && orderCount}

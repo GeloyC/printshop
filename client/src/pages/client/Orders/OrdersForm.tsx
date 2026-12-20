@@ -23,6 +23,7 @@ function OrdersForm ({
     orderCounts
 }: OrdersFormProp) {
 
+    const hasOrders = Array.isArray(orders) && orders.length > 0
 
     return (
         <>
@@ -38,30 +39,27 @@ function OrdersForm ({
                     />
                 </div>
 
-                    {isOrderLoading   
-                        ? (
-                            <div className="flex flex-1 items-center justify-center w-full">
-                            ... loading
-                            </div>
-                        ): orders.length == 0
-                            ? (
-                            <div className="flex flex-1 items-center justify-center w-full">
-                                <span className="text-md text-[#292929] font-bold">
-                                    {`0 results for ${status} items.`}
-                                </span>
-                            </div>
-                            ):(
-                                <div className="grid grid-cols-2 flex-col w-full gap-[0.75rem] py-[1rem]">
-                                    {orders.map(order => (
-                                        <OrderItem key={order.id}
-                                            // viewOrder={()=>handleViewOrderData(order.id)}
-                                            order={order}
-                                            
-                                        />
-                                    )) }
-                                </div>      
-                            )
-                    }
+                {isOrderLoading ? (
+                    <div className="flex flex-1 items-center justify-center w-full">
+                        ... loading
+                    </div>
+                ) : !hasOrders ? (
+                    <div className="flex flex-1 items-center justify-center w-full">
+                        <span className="text-md text-[#292929] font-bold">
+                            {`0 results for ${status} items.`}
+                        </span>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-2 w-full gap-[0.75rem] py-[1rem]">
+                        {orders.map((order) => (
+                            <OrderItem
+                                key={order.id}
+                                // viewOrder={() => handleViewOrderData(order.id)}
+                                order={order}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </>
     )

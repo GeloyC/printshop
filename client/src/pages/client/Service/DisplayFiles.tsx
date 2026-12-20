@@ -80,6 +80,8 @@ function DisplayFiles ({
                 count = await getDocxPageCount(file);
             } else if (file.type === 'application/pdf') {
                 count = await getPdfPageCount(file);
+            } else {
+                count = null;
             }
 
             const newFile: fileItem = {
@@ -146,6 +148,8 @@ function DisplayFiles ({
                 count = await getDocxPageCount(file);
             } else if (file.type === 'application/pdf') {
                 count = count = await getPdfPageCount(file);
+            } else {
+                count = null;
             }
 
             const newFile: fileItem = {
