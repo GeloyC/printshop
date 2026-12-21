@@ -189,6 +189,9 @@ class OrderController extends Controller
     }
 
 
+    
+
+
     public function getOrderPlacedCount () {
         $userId = auth()->id();
 

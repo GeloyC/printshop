@@ -5,7 +5,7 @@ import CloseIcon from '/src/assets/icon/close.svg?react'
 import StarIcon from '/src/assets/icon/star-rating.svg?react'
 import StarOutlineIcon from '/src/assets/icon/star-rating-outline.svg?react'
 import { useEffect } from 'react';
-import { useSendReview } from '../../../hooks/reviews/review.hook';
+import { useSendReview } from '../../../hooks/review.hook';
 import { useUserContext } from '../../../context/userContext';
 import LoadingSpinner from '../../ui/LoadingSpinner/LoadingSpinner';
 

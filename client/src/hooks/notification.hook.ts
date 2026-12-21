@@ -1,12 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { deleteNotification, getUserNotifications, markAsReadNotifcation } from "../../api/notification.api";
+import { 
+    deleteNotification, 
+    getUserNotifications, 
+    markAsReadNotifcation 
+} from "../api/notification.api";
+
 
 
 export const useGetUserNotifications = (user_id: string) => {
 
     return useQuery({
         queryKey: ['notifications', user_id],
-        queryFn: getUserNotifications,
+        queryFn: () => getUserNotifications(),
         enabled: !!user_id
     });
 }

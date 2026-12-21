@@ -31,7 +31,9 @@ class ServiceController extends Controller
         return response()->json($service);
     }
 
-    public function getServicesAdmin () {
+    public function getServicesAdmin (Request $request) {
+        $serviceName = $request->query('name');
+
         $service = Service::query()
             ->select(
                 'id',
@@ -41,6 +43,9 @@ class ServiceController extends Controller
                 'created_at',
                 'is_active'
             )
+            ->when($serviceName, function ($query) use ($serviceName) {
+                $query->where('name', 'ILIKE', "%{$serviceName}%");
+            })
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -52,7 +57,7 @@ class ServiceController extends Controller
         // retrieve a service base on id
 
         if (!$slug) {
-            return reponse()->json([
+            return response()->json([
                 'message' => 'invalid id',
             ]);
         }
@@ -315,4 +320,5 @@ class ServiceController extends Controller
             'message' => 'delete service success',
         ]);
     }
+
 }

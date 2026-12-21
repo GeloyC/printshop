@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { ReviewRequirement } from "../../types/review.type";
-import { getReviews, sendReview } from "../../api/review.api";
+import type { ReviewRequirement } from "../types/review.type";
+import { getReviews, sendReview } from "../api/review.api";
 
 
 export function useSendReview () {

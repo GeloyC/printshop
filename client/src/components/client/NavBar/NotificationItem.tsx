@@ -8,7 +8,7 @@ import MarkAsRead from '/src/assets/icon/seen.svg?react'
 import Delete from '/src/assets/icon/delete_v2.svg?react'
 import type { Notification } from '../../../types/notification.type'
 import { Link } from 'react-router-dom'
-import { useDeleteNotification, useMarkAsReadNotification } from '../../../hooks/notifications/notification.hook'
+import { useDeleteNotification, useMarkAsReadNotification } from '../../../hooks/notification.hook'
 import { useUserContext } from '../../../context/userContext'
 
 

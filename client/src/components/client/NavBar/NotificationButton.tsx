@@ -5,7 +5,7 @@ import { useState, type SetStateAction } from 'react'
 import NotificationIcon from '/src/assets/icon/notification_2.svg?react'
 import Arrow from '/src/assets/icon/arrow-no-tail.svg?react'
 import NotificationItem from './NotificationItem';
-import { useGetUserNotifications } from '../../../hooks/notifications/notification.hook';
+import { useGetUserNotifications } from '../../../hooks/notification.hook';
 import { useUserContext } from '../../../context/userContext';
 import type { Notification } from '../../../types/notification.type';
 

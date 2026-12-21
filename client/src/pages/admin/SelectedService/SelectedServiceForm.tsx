@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate, useLocation, useParams } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 
 // types
@@ -25,7 +25,7 @@ import ConfigurationFields from "../../../components/modal/admin/ConfigurationFi
 
 
 // utils
-import { deleteService, updateService } from "../../../api/service";
+import { deleteService, updateService } from "../../../api/service.api";
 import AdminToast from "../../../components/ui/ToastAdmin";
 import TopLoadingBar from "../../../components/ui/TopLoadingBar";
 

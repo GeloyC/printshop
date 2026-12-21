@@ -1,6 +1,6 @@
 
 import Breadcrumb from '../../../components/Breadcrumb';
-import { useGetReviews } from '../../../hooks/reviews/review.hook';
+import { useGetReviews } from '../../../hooks/review.hook';
 import ReviewItem from './ReviewItem';
 import StarFilter from './StarFilter';
 

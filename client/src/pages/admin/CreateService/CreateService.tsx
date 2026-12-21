@@ -23,7 +23,7 @@ import type {
 } from "../../../types/service/service.type";
 
 // service
-import { createService } from "../../../api/service";
+import { createService } from "../../../api/service.api";
 import CSFileRequirement from "./CSFileRequirement";
 import AdminToast from "../../../components/ui/ToastAdmin";
 

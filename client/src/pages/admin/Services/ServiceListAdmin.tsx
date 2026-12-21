@@ -3,7 +3,7 @@
 import ServiceItem from './ServiceItem';
 
 // type
-import type { ServiceItemAdmin, ServiceItemType } from '../../../types/service/service.type';
+import type { ServiceItemAdmin } from '../../../types/service/service.type';
 
 type ServiceListAdminProp = {
     services: ServiceItemAdmin[]

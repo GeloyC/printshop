@@ -8,13 +8,13 @@ import {
     getServiceConfiguration,
     getServiceConfigurations,
     getServiceNames
-} from "../api/service";
+} from "../api/service.api";
 
-export const useGetAllServiceAdmin = () => {
+export const useGetAllServiceAdmin = (name: string) => {
 
     return useQuery({
-        queryKey: ['services-admin'],
-        queryFn: getAllServiceAdmin
+        queryKey: ['services-admin', name],
+        queryFn: () => getAllServiceAdmin(name)
     })
 }
 

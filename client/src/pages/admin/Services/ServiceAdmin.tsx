@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 
 // icon
 import SearchIcon from '/src/assets/icon/search.svg?react'
 
 // hooks
-import { useServices } from '../../../hooks/service.hooks';
 import ServiceListAdmin from './ServiceListAdmin';
 
 // component
@@ -15,11 +15,14 @@ import { useGetAllServiceAdmin } from '../../../hooks/service.hooks';
 
 function ServiceAdmin () {
 
-    // const { data: services = [], isLoading } = useServices();
-    const { data: services = [], isLoading } = useGetAllServiceAdmin();
-
     const location = useLocation();
     const navigate = useNavigate();
+
+    const [searchParams, setSearchParams] = useSearchParams();
+    const service = searchParams.get('name') ?? '';
+
+    const { data: services = [], isLoading } = useGetAllServiceAdmin(service);
+
 
     const message = location.state?.message;
 
@@ -35,6 +38,8 @@ function ServiceAdmin () {
     if (location.state?.message) {
         dismissToast();
     }
+
+    console.log('searched', services);
 
 
     return (
@@ -57,6 +62,8 @@ function ServiceAdmin () {
                                 type="search" 
                                 name="" 
                                 id="" 
+                                value={service}
+                                onChange={(e)=>setSearchParams({ name: e.target.value })}
                                 placeholder='Search'
                                 className='w-[300px] focus:outline-none text-sm text-[#292929] font-bold leading-none'
                             />
@@ -71,7 +78,9 @@ function ServiceAdmin () {
                     </div>
 
                     
-                    <ServiceListAdmin services={services}/>
+                    <ServiceListAdmin 
+                        services={services}
+                    />
                 </div>
             </div>
 
