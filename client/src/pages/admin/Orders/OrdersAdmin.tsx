@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 
 import { useGetOrdersAdmin } from "../../../hooks/order.hook";
 import OrdersAdminForm from "./OrdersAdminForm";
@@ -5,11 +6,16 @@ import OrdersAdminForm from "./OrdersAdminForm";
 
 function OrdersAdmin () {
 
-    const { data: orders=[] } = useGetOrdersAdmin();
+    const [ searchParams, setSearchParams ] = useSearchParams();
+    const referenceNumber = searchParams.get('reference_number') ?? '';
+
+    const { data: orders=[] } = useGetOrdersAdmin(referenceNumber);
 
 
     return <OrdersAdminForm 
         orders={orders}
+        setSearchParams={setSearchParams}
+        referenceNumber={referenceNumber}
     />
 }
 

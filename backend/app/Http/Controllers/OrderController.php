@@ -287,8 +287,10 @@ class OrderController extends Controller
     }
 
 
-    public function getOrdersAdmin () {
+    public function getOrdersAdmin (Request $request) {
         
+        $referenceNumber = $request->query('reference_number');
+
         $orders = DB::select("
             SELECT 
                 o.id,
@@ -299,9 +301,10 @@ class OrderController extends Controller
             FROM orders AS o
             INNER JOIN users AS u
                 ON u.id = o.user_id
+            WHERE o.reference_number ILIKE ?
             ORDER BY 
                 o.created_at DESC
-        ");
+        ", ["%{$referenceNumber}%"]);
 
         return response()->json($orders);
     }

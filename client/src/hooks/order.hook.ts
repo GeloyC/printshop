@@ -55,11 +55,11 @@ export function useCancelOrder (reference_number: string|undefined, user_id: str
 
 // ------------ ADMIN API CALLES ------------- //
 
-export function useGetOrdersAdmin () {
+export function useGetOrdersAdmin (referenceNumber: string) {
 
     return useQuery({
-        queryKey: ['orders-admin'],
-        queryFn: getOrdersAdmin
+        queryKey: ['orders-admin', referenceNumber],
+        queryFn: ()=>getOrdersAdmin(referenceNumber)
     });
 }
 

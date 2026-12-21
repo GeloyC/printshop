@@ -1,19 +1,23 @@
 import Breadcrumb from "../../../components/Breadcrumb";
 import type { OrderAdmin } from "../../../types/order.type";
+import type { SetURLSearchParams } from "react-router-dom"
 import OrderItemAdmin from "./OrderItemAdmin";
 
 // icons
 import SearchIcon from '/src/assets/icon/search.svg?react'
 
 type OrdersAdminFormProp = {
-    orders: OrderAdmin[]
+    orders: OrderAdmin[],
+    setSearchParams: SetURLSearchParams,
+    referenceNumber: string
 }
 
 function OrdersAdminForm ({
     orders,
+    setSearchParams,
+    referenceNumber
 }: OrdersAdminFormProp) {
 
-    console.log(orders);
 
     return (
         <div className="relative flex flex-col w-full h-full bg-[#fafafa]">
@@ -32,8 +36,10 @@ function OrdersAdminForm ({
                         <SearchIcon className="size-6" />
                         <input 
                             type="search" 
-                            name="" 
-                            id="" 
+                            name="order_search" 
+                            id="order_search" 
+                            value={referenceNumber}
+                            onChange={(e)=>setSearchParams({ reference_number: e.target.value })}
                             placeholder='Search'
                             className='w-[300px] focus:outline-none text-sm text-[#292929] font-bold leading-none'
                         />

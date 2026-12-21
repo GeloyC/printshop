@@ -42,8 +42,10 @@ export async function cancelOrder (reference_number: string) {
 
 // Admin api calls
 
-export async function getOrdersAdmin () {
-    const response = await api.get('/api/admin/order/list');
+export async function getOrdersAdmin (referenceNumber?: string) {
+    const response = await api.get('/api/admin/order/list', {
+        params: { reference_number: referenceNumber }
+    });
     return response.data;
 }
 
