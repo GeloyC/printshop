@@ -1,8 +1,8 @@
 import axios from 'axios';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof, cancelOrder, getOrderCounts } from '../../api/order.api';
-import { useGetUser } from '../useGetUser';
+import { getOrdersByStatus, getOrderPlacedCount, getOrdersAdmin, getOrderDetail, updateOrderStatus, downloadOrderItemFile, uploadReadyForPickUpImageProof, cancelOrder, getOrderCounts } from '../api/order.api';
+import { useGetUser } from './user.hooks';
 
 
 export function useGetOrdersByStatus (status: string) {

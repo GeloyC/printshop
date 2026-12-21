@@ -1,7 +1,7 @@
 import TopLoadingBar from "../../../components/ui/TopLoadingBar";
 import { useUserContext } from "../../../context/userContext";
-import { useGetCartItems } from "../../../hooks/cart/order_item.hook";
-import { useServiceConfigurations } from "../../../hooks/services/useServices"
+import { useGetCartItems } from "../../../hooks/order_item.hook";
+import { useServiceConfigurations } from "../../../hooks/service.hooks"
 import CartForm from "./CartForm"
 
 

@@ -1,11 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
-import { getCartItemCount } from "../../api/cart_item.api";
-import { AddItemToCart } from "../../api/order_item.api";
+import { getCartItemCount } from "../api/cart_item.api";
+import { AddItemToCart } from "../api/order_item.api";
 
-import type { fileItem } from "../../types/file.type";
-import type { UserType } from "../../types/user.type";
+import type { fileItem } from "../types/file.type";
+import type { UserType } from "../types/user.type";
 
 
 

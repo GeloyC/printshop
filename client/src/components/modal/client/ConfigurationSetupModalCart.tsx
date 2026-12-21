@@ -14,7 +14,7 @@ import DropdownType from '../../ui/ConfigurationType/DropdownType';
 import TextType from '../../ui/ConfigurationType/TextType';
 
 import type { CartItemType, fileConfigType, fileItem, SelectedOption, UpdatedConfigPayload } from '../../../types/file.type';
-import { useUpdateCartItemConfiguration } from '../../../hooks/cart/order_item.hook';
+import { useUpdateCartItemConfiguration } from '../../../hooks/order_item.hook';
 import { useUserContext } from '../../../context/userContext';
 import LoadingSpinner from '../../ui/LoadingSpinner/LoadingSpinner';
 

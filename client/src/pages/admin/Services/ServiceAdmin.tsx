@@ -2,17 +2,15 @@ import { Link } from 'react-router-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 // icon
-import Add from '/src/assets/icon/add.svg?react'
 import SearchIcon from '/src/assets/icon/search.svg?react'
 
 // hooks
-import { useServices } from '../../../hooks/services/useServices';
+import { useServices } from '../../../hooks/service.hooks';
 import ServiceListAdmin from './ServiceListAdmin';
 
 // component
 import AdminToast from '../../../components/ui/ToastAdmin';
-import Breadcrumb from '../../../components/Breadcrumb';
-import { useGetAllServiceAdmin } from '../../../hooks/services/service.hooks';
+import { useGetAllServiceAdmin } from '../../../hooks/service.hooks';
 
 
 function ServiceAdmin () {

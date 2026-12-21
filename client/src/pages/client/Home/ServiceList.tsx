@@ -10,7 +10,6 @@ type ServiceListProp = {
 
 function ServiceList ({ services }: ServiceListProp) {
 
-    console.log('serviceList: ', services);
 
     return (
         <div className="flex flex-col w-full gap-[1rem]">

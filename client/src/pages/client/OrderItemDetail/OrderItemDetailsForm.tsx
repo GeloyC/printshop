@@ -12,7 +12,7 @@ import ProofImage from '../../admin/Orders/ProofImage';
 import FileItemModal from './FileItemModal';
 import FileItemsTable from './FileItemsTable';
 import CancelModalAlert from '../../../components/modal/client/CancelOrderAlert';
-import { useCancelOrder } from '../../../hooks/orders/order.hook';
+import { useCancelOrder } from '../../../hooks/order.hook';
 import { useUserContext } from '../../../context/userContext';
 
 type OrderItemDetailsFormProp = {

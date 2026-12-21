@@ -1,5 +1,5 @@
 
-import { useGetOrdersAdmin } from "../../../hooks/orders/order.hook";
+import { useGetOrdersAdmin } from "../../../hooks/order.hook";
 import OrdersAdminForm from "./OrdersAdminForm";
 
 

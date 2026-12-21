@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 
 import { useParams } from "react-router-dom";
-import { useDownloadOrderFileItem, useGetOrderDetail, useUpdateOrderStatus, useUploadReadyForPickUpImageProof } from "../../../hooks/orders/order.hook";
+import { useDownloadOrderFileItem, useGetOrderDetail, useUpdateOrderStatus, useUploadReadyForPickUpImageProof } from "../../../hooks/order.hook";
 import type { OrderData, OrderItem, OrderStatusHistoriesType } from "../../../types/order.type";
 import StatusDropdown from "../../../components/admin/Order/StatusDropdown";
 import { formatDate } from "../../../utils/formatDate";

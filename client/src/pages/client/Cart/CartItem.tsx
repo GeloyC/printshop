@@ -16,7 +16,7 @@ import Arrow from '/src/assets/icon/arrow-no-tail.svg?react';
 import type { CartItemType, fileConfigType, SelectedOption } from '../../../types/file.type'
 import currencyFormat from '../../../utils/currencyFormat'
 import makeSlugCapital from '../../../utils/makeSlugCapital'
-import { useAddCartItemQuantity, useDeleteCartItem, useSubtractCartItemQuantity } from '../../../hooks/cart/order_item.hook'
+import { useAddCartItemQuantity, useDeleteCartItem, useSubtractCartItemQuantity } from '../../../hooks/order_item.hook'
 import { useUserContext } from '../../../context/userContext'
 import ModalWrapper from '../../../components/wrapper/ModalWrapper'
 import DeleteItemFromCartAlert from '../../../components/modal/client/DeleteItemFromCartAlert'

@@ -4,7 +4,7 @@ import type { BlockerFunction } from 'react-router-dom';
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
-import { useAddToCart } from "../../../hooks/cart/cart.hooks";
+import { useAddToCart } from "../../../hooks/cart.hooks";
 
 import DisplayFiles from "./DisplayFiles"
 import ModalWrapper from "../../../components/wrapper/ModalWrapper";

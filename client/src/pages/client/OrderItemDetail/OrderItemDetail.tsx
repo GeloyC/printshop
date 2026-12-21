@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 
 // hooks
-import { useGetOrderItemData } from "../../../hooks/cart/order_item.hook";
+import { useGetOrderItemData } from "../../../hooks/order_item.hook";
 
 import OrderItemDetailForm from "./OrderItemDetailsForm";
 import ReviewModal from "../../../components/modal/client/ReviewModal";

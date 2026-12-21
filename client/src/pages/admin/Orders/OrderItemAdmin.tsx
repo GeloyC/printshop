@@ -17,7 +17,7 @@ function OrderItemAdmin ({
     
 
     return (
-        <div 
+        <li  
             className="group grid grid-cols-[2fr_4fr_3fr_4fr] w-full bg-[#fafafa] hover:bg-[#f2f2f2] border-b border-[#e6e6e6]/50 transition-all duration-200 h-[2rem]"
         >
             <Link to={`/admin/orders/${order.reference_number}`} className="flex items-center justify-start w-full px-[0.75rem] gap-[0.5rem]">
@@ -75,7 +75,7 @@ function OrderItemAdmin ({
             <div className="flex items-center justify-end w-full px-[0.75rem]">
                 <span className="text-xs font-bold text-[#292929]/50 leading-none">{formatDate(String(order.updated_at))}</span>
             </div>
-        </div>
+        </li>
     )
 }
 

@@ -17,9 +17,9 @@ import CartButton from "./CartButton";
 
 // hooks
 import ServiceContainer from "./Services/ServiceContainer";
-import { useServiceNames } from "../../../hooks/services/UseServiceNames";
+import { useServiceNames } from "../../../hooks/service.hooks";
 import { useLoginContext } from "../../../context/loginContext";
-import { useGetCartItemCount } from "../../../hooks/cart/cart.hooks";
+import { useGetCartItemCount } from "../../../hooks/cart.hooks";
 
 function NavBar () {
 

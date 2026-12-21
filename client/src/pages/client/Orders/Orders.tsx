@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom"
 import OrdersForm from "./OrdersForm"
 
 // hooks
-import { useGetOrderCount, useGetOrdersByStatus } from "../../../hooks/orders/order.hook"
+import { useGetOrderCount, useGetOrdersByStatus } from "../../../hooks/order.hook"
 
 
 function Orders () {

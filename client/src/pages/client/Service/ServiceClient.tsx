@@ -4,14 +4,17 @@
 * ServiceClient component must require a urlParams 'slug' to identify which service to display
 * TODO: create helper functions that will be called according to service selected.
 */
-import { useState } from "react";
+
 import { useParams } from "react-router-dom";
 
 import ServiceClientForm from "./ServiceClientForm";
-import { useClientSelectedService } from "../../../hooks/services/selected_service.hook";
-import { useServiceConfiguration } from "../../../hooks/services/useServices";
-
 import TopLoadingBar from "../../../components/ui/TopLoadingBar";
+
+import { 
+    useClientSelectedService, 
+    useServiceConfiguration 
+} from "../../../hooks/service.hooks";
+
 
 
 function ServiceClient () {

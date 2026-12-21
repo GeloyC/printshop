@@ -2,6 +2,8 @@ import Breadcrumb from "../../../components/Breadcrumb";
 import type { OrderAdmin } from "../../../types/order.type";
 import OrderItemAdmin from "./OrderItemAdmin";
 
+// icons
+import SearchIcon from '/src/assets/icon/search.svg?react'
 
 type OrdersAdminFormProp = {
     orders: OrderAdmin[]
@@ -23,7 +25,21 @@ function OrdersAdminForm ({
             </div>
 
 
-            <div className="flex flex-col w-full h-[calc(100dvh-3.5rem)] overflow-y-auto thin-scrollbar p-[2rem] gap-[1rem">
+            <div className="flex flex-col w-full h-[calc(100dvh-3.5rem)] overflow-y-auto thin-scrollbar p-[2rem]">
+
+                <div className="flex items-center gap-[1rem] mb-[1rem] w-full">
+                    <div className='flex items-center h-[2rem] px-[0.3rem] gap-[0.5rem] border border-[#292929]/25 rounded-[5px]'>
+                        <SearchIcon className="size-6" />
+                        <input 
+                            type="search" 
+                            name="" 
+                            id="" 
+                            placeholder='Search'
+                            className='w-[300px] focus:outline-none text-sm text-[#292929] font-bold leading-none'
+                        />
+                    </div>
+                </div>
+
                 <div className="grid grid-cols-[2fr_4fr_3fr_4fr] place-items-start w-full pb-[0.5rem] border-b border-[#e6e6e6]/50">
                     {/* 
                         count
@@ -38,13 +54,13 @@ function OrdersAdminForm ({
                     <span className="text-xs font-bold text-[#292929] leading-none opacity-50 px-[0.75rem]">Status</span>
                     <span className="text-xs font-bold text-[#292929] text-right leading-none opacity-50 w-full px-[0.75rem]">Date</span>
                 </div>
-                <div className="flex flex-col w-full">
+                <ol className="flex flex-col w-full">
                     {orders.map(order => (
                         <OrderItemAdmin key={order.id}
                             order={order}
                         />
                     ))}
-                </div>
+                </ol>
             </div>
         </div>
     )

@@ -1,12 +1,11 @@
 
 // components
 import ServiceList from "./ServiceList";
-import { useServices } from "../../../hooks/services/useServices";
+import { useServices } from "../../../hooks/service.hooks";
 
 function Home () {
 
     const { data: services=[] } = useServices();
-    console.log('check useServices: ', services);
 
     return (
         <div className="flex flex-col w-full h-full items-center justify-start gap-[2rem] px-[6rem] mb-[2rem]">

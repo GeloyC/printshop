@@ -2,7 +2,7 @@
 import { createContext, useContext } from 'react';
 
 import type { UserType } from '../types/user.type';
-import { useGetUser } from '../hooks/useGetUser';
+import { useGetUser } from '../hooks/user.hooks';
 
 type UserContextType = {
     user: UserType,

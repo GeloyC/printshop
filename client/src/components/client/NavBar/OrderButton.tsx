@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 // icon
 import Folder from '/src/assets/icon/folder.svg?react'
-import { useGetOrderPlacedCount } from '../../../hooks/orders/order.hook';
+import { useGetOrderPlacedCount } from '../../../hooks/order.hook';
 import { useUserContext } from '../../../context/userContext';
 
 type OrderButtonProp = {

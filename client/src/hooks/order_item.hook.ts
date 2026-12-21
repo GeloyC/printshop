@@ -10,9 +10,9 @@ import {
     getOrderItemData, 
     subtractItemQuantity, 
     updateCartItemConfiguration 
-} from "../../api/order_item.api";
+} from "../api/order_item.api";
 import axios from "axios";
-import type { UpdatedConfigPayload } from "../../types/file.type";
+import type { UpdatedConfigPayload } from "../types/file.type";
 
 
 
