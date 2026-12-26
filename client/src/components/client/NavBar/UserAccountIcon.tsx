@@ -10,14 +10,18 @@ type UserAccountIconProp = {
     user: UserType,
     setIsAccountDropdownOpen: React.Dispatch<SetStateAction<boolean>>
     isAccountDropdownOpen: boolean
-    closeNotif: ()=>void
+    setIsProfileModalOpen: React.Dispatch<SetStateAction<boolean>>
+    closeNotif: () => void
+    closeDropdowns: () => void
 }
 
 function UserAccountIcon ({ 
     user,
     setIsAccountDropdownOpen,
     isAccountDropdownOpen,
-    closeNotif
+    setIsProfileModalOpen,
+    closeNotif,
+    closeDropdowns
 }: UserAccountIconProp) {
 
     const navigate = useNavigate();
@@ -53,7 +57,13 @@ function UserAccountIcon ({
                     </div>
 
                     <div className="flex flex-col items-start gap-[0.2rem] p-[0.5rem] border-b border-[#292929]/25">
-                        <button className="flex items-start justify-start cursor-pointer hover:bg-[#f2f2f2] w-full p-[0.5rem] rounded-[5px]">
+                        <button 
+                            onClick={() => {
+                                setIsProfileModalOpen(true);
+                                closeDropdowns();
+                            }} 
+                            className="flex items-start justify-start cursor-pointer hover:bg-[#f2f2f2] w-full p-[0.5rem] rounded-[5px]"
+                        >
                             <span className="text-[14px] text-[#292929] font-bold leading-none">View profile</span>
                         </button>
 

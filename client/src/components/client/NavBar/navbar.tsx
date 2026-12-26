@@ -20,6 +20,7 @@ import ServiceContainer from "./Services/ServiceContainer";
 import { useServiceNames } from "../../../hooks/service.hooks";
 import { useLoginContext } from "../../../context/loginContext";
 import { useGetCartItemCount } from "../../../hooks/cart.hooks";
+import ProfileModal from "../../modal/client/ProfileModal";
 
 function NavBar () {
 
@@ -33,7 +34,7 @@ function NavBar () {
     const [isServoceDropdownOpen, setIsServiceDropdownOpen] = useState<boolean>(false);
     const [isNotifDropdownOpen, setIsNotifDropdownOpen] = useState<boolean>(false);
     const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState<boolean>(false);
-
+    const [isProfileModalOpen, setIsProfileModalOpen] = useState<boolean>(false);
 
 
     const handleCloseDropdowns = () => {
@@ -97,8 +98,10 @@ function NavBar () {
                         <UserAccountIcon 
                             user={user}
                             setIsAccountDropdownOpen={setIsAccountDropdownOpen}
+                            setIsProfileModalOpen={setIsProfileModalOpen}
                             isAccountDropdownOpen={isAccountDropdownOpen}
                             closeNotif={()=>setIsNotifDropdownOpen(false)}
+                            closeDropdowns={handleCloseDropdowns}
                         />
                     ):(
                         <div className="flex items-center gap-[0.3rem]">
@@ -136,6 +139,14 @@ function NavBar () {
                     <Login 
                         close={closeModal}
                         handleOpenSignup={handleOpenSignup}
+                    />
+                </ModalWrapper>
+            )}
+
+            {isProfileModalOpen && (
+                <ModalWrapper>
+                    <ProfileModal 
+                        setIsProfileModalOpen={setIsProfileModalOpen}
                     />
                 </ModalWrapper>
             )}

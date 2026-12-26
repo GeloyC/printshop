@@ -3,5 +3,7 @@ export type UserType = {
     name: string,
     email: string,
     profile_url: string,
-    role: string
+    role: string,
+    created_at: string,
+    updated_at: string
 }
