@@ -127,12 +127,6 @@ class OrderController extends Controller
     public function getOrderCounts(Request $request)
     {   
         $userId = auth()->id();
-        $orders = Order::query()
-            ->when($request->status, function ($query, $status) {
-                $query->where('status', $status);
-            })
-            ->latest()
-            ->paginate(10);
 
         $orderCounts = Order::query()
             ->select('status', DB::raw('COUNT(*) as total'))
@@ -141,7 +135,6 @@ class OrderController extends Controller
             ->pluck('total', 'status');
 
         return response()->json([
-            'orders' => $orders,
             'counts' => $orderCounts
         ]);
     }

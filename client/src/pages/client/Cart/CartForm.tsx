@@ -58,15 +58,22 @@ function CartForm ({ configurations, cartItems }: CartFormProp) {
                     </div>
 
                     {/* Item block */}
-                    <div className="flex flex-col w-full gap-[0.5rem]">
-                        {cartItems.map(cartItem => (
-                            <CartItem key={cartItem.id}
-                                cartItem={cartItem}
-                                openConfiguration={()=>handleOpenConfiguration(cartItem)}
-                                setSkipDeleteConfirmation={setSkipDeleteConfirmation}
-                                skipDeleteConfirmation={skipDeleteConfirmation}
-                            />
-                        ))}
+                    <div className="flex flex-col flex-1 w-full gap-[0.5rem]">
+                        {cartItems.length > 0 
+                            ? cartItems.map(cartItem => (
+                                <CartItem key={cartItem.id}
+                                    cartItem={cartItem}
+                                    openConfiguration={()=>handleOpenConfiguration(cartItem)}
+                                    setSkipDeleteConfirmation={setSkipDeleteConfirmation}
+                                    skipDeleteConfirmation={skipDeleteConfirmation}
+                                />
+                            ))
+                            : (
+                                <div className="flex flex-col flex-1 w-full items-center justify-center">
+                                    <span className="text-sm font-bold leading-tight">Nothing to see here yet.</span>
+                                </div>
+                            )
+                        }
                     </div>
                 </section>
 

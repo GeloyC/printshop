@@ -21,6 +21,7 @@ class ServiceController extends Controller
                 'name',
                 'file_requirements',
                 'slug',
+                'is_active',
                 'created_at',
                 'base_price'
             )
@@ -71,6 +72,7 @@ class ServiceController extends Controller
                 'base_price',
                 'file_requirements',
                 'configuration',
+                'is_active',
                 'created_at',
                 'updated_at'
             )
@@ -248,6 +250,7 @@ class ServiceController extends Controller
             'file_requirements' => ['sometimes', 'array'],
             'thumbnail_url' => ['sometimes', 'string'],
             'configuration' => ['sometimes', 'array'],
+            'is_active' => ['sometimes', 'boolean']
         ]);
 
         $disk = Storage::disk('r2');

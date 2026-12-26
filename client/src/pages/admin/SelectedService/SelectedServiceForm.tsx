@@ -13,7 +13,7 @@ import type {
 
 // components
 import SSBasicInformation from "./SSBasicInformation";
-import SSThumbnail from "./SelectedServiceThumbnail";
+import SSThumbnail from "./SSThumbnail";
 import SSConfiguration from "./SSConfiguration";
 import ReturnButton from "../../../components/ui/ReturnButton";
 import ModalWrapper from "../../../components/wrapper/ModalWrapper";
@@ -34,6 +34,8 @@ type SelectedServiceFormProp = {
 }
 
 function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
+
+    console.log(service);
 
     const location = useLocation();
 
@@ -65,6 +67,8 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
     const parsedFileRequirements = JSON.parse(String(service.file_requirements));
     const [acceptedFiles, setAcceptedFiles] = useState<fileRequirement[]>(parsedFileRequirements);
 
+    const [isActive, setIsActive] = useState<boolean>(service.is_active);
+    console.log(isActive, service.is_active);
 
     // todo: populate the configs with actual data from db
     const [configs, setConfigs] = useState<Configuration[]>(() => JSON.parse(service.configuration));
@@ -156,13 +160,14 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
         return JSON.stringify(a) === JSON.stringify(b);
     };
     const serviceConfigUpdated = !isEqual(JSON.parse(service.configuration), configs);
-
+    const statusChanged = isActive !== service.is_active;
 
     const hasChanges = 
         serviceNameUpdated ||
         serviceDescriptionUpdated ||
         fileRequirementUpdated || 
         serviceThumbnailUpdated ||
+        statusChanged ||
         serviceConfigUpdated;
 
 
@@ -191,6 +196,10 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                 if (newThumbnail) {
                     formData.append('thumbnail_file', newThumbnail);
                 }
+            }
+
+            if (statusChanged) {
+                formData.append('is_active', String(isActive ? 1 : 0))
             }
 
             if (serviceConfigUpdated && configs.length !== 0) {
@@ -330,12 +339,62 @@ function SelectedServiceForm ({ service }: SelectedServiceFormProp) {
                         />
                     </section>
 
-                    <SSThumbnail 
-                        currentImage={thumbnailPreview}
-                        setNewThumbnail={setNewThumbnail}
-                        setThumbnailPreview={setThumbnailPreview}
-                        isEditing={isEditing}
-                    />
+                    <section className="flex flex-col w-[full] gap-[3rem]">
+                        <SSThumbnail 
+                            currentImage={thumbnailPreview}
+                            setNewThumbnail={setNewThumbnail}
+                            setThumbnailPreview={setThumbnailPreview}
+                            isEditing={isEditing}
+                        />
+
+                        <div className="flex flex-col w-full gap-[1rem]">
+                            <div className="flex items-center gap-[0.5rem]">
+                                <div className="flex items-center justify-center size-5 rounded-full bg-[#404040]">
+                                    <span className="text-xs font-bold text-[#fafafa]">4</span>
+                                </div>
+                                <span className="text-md font-bold text-[#292929]">Status</span>
+                            </div>
+
+                            <div className="grid grid-cols-2 w-full bg-[#e6e6e6] rounded-[15px] p-[0.3rem] gap-[0.3rem]">
+                                <button 
+                                    onClick={()=>setIsActive(true)} 
+                                    disabled={!isEditing}
+                                    className={`
+                                        ${isActive 
+                                            ? 'bg-[#498d49] text-[#fafafa]' 
+                                            : ''
+                                        } 
+                                        ${isEditing
+                                            ? 'opacity-100 hover:bg-[#498d49]/50' 
+                                            : 'opacity-50'
+                                        }
+                                        py-[0.5rem] rounded-[10px] cursor-pointer
+                                    `}
+                                >
+                                    <span className="text-sm font-bold leading-none">Active</span>
+                                </button>
+
+                                <button 
+                                    onClick={()=>setIsActive(false)} 
+                                    disabled={!isEditing}
+                                    className={`
+                                        ${!isActive
+                                            ? 'bg-[#b90000] text-[#fafafa]'
+                                            : ''
+                                        } 
+                                        ${isEditing
+                                            ? 'opacity-100 hover:bg-[#b90000]/50' 
+                                            : 'opacity-50'
+                                        }
+                                        py-[0.3rem] rounded-[10px] cursor-pointer
+                                    `}
+                                >
+                                    <span className="text-sm font-bold leading-none">Inactive</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </section>
                 </div>
             </main>
 

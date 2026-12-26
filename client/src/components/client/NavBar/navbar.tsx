@@ -60,7 +60,7 @@ function NavBar () {
 
                 <div className="flex items-center justify-center w-full h-full gap-[1rem]">
                     <button onClick={()=>setIsServiceDropdownOpen(true)} className="relative group flex items-center h-full hover:bg-[#ffc36d] gap-[1rem] px-[1rem] rounded-[10px] text-[#272727] cursor-pointer transition-all duration-200">
-                        <span className="text-xl font-bold text-[#292929]">PRINT SHOP</span>
+                        <span className="text-xl font-bold text-[#292929]">The Raket Print</span>
                         <Arrow className="size-6 rotate-270 -translate-y-0.5" color="#292929"/>
                     </button>
 

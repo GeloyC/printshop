@@ -70,6 +70,9 @@ function OrderSummary ({
     });
 
     const isAdmin = user?.role === 'admin';
+    const isDisabled = 
+        isAdmin || 
+        cartItems.length === 0;
 
 
     return (
@@ -82,10 +85,10 @@ function OrderSummary ({
             </div>
 
             <button 
-                disabled={isAdmin}
+                disabled={isDisabled}
                 onClick={() => handleCheckout.mutate()} 
                 className={`flex items-center justify-center gap-[0.3rem] bg-[#ff6b00] 
-                    ${isAdmin
+                    ${isDisabled
                         ? 'opacity-50 cursor-not-allowed'
                         : 'hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
                     } w-full py-[0.5rem] rounded-[5px] transition-all duration-200`}

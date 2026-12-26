@@ -29,7 +29,7 @@ function ServiceItem ({ service }: ServiceItemProp) {
             </div>
             
 
-            <div className="flex w-full h-[70%] bg-[#fff] rounded-md border border-[#292929]/15 overflow-hidden transition-all duration-200">
+            <div className="flex w-full h-[70%] bg-[#fff] rounded-md group-hover:shadow-lg border border-[#292929]/15 overflow-hidden transition-all duration-200">
                 <img src={`${cloudflare_url}${service?.thumbnail_url}`} alt="" className="object-cover w-full h-full transition-all duration-300"/>
             </div>
 

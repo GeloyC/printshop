@@ -6,7 +6,7 @@ import DocumentItem from "./DocumentItem";
 import NoFilesWrapper from "./NoFilesWrapper";
 
 // icon
-import ArrowWithTail from '/src/assets/icon/arrow-with-tail.svg?react'
+import UploadIcon from '/src/assets/icon/upload-v3.svg?react'
 import Delete from "/src/assets/icon/folder_delete.svg?react";
 import AddIcon from '/src/assets/icon/add.svg?react'
 import CartIcon from '/src/assets/icon/cart.svg?react'
@@ -299,9 +299,13 @@ function DisplayFiles ({
                             }
                         )}
                     </div>
-                    : <div className={`flex flex-col flex-1 justify-center items-center rounded-tr-[15px] bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
-                        <span className="text-md text-[#292929] font-bold">No files uploaded yet</span>
-                        <span className="text-sm text-[#292929]">(Upload only {stringedRequiredFiles} files)</span>
+                    : <div className={`flex flex-col flex-1 justify-center items-center gap-[0.5rem] rounded-tr-[15px] bg-[#ffdca3] ${dragOver && 'blur-[5px]'}`}>
+                        <UploadIcon className="size-20 opacity-90" color="#292929" />
+
+                        <div className="flex flex-col items-center">
+                            <span className="text-md text-[#292929] font-bold">Drag & Drop your files here</span>
+                            <span className="text-sm text-[#292929]">( Upload only {stringedRequiredFiles} files )</span>
+                        </div>
                     </div>
                 }
             </div>

@@ -43,6 +43,7 @@ export type SelectedServiceType = {
     base_price: number,
     file_requirements: fileRequirement[],
     configuration: string, // backend returns a json so the type is string -> should be parsed when displaying the data
+    is_active: boolean,
     created_at: string,
     updated_at: string
 }

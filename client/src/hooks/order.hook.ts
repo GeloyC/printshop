@@ -24,10 +24,10 @@ export function useGetOrderPlacedCount () {
     });
 }
 
-export function useGetOrderCount (status?: string) {
+export function useGetOrderCount () {
     return useQuery({
-        queryKey: ['order-count', status],
-        queryFn: () => getOrderCounts(status)
+        queryKey: ['order-count'],
+        queryFn: () => getOrderCounts()
     });
 }
 
