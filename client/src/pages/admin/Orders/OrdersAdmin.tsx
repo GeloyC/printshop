@@ -8,8 +8,9 @@ function OrdersAdmin () {
 
     const [ searchParams, setSearchParams ] = useSearchParams();
     const referenceNumber = searchParams.get('reference_number') ?? '';
+    const page = searchParams.get('page');
 
-    const { data: orders=[] } = useGetOrdersAdmin(referenceNumber);
+    const { data: orders=[] } = useGetOrdersAdmin(referenceNumber, Number(page));
 
 
     return <OrdersAdminForm 

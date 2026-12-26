@@ -42,10 +42,14 @@ export async function cancelOrder (reference_number: string) {
 
 // Admin api calls
 
-export async function getOrdersAdmin (referenceNumber?: string) {
+export async function getOrdersAdmin (page: number, referenceNumber?: string) {
     const response = await api.get('/api/admin/order/list', {
-        params: { reference_number: referenceNumber }
+        params: { 
+            page: page, 
+            reference_number: referenceNumber
+        }
     });
+    
     return response.data;
 }
 

@@ -291,6 +291,20 @@ class OrderController extends Controller
         
         $referenceNumber = $request->query('reference_number');
 
+        $page = max(1, (int) $request->query('page', 1));
+        $limit = 20;
+        $offset = ($page - 1) * $limit;
+
+        $itemTotal = DB::selectOne("
+            SELECT COUNT(*) AS total
+            FROM orders AS o
+            INNER JOIN users AS u
+                ON u.id = o.user_id
+            WHERE reference_number ILIKE ?
+        ", ["%{$referenceNumber}%"])->total;
+
+        $pageCount = (int) ceil($itemTotal / $limit);
+
         $orders = DB::select("
             SELECT 
                 o.id,
@@ -304,9 +318,26 @@ class OrderController extends Controller
             WHERE o.reference_number ILIKE ?
             ORDER BY 
                 o.created_at DESC
-        ", ["%{$referenceNumber}%"]);
+            LIMIT ?
+            OFFSET ?
+        ", [
+            "%{$referenceNumber}%",
+            $limit,
+            $offset
+        ]);
 
-        return response()->json($orders);
+        return response()->json([
+            'data' => $orders,
+            'pagination' => [
+                'current_page' => $page,
+                'per_page' => $limit,
+                'total_items' => (int) $itemTotal,
+                'total_pages' => $pageCount,
+                'offset' => $offset,
+                'has_next_page' => $page < $pageCount,
+                'has_previous_page' => $page > 1
+            ]
+        ]);
     }
 
 
