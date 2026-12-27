@@ -11,12 +11,13 @@ import Logout from '/src/assets/icon/logout.svg?react'
 import Settings from '/src/assets/icon/settings.svg?react'
 import type { SetStateAction } from 'react'
 import type { UserType } from '../../../types/user.type'
+import { cloudflare_url } from '../../../utils/cloudflarePublicURL'
 
 
 type AdminUserIconProp = {
     dropdown: boolean,
     setDropdown: React.Dispatch<SetStateAction<boolean>>
-    user: UserType
+    user: UserType | null | undefined
 }
 
 
@@ -46,13 +47,14 @@ function AdminUserIcon ({
             >
                 <div
                     className={`
-                        flex items-center justify-center cursor-pointer opacity-50 group-hover:opacity-100 ${dropdown && 'opacity-100'} gap-[0.5rem] w-[2.5rem] h-[2.5rem] transition-all duration-200
+                        flex items-center justify-center cursor-pointer opacity-75 group-hover:opacity-100 ${dropdown && 'opacity-100'} gap-[0.5rem] w-[2.5rem] h-[2.5rem] transition-all duration-200
                     `}
                 >
                     {user?.profile_url ? (
-                        <img src={user?.profile_url} alt="" />
+                        <div className='flex size-[2rem] rounded-full overflow-hidden'>
+                            <img src={`${cloudflare_url}${user?.profile_url}`} alt="" />
+                        </div>
                     ):(
-                        // <span className='text-[16px] text-[#292929] font-bold leading-none'>{user?.name.split('')[0]}</span>
                         <Account className="size-5" color="#292929" />
                     )}
                 </div>
