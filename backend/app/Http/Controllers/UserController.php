@@ -35,6 +35,7 @@ class UserController extends Controller
 
         try {
             $user = auth()->user();
+            $oldProfileUrl = $user->profile_url;
 
             if (!empty($validated['profile_image'])) {
                 $profile_url = $validated['profile_image']->store(
@@ -52,6 +53,10 @@ class UserController extends Controller
                 'email' => $validated['email'] ?? $user->email,
                 'profile_url' => $profile_url ?? $user->profile_url
             ]);
+
+            if ($profile_url && $oldProfileUrl) {
+                Storage::disk('r2')->delete($oldProfileUrl);
+            }
 
             return response()->json([
                 'message' => 'Profile updated successfully',
