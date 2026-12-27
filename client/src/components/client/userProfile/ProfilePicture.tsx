@@ -2,8 +2,8 @@ import { useState, useEffect, type SetStateAction } from "react";
 import { cloudflare_url } from "../../../utils/cloudflarePublicURL";
 
 type ProfilePictureProp = {
-    profileUrl: string,
-    name: string
+    profileUrl?: string,
+    name?: string
     setProfileBlob: React.Dispatch<SetStateAction<File|null>>
     setProfilePreview: React.Dispatch<SetStateAction<string|null>>
     profileBlob: File|null
@@ -55,7 +55,7 @@ function ProfilePicture ({
                         )
                         : (
                         <span className="text-2xl font-bold text-[#292929]">
-                            {name.split('')[0].toUpperCase()}
+                            {name?.split('')[0].toUpperCase()}
                         </span>
                     )
                 }

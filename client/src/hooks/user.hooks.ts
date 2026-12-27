@@ -6,7 +6,19 @@ export function useGetUser () {
 
     return useQuery({
         queryKey: ['user'],
-        queryFn: () => getUser(),
+        queryFn: async () => {
+            try {
+                return await getUser();
+            } catch (err: any) {
+                if (err.response?.status === 401) {
+                    return null;
+                }
+
+                throw err;
+            }
+        },
+        retry: false,
+        refetchOnWindowFocus: true
     });
 };
 

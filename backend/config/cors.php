@@ -30,6 +30,7 @@ return [
     'exposed_headers' => [
         'Content-Disposition',
         'Content-Type',
+        'X-Session-Expires-At',
     ],
 
     'max_age' => 0,

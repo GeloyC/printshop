@@ -32,8 +32,8 @@ function ProfileModal ({
     const [profilePreview, setProfilePreview] = useState<string|null>(null)
 
     const [profile, setProfile] = useState<ProfileT>({
-        name: user.name || '',
-        email: user.email || ''
+        name: user?.name || '',
+        email: user?.email || ''
     });
 
     const [isEditing, setIsEditing] = useState<ProfileEditT>({
@@ -42,8 +42,8 @@ function ProfileModal ({
     })  
 
     const hasChanges = 
-        profile.name !== user.name ||
-        profile.email !== user.email ||
+        profile.name !== user?.name ||
+        profile.email !== user?.email ||
         profileBlob
 
 
@@ -55,11 +55,11 @@ function ProfileModal ({
     const handleUpdateProfile = () => {
         const formData = new FormData();
         try {
-            if (profile.name !== user.name) {
+            if (profile.name !== user?.name) {
                 formData.append('name', profile.name);
             }
 
-            if (profile.email !== user.email) {
+            if (profile.email !== user?.email) {
                 formData.append('email', profile.email);
             }
 
@@ -90,8 +90,8 @@ function ProfileModal ({
             <div className="flex flex-col items-center gap-[0.5rem] w-full">
 
                 <ProfilePicture
-                    profileUrl={user.profile_url}
-                    name={user.name}
+                    profileUrl={user?.profile_url}
+                    name={user?.name}
                     setProfileBlob={setProfileBlob}
                     setProfilePreview={setProfilePreview}
                     profileBlob={profileBlob}
@@ -128,7 +128,7 @@ function ProfileModal ({
                                         }));
                                         setProfile(prev => ({
                                             ...prev,
-                                            name: user.name
+                                            name: user?.name ?? prev?.name
                                         }));
                                     }}
                                     className="flex cursor-pointer opacity-50 hover:opacity-100 active:opacity-50"
@@ -138,7 +138,7 @@ function ProfileModal ({
                             </>
                         ): (
                             <>
-                                <span className="text-sm text-[#292929] font-bold">{user.name}</span>
+                                <span className="text-sm text-[#292929] font-bold">{user?.name}</span>
 
                                 <button 
                                     onClick={() => 
@@ -196,7 +196,7 @@ function ProfileModal ({
                             </>
                         ):(
                             <>
-                                <span className="text-sm text-[#292929] font-bold">{user.email}</span>
+                                <span className="text-sm text-[#292929] font-bold">{user?.email}</span>
 
                                 <button 
                                     onClick={() => {
@@ -206,7 +206,7 @@ function ProfileModal ({
                                         }));
                                         setProfile(prev => ({
                                             ...prev,
-                                            email: user.email
+                                            email: user?.email ?? prev?.email
                                         }));
                                     }}
                                     type="button" 

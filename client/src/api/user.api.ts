@@ -27,7 +27,6 @@ export const getUser = async () => {
         if (err.response?.status === 401) {
             return null;
         }
-
         throw err;
     }
 }

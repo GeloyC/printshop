@@ -5,7 +5,7 @@ import type { UserType } from '../types/user.type';
 import { useGetUser } from '../hooks/user.hooks';
 
 type UserContextType = {
-    user: UserType,
+    user: UserType | null | undefined,
     isLoading: boolean
 }
 
@@ -19,7 +19,7 @@ export const UserContextProvider = ({ children }: {children: React.ReactNode}) =
 
     return (
         <UserContext.Provider value={{ 
-            user: user ?? null,
+            user: user,
             isLoading
         }} >
             { children }
