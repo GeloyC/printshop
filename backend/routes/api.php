@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\CartItemController;
 use App\Http\Controllers\OrderController;
@@ -47,6 +48,8 @@ Route::middleware(['auth'])->group(function () {
     Route::delete("/notification/{id}", [NotificationController::class, 'deleteNotification']);
 
     Route::post("/review", [ReviewController::class, 'sendReview']);
+
+    Route::patch("/user", [UserController::class, 'update']);
 });
 
 

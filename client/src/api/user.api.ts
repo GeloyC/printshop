@@ -32,4 +32,9 @@ export const getUser = async () => {
     }
 }
 
+export const updateProfile = async (formData: FormData) => {
+    const response = await api.patch('/api/user', formData);
+    return response.data;
+}   
+
 

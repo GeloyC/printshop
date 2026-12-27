@@ -5,7 +5,7 @@ import Arrow from '/src/assets/icon/arrow-with-tail.svg?react';
 import axios, { isAxiosError } from 'axios';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { login } from '../../../api/user';
+import { login } from '../../../api/user.api';
 import LoadingSpinner from '../../ui/LoadingSpinner/LoadingSpinner';
 
 

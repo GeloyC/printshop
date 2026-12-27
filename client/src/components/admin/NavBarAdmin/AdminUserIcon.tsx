@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 
-import { logout } from '../../../api/user'
+import { logout } from '../../../api/user.api'
 
 // icons
 import Account from '/src/assets/icon/account-admin.svg?react'

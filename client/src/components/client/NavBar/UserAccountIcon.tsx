@@ -1,9 +1,10 @@
 
-import { logout } from "../../../api/user";
+import { logout } from "../../../api/user.api";
 import type { UserType } from "../../../types/user.type";
 import { type SetStateAction } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
+import { cloudflare_url } from "../../../utils/cloudflarePublicURL";
 
 
 type UserAccountIconProp = {
@@ -24,6 +25,8 @@ function UserAccountIcon ({
     closeDropdowns
 }: UserAccountIconProp) {
 
+    console.log(user);
+
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const handleLogout = useMutation({
@@ -40,10 +43,10 @@ function UserAccountIcon ({
             <button onClick={()=>{
                 setIsAccountDropdownOpen(open=>!open)
                 closeNotif()
-            }} className="flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-[10px] bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] border-2 border-[#ff6b00] shadow-lg cursor-pointer transition-all duration-200">
+            }} className="flex items-center justify-center w-[2.5rem] h-[2.5rem] rounded-full bg-[#ff6b00] hover:bg-[#cc4c02] active:bg-[#ff6b00] shadow-lg border-2 border-transparent cursor-pointer transition-all duration-200 overflow-hidden">
                 {user?.profile_url ? (
                     // add the url image from cloudinary or other cloud service provider later
-                    <img src="" alt="" />
+                    <img src={`${cloudflare_url}${user.profile_url}`} alt="" className="w-full h-full object-cover"/>
                 ):(
                     <span className="text-[16px] text-[#fff] font-bold leading-none">{user?.name.split('')[0]}</span>
                 )}

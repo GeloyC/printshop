@@ -6,7 +6,7 @@ import Check from '/src/assets/icon/check.svg?react'
 import axios from 'axios';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { registration, login } from '../../../api/user';
+import { registration, login } from '../../../api/user.api';
 import LoadingSpinner from '../../ui/LoadingSpinner/LoadingSpinner';
 
 type SignupProp = {
