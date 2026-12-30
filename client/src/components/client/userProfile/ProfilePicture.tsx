@@ -43,21 +43,21 @@ function ProfilePicture ({
     return (
         <div className="flex flex-col w-full items-center gap-[0.5rem]">
             <div className="flex flex-col items-center justify-center size-[5rem] bg-[#e6e6e6] rounded-full overflow-hidden">
-                {profileUrl
-                    ? <img src={`${cloudflare_url}${profileUrl}`} />
-                    : profilePreview 
-                        ? (
-                            <img 
-                                src={profilePreview} 
-                                alt='profile preview'
-                                className="w-full h-full object-cover"
-                            />
-                        )
+                { profilePreview 
+                    ? (
+                        <img 
+                            src={profilePreview} 
+                            alt='profile preview'
+                            className="w-full h-full object-cover"
+                        />
+                    )    
+                    : profileUrl 
+                        ? <img src={`${cloudflare_url}${profileUrl}`} />
                         : (
-                        <span className="text-2xl font-bold text-[#292929]">
-                            {name?.split('')[0].toUpperCase()}
-                        </span>
-                    )
+                            <span className="text-2xl font-bold text-[#292929]">
+                                {name?.split('')[0].toUpperCase()}
+                            </span>
+                        )
                 }
             </div>
 

@@ -112,4 +112,35 @@ class AuthController extends Controller
             'user' => $request->user(),
         ]);
     }
+
+
+    public function changePassword (Request $request) {
+        $user = auth()->user();    
+
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'new_password' => [
+                'required', 
+                'string',
+                Password::defaults(),
+                'confirmed',
+                'different:current_password'
+            ]
+        ]);
+
+        if(!Hash::check($validated['current_password'], $user->password)) {
+            return response()->json([
+                'message' => 'Current password provided is incorrect'
+            ], 422);
+        }
+
+        $user->update([
+            'password' => Hash::make($validated['new_password'])
+        ]);
+
+        return response()->json([
+            'message' => 'password updated successfully'
+        ]);
+
+    }
 }

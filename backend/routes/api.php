@@ -27,6 +27,8 @@ Route::get("/service/{slug}/configuration", [ServiceController::class, 'getConfi
 Route::get("/cart/item-count", [CartItemController::class, 'cartItemCount']);
 
 Route::middleware(['auth'])->group(function () {
+    Route::put("/auth/change-password", [AuthController::class, 'changePassword']);
+
     Route::post("/order/add-to-cart/{user_id}", [CartItemController::class, 'store']);
     Route::get("/order/cart", [CartItemController::class, 'index']);
     Route::patch("/order/cart/item/{id}/add", [CartItemController::class, 'addItemQuantity']);

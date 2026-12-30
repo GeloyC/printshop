@@ -36,4 +36,12 @@ export const updateProfile = async (formData: FormData) => {
     return response.data;
 }   
 
+export const changePassword = async (payload: {
+    current_password: string,
+    new_password: string,
+    new_password_confirmation: string
+}) => {
+    const response = await api.put('/api/auth/change-password',  payload);
+    return response.data;
+}
 

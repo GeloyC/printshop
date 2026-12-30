@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getUser, updateProfile } from "../api/user.api";
+import { changePassword, getUser, updateProfile } from "../api/user.api";
 import axios from "axios";
 
 export function useGetUser () {
@@ -43,4 +43,34 @@ export function useUpdateProfile () {
             throw err;
         }
     });
+}
+
+
+export const useChangePassword = () => {
+    const queryClient = useQueryClient();
+    
+    return useMutation({
+        mutationFn: async (payload: {
+            current_password: string,
+            new_password: string,
+            new_password_confirmation: string
+        }) => {
+            return await changePassword(payload)
+        },
+        onSuccess: () => Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['user'] })
+        ]),
+        onError: (err: unknown) => {
+            if (axios.isAxiosError(err)) {
+                if (err.response?.status === 409) {
+                    console.log('error message:', err.response.data.message);
+
+                    return;
+                }
+            } else {
+                console.log('Unexpected error:', err);
+            }
+            throw err;
+        }
+    }); 
 }
