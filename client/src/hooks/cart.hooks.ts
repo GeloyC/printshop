@@ -10,7 +10,7 @@ import type { UserType } from "../types/user.type";
 
 
 export function useAddToCart (
-    user: UserType, 
+    user: UserType | null | undefined, 
     formData: FormData, 
     files: fileItem[],
     proceedToCheckOut: ()=>void,

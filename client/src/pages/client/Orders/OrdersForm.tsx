@@ -26,42 +26,42 @@ function OrdersForm ({
     const hasOrders = Array.isArray(orders) && orders.length > 0
 
     return (
-        <>
-            <div className="flex flex-1 flex-col w-full h-full py-[1rem] px-[6rem]">
+        <div className="relative flex flex-col w-full py-[1rem] px-[1rem] xl:px-[6rem]">
 
-                <div className="flex items-center justify-between w-full gap-[2rem]">
-                    <span className="text-[24px] text-[#292929] font-bold leading-none">My Orders</span>
-                    <StatusTab 
-                        setSearchParams={setSearchParams}
-                        status={status}
-                        orders={orders}
-                        orderCounts={orderCounts}
-                    />
-                </div>
+            <div className="flex items-center justify-between w-full gap-[2rem]">
+                <span className="text-[24px] text-[#292929] font-bold leading-none">My Orders</span>
 
-                {isOrderLoading ? (
-                    <div className="flex flex-1 items-center justify-center w-full">
-                        ... loading
-                    </div>
-                ) : !hasOrders ? (
-                    <div className="flex flex-1 items-center justify-center w-full">
-                        <span className="text-md text-[#292929] font-bold">
-                            {`0 results for ${status} items.`}
-                        </span>
-                    </div>
-                ) : (
-                    <div className="grid grid-cols-2 w-full gap-[0.75rem] py-[1rem]">
-                        {orders.map((order) => (
-                            <OrderItem
-                                key={order.id}
-                                // viewOrder={() => handleViewOrderData(order.id)}
-                                order={order}
-                            />
-                        ))}
-                    </div>
-                )}
+                {/* Make responsive for mobile */}
+                <StatusTab 
+                    setSearchParams={setSearchParams}
+                    status={status}
+                    orders={orders}
+                    orderCounts={orderCounts}
+                /> 
             </div>
-        </>
+
+            {isOrderLoading ? (
+                <div className="flex items-center justify-center w-full">
+                    ... loading
+                </div>
+            ) : !hasOrders ? (
+                <div className="flex items-center justify-center w-full">
+                    <span className="text-md text-[#292929] font-bold">
+                        {`0 results for ${status} items.`}
+                    </span>
+                </div>
+            ) : (
+                <div className="grid grid-cols-2 w-full gap-[0.75rem] py-[1rem]">
+                    {orders.map((order) => (
+                        <OrderItem
+                            key={order.id}
+                            // viewOrder={() => handleViewOrderData(order.id)}
+                            order={order}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
     )
 }
 

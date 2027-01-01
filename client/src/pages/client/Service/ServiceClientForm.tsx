@@ -141,6 +141,10 @@ function ServiceClientForm ({ service, configurations }: ServiceClientFormProp) 
                 {error && <Toast message={error} />}
             </div>
 
+            <div className="flex flex-col items-center justify-center px-[6rem] mt-[2rem]">
+                How it works section
+            </div>
+
 
             {blocker.state === 'blocked' &&  (
                 <ModalWrapper>

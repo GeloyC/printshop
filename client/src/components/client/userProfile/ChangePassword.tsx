@@ -37,7 +37,8 @@ function ChangePassword ({
 
         console.log('check payload: ', payload);
 
-        changePassword(payload)
+        changePassword(payload);
+        cancelChangePassword();
     }
 
     return (

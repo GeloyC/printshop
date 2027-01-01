@@ -14,7 +14,7 @@ function Orders () {
     const status = searchParams.get('status') ?? '';
 
     const { data: orders = [], isLoading:isOrderLoading } = useGetOrdersByStatus(String(status));
-    const { data: orderCountData  } = useGetOrderCount(status)
+    const { data: orderCountData  } = useGetOrderCount()
     const orderCounts = orderCountData?.counts ?? {};
 
     return <OrdersForm 

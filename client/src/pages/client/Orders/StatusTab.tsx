@@ -12,7 +12,7 @@ function StatusTab ({ setSearchParams, status,  orders, orderCounts }: StatusTab
 
 
     return (
-        <div className="flex items-center">
+        <div className="flex items-center w-full">
 
             <button onClick={() => setSearchParams({ status: '' })} 
                 className={`relative group flex items-center justify-center  p-[0.5rem] px-[1rem] gap-[0.2rem] min-w-[100px] cursor-pointer rounded-[10px] ${status === '' ? 'bg-[#ffc16b] border-b-2 border-[#ff6b00]' : 'border-b-2 border-[#fff8ec]'} transition-all duration-100`}

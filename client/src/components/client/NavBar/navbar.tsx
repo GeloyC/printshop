@@ -19,27 +19,31 @@ import CartButton from "./CartButton";
 import ServiceContainer from "./Services/ServiceContainer";
 import { useServiceNames } from "../../../hooks/service.hooks";
 import { useLoginContext } from "../../../context/loginContext";
-import { useGetCartItemCount } from "../../../hooks/cart.hooks";
 import ProfileModal from "../../modal/client/ProfileModal";
 
 function NavBar () {
 
-    const { user, isLoading } = useUserContext();
-    const {data: serviceNames = [] } = useServiceNames();
-    const { data: cartCount } = useGetCartItemCount(user?.id);
+    const { 
+        user,
+        isLoading,
+        isAccountDropdownOpen,
+        setIsAccountDropdownOpen,
+        isProfileOpen,
+        setIsProfileOpen 
+    } = useUserContext();
 
+    const {data: serviceNames = [] } = useServiceNames();
     const { loginOpen, signupOpen, handleOpenLogin, handleOpenSignup, closeModal } = useLoginContext();
 
 
     const [isServoceDropdownOpen, setIsServiceDropdownOpen] = useState<boolean>(false);
     const [isNotifDropdownOpen, setIsNotifDropdownOpen] = useState<boolean>(false);
-    const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState<boolean>(false);
-    const [isProfileModalOpen, setIsProfileModalOpen] = useState<boolean>(false);
+
+    // side bar for mobile
 
 
     const handleCloseDropdowns = () => {
         setIsNotifDropdownOpen(false);
-        setIsAccountDropdownOpen(false);
         setIsServiceDropdownOpen(false);
     }
 
@@ -49,19 +53,19 @@ function NavBar () {
             {(isNotifDropdownOpen || isAccountDropdownOpen || isServoceDropdownOpen) && (
                 <div onClick={handleCloseDropdowns} className="fixed inset-0 z-10"/>
             )}
-            <section className="sticky top-0 backdrop-blur grid grid-cols-3 w-full h-[4rem] py-[0.75rem] px-[6rem] z-20">
+            <section className="sticky top-0 backdrop-blur xl:grid xl:grid-cols-3 flex justify-between w-full items-center h-[4rem] py-[0.75rem] px-[1rem] xl:px-[6rem] z-20">
 
-                <div className="flex w-full">
-                    <Link to="/" onClick={handleCloseDropdowns} className="flex items-center bg-[#fff0d3] hover:bg-[#ffdca5] px-[0.5rem] gap-[0.3rem] rounded-[10px]">
+                <div className="hidden xl:flex xl:w-full">
+                    <Link to="/" onClick={handleCloseDropdowns} className="flex items-center bg-[#fff0d3] hover:bg-[#ffdca5] p-[0.5rem] gap-[0.3rem] rounded-[10px]">
                         <Home className="size-5" color="#cc4c02"/>
-                        <span className="text-[16px] text-[#cc4c02] font-bold">Home</span>
+                        <span className="hidden xl:flex text-[16px] text-[#cc4c02] font-bold">Home</span>
                     </Link>
                 </div>
 
 
-                <div className="flex items-center justify-center w-full h-full gap-[1rem]">
-                    <button onClick={()=>setIsServiceDropdownOpen(true)} className="relative group flex items-center h-full hover:bg-[#ffc36d] gap-[1rem] px-[1rem] rounded-[10px] text-[#272727] cursor-pointer transition-all duration-200">
-                        <span className="text-xl font-bold text-[#292929]">The Raket Print</span>
+                <div className="flex items-center justify-center h-full">
+                    <button onClick={()=>setIsServiceDropdownOpen(true)} className="relative group flex items-center h-full hover:bg-[#ffc36d] active:bg-[#ff6b00] gap-[0.5rem] xl:gap-[1rem] rounded-[10px] text-[#272727] cursor-pointer transition-all duration-200">
+                        <span className="text-xl xl:text-xl font-bold text-[#292929] text-nowrap">The Raket Print</span>
                         <Arrow className="size-6 rotate-270 -translate-y-0.5" color="#292929"/>
                     </button>
 
@@ -73,17 +77,19 @@ function NavBar () {
                     )}
                 </div>
 
+                <div className="flex xl:hidden">
+                    <NotificationButton 
+                        isNotifDropdownOpen={isNotifDropdownOpen}
+                        setIsNotifDropdownOpen={setIsNotifDropdownOpen}
+                        handleCloseDropdowns={handleCloseDropdowns}
+                        closeAccount={()=>setIsAccountDropdownOpen(false)}
+                    />
+                </div>
 
-                <div className="relative flex items-center justify-end w-full h-full">
-                    <div className="flex items-centerborder-r border-[#fff]/50 pr-[0.75rem]">
-                        <CartButton 
-                            closeDropdowns={handleCloseDropdowns}
-                            itemCount={cartCount}
-                        />
-
-                        <OrderButton 
-                            closeDropdowns={handleCloseDropdowns}
-                        />
+                <div className="relative hidden xl:flex items-center justify-end xl:w-full h-full gap-[0.5rem] xl:gap-0">
+                    <div className="flex items-center border-r border-[#fff]/50 pr-[0.75rem]">
+                        <CartButton closeDropdowns={handleCloseDropdowns}/>
+                        <OrderButton closeDropdowns={handleCloseDropdowns}/>
                         <NotificationButton 
                             isNotifDropdownOpen={isNotifDropdownOpen}
                             setIsNotifDropdownOpen={setIsNotifDropdownOpen}
@@ -91,18 +97,12 @@ function NavBar () {
                             closeAccount={()=>setIsAccountDropdownOpen(false)}
                         />
                     </div>
+                    
 
                     {isLoading ? (
                         <div className="w-[2.5rem] h-[2.5rem] bg-[#B1B2B5] rounded-[10px]" />
                     ): user ? (
-                        <UserAccountIcon 
-                            user={user}
-                            setIsAccountDropdownOpen={setIsAccountDropdownOpen}
-                            setIsProfileModalOpen={setIsProfileModalOpen}
-                            isAccountDropdownOpen={isAccountDropdownOpen}
-                            closeNotif={()=>setIsNotifDropdownOpen(false)}
-                            closeDropdowns={handleCloseDropdowns}
-                        />
+                        <UserAccountIcon />
                     ):(
                         <div className="flex items-center gap-[0.3rem]">
                             <button onClick={()=>{
@@ -121,7 +121,6 @@ function NavBar () {
                         </div>
                     )}
                 </div>
-
             </section>
 
 
@@ -143,10 +142,10 @@ function NavBar () {
                 </ModalWrapper>
             )}
 
-            {isProfileModalOpen && (
+            {isProfileOpen && (
                 <ModalWrapper>
                     <ProfileModal 
-                        setIsProfileModalOpen={setIsProfileModalOpen}
+                        setIsProfileModalOpen={setIsProfileOpen}
                     />
                 </ModalWrapper>
             )}

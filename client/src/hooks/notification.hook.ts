@@ -7,7 +7,7 @@ import {
 
 
 
-export const useGetUserNotifications = (user_id: string) => {
+export const useGetUserNotifications = (user_id: string|undefined) => {
 
     return useQuery({
         queryKey: ['notifications', user_id],

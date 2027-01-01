@@ -35,7 +35,7 @@ function NotificationButton ({
 
     return (
         <div className='relative'>
-            <button className="relative group flex items-center justify-center w-[2.5rem] h-[2.5rem] hover:bg-[#ffdca3] active:bg-transparent rounded-[10px] cursor-pointer transition-all duration-100"
+            <button className="relative group flex items-center justify-center size-[2.5rem] hover:bg-[#ffdca3] active:bg-transparent rounded-[10px] cursor-pointer transition-all duration-100"
                 onClick={()=>{
                     setIsNotifDropdownOpen(open=>!open)
                     setItemDropdownId(null)
@@ -49,7 +49,7 @@ function NotificationButton ({
                 </div>
 
                 {unreadNotificationCount >= 1 && (
-                    <div className='absolute -top-1 -left-1 h-[1.2rem] w-[1.2rem] flex items-center justify-center bg-[#ff6b00] rounded-full'>
+                    <div className='absolute bottom-2 left-4 xl:bottom-6 xl:left-6 size-[1.2rem] flex items-center justify-center bg-[#ff6b00] rounded-full'>
                         <span className='text-[#fff] text-[12px] font-bold leading-none'>{unreadNotificationCount}</span>
                     </div>
                 )}
