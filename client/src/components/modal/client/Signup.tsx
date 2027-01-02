@@ -76,21 +76,21 @@ function Signup ({
         <form onSubmit={(e)=>{
                 e.preventDefault();
                 handleRegistration.mutate();
-            }} className='fade-up grid grid-cols-2 rounded-[20px] overflow-hidden'>
-            <div className='flex items-center justify-center p-[0.5rem] bg-[#fff]'>
+            }} className='fade-up grid grid-cols-1 xl:grid-cols-2 h-full w-full xl:h-fit xl:w-fit place-items-center justify-items-center xl:rounded-[20px] overflow-hidden'>
+            <div className='hidden xl:flex items-center justify-center h-full w-full p-[0.5rem] bg-[#fff]'>
                 <div className='flex items-center justify-center w-full h-full bg-[#e6e6e6] rounded-[15px]'>
                     
                 </div>
             </div>
 
-            <div  className="relative flex flex-col items-start justify-between w-[400px] h-auto bg-[#fff] p-[2rem] gap-[2rem]">
+            <div  className="relative flex flex-col items-start justify-center w-full xl:w-[400px] h-full xl:h-fit bg-[#fff] p-[2rem] gap-[2rem]">
                 <button onClick={close} className="absolute top-3 right-3 hover:bg-[#f2f2f2] active:bg-transparent rounded-full cursor-pointer">
                     <Close className='size-7 opacity-75' />
                 </button>
 
                 <span className="text-[24px] text-[#292929] font-bold leading-none">Create an account</span>
                 
-                <div className='flex flex-col items-start w-full h-full gap-[1rem]'>
+                <div className='flex flex-col items-start w-full h-auto gap-[1rem]'>
                     {/* input fields here */}
                     <div className='flex flex-col w-full gap-[0.3rem]'>
                         <span className='text-xs font-bold text-[#404040]'>Name</span>

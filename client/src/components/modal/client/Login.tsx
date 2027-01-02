@@ -64,14 +64,14 @@ function Login ({
 
 
     return (
-        <form onSubmit={(e)=>{e.preventDefault(); handleLogin.mutate()}} className="fade-up relative flex flex-col w-[400px] h-auto bg-[#fff] p-[2rem] rounded-[15px] gap-[2rem]">
+        <form onSubmit={(e)=>{e.preventDefault(); handleLogin.mutate()}} className="fade-up relative flex flex-col justify-center w-full h-full xl:h-fit xl:w-[400px] bg-[#fff] p-[2rem] xl:rounded-[15px] gap-[2rem]">
             <button type='button' onClick={close} className="absolute top-3 right-3 cursor-pointer hover:bg-[#f2f2f2] active:bg-transparent rounded-full">
                 <Close className='size-7 opacity-75'/>
             </button>
             <span className="text-[24px] text-[#292929] font-bold leading-none">Login</span>
 
 
-            <div className='flex flex-col items-start w-full h-full gap-[1rem]'>
+            <div className='flex flex-col items-center justify-center xl:item-start w-full gap-[1rem]'>
                 {/* input fields here */}
                 <div className={`flex flex-col w-full full gap-[0.3rem] ${handleLogin.isPending && 'opacity-50'} transition-all duration-200`}>
                     <span className='text-xs font-bold text-[#404040]'>Email</span>

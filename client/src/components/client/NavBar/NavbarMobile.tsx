@@ -1,12 +1,22 @@
 import { useLocation } from 'react-router-dom';
+import { useState } from 'react';
 
 // icon
+import LoginIcon from '/src/assets/icon/login.svg?react';
+import ArrowWithTail from '/src/assets/icon/arrow-with-tail.svg?react';
+
 import { Link } from 'react-router-dom';
 import CartButton from './CartButton';
 import OrderButton from './OrderButton';
 import Home from '/src/assets/icon/home.svg?react'
 import UserAccountIcon from './UserAccountIcon';
+import ModalWrapper from '../../wrapper/ModalWrapper';
+import Signup from "../../modal/client/Signup";
+import Login from "../../modal/client/Login";
+
+// context
 import { useUserContext } from '../../../context/userContext';
+import { useLoginContext } from "../../../context/loginContext";
 
 
 function NavbarMobile () {
@@ -14,9 +24,20 @@ function NavbarMobile () {
     const location = useLocation();
     const { user, isAccountDropdownOpen, setIsAccountDropdownOpen } = useUserContext();
 
+    const { 
+        loginOpen, 
+        signupOpen, 
+        handleOpenLogin, 
+        handleOpenSignup, 
+        closeModal 
+    } = useLoginContext();
+
+    const [isNotLoggedIn, setIsNotLoggedIn] = useState<boolean>(false); 
+    
     const isHomePage = location.pathname === '/';
     const isOrdersPage = location.pathname === '/order';
     const isCartPage = location.pathname === '/cart'
+
 
     return (
         <>
@@ -31,35 +52,88 @@ function NavbarMobile () {
                         Cart
                         Account
                     */}
-                    <Link to="/" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full ${isHomePage && 'rounded-full bg-[#e6e6e6]'}`}>
+                    <Link to="/" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isHomePage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <Home className="size-6" color="#404040" />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Home</span>
                     </Link>
 
-                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full ${isOrdersPage && 'rounded-full bg-[#e6e6e6]'}`}>
+                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isOrdersPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <OrderButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Orders</span>
                     </div>
 
-                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full ${isCartPage && 'rounded-full bg-[#e6e6e6]'}`}>
+                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isCartPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <CartButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Cart</span>
                     </div>
 
-                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
-                        <UserAccountIcon />
-                        <span className='text-xs text-[#292929] font-bold leading-none'>Account</span>
-                    </div>
+                    {user ? (
+                        <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
+                            <UserAccountIcon />
+                            <span className='text-xs text-[#292929] font-bold leading-none'>Account</span>
+                        </div>
+                    ):(
+                        <button onClick={() => setIsNotLoggedIn(true)} type='button' className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
+                            <LoginIcon className="size-6" color='#292929' />
+                            <span className='text-xs text-[#292929] font-bold leading-none'>Login</span>
+                        </button>
+                    )}
                 </div>
             </div>
 
             {isAccountDropdownOpen && (
                 <>
-                    <div onClick={()=>setIsAccountDropdownOpen(open => !open)} className='fixed inset-0 bg-[#292929]/50 z-10' />
-                    <div className='fixed top-0 right-0 flex flex-col w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
+                    <div onClick={()=>setIsAccountDropdownOpen(open => !open)} className='xl:hidden fixed inset-0 bg-[#292929]/50 z-20' />
+                    <div className='fixed top-0 right-0 flex xl:hidden flex-col w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
                         
                     </div>
                 </>
+            )}
+
+            {isNotLoggedIn && (
+                <>
+                    <div onClick={()=>setIsNotLoggedIn(open => !open)} className='fixed inset-0 bg-[#292929]/50 z-20' />
+                    <div className='fixed bottom-0 flex flex-col w-full h-[25%] bg-[#fafafa] z-30 p-[1.5rem] gap-[0.5rem] rounded-t-[25px]'>
+                        <button 
+                            onClick={() => {
+                                handleOpenSignup();
+                                setIsNotLoggedIn(false);
+                            }} 
+                            className='flex items-center justify-center w-full py-[1rem] gap-[0.5rem] bg-[#ff6b00] active:bg-[#cc4c02] rounded-[15px]'
+                        >
+                            <span className='text-sm text-[#fafafa] font-bold leading-none'>Create account</span>
+                            <ArrowWithTail className="size-5" color="#fafafa" />
+                        </button>
+
+                        <button 
+                            onClick={() => {
+                                handleOpenLogin();
+                                setIsNotLoggedIn(false);
+                            }} 
+                            className='flex justify-center w-full py-[1rem] active:bg-[#e6e6e6] rounded-[15px]'
+                        >
+                            <span className='text-sm text-[#292929] font-bold leading-none'>Login instead</span>
+                        </button>
+                    </div>
+                </>
+            )}
+
+            {loginOpen && (
+                <ModalWrapper>
+                    <Login 
+                        close={closeModal}
+                        handleOpenSignup={handleOpenSignup}
+                    />
+                </ModalWrapper>
+            )}
+
+            {signupOpen && (
+                <ModalWrapper>
+                    <Signup 
+                        close={closeModal}
+                        handleOpenLogin={handleOpenLogin}
+                    />
+                </ModalWrapper>
             )}
 
         </>

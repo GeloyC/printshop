@@ -8,9 +8,9 @@ type UserContextType = {
     user: UserType | null | undefined,
     isLoading: boolean,
     isProfileOpen: boolean,
-    setIsProfileOpen: React.Dispatch<SetStateAction<boolean>>
+    setIsProfileOpen: React.Dispatch<SetStateAction<boolean>>,
     isAccountDropdownOpen: boolean,
-    setIsAccountDropdownOpen: React.Dispatch<SetStateAction<boolean>>
+    setIsAccountDropdownOpen: React.Dispatch<SetStateAction<boolean>>,
 }
 
 
@@ -30,7 +30,7 @@ export const UserContextProvider = ({ children }: {children: React.ReactNode}) =
             isProfileOpen,
             setIsProfileOpen,
             isAccountDropdownOpen,
-            setIsAccountDropdownOpen
+            setIsAccountDropdownOpen,
         }} >
             { children }
         </UserContext.Provider>

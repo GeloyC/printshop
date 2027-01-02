@@ -32,8 +32,15 @@ function NavBar () {
         setIsProfileOpen 
     } = useUserContext();
 
+    const { 
+        loginOpen, 
+        signupOpen, 
+        handleOpenLogin, 
+        handleOpenSignup, 
+        closeModal 
+    } = useLoginContext();
+
     const {data: serviceNames = [] } = useServiceNames();
-    const { loginOpen, signupOpen, handleOpenLogin, handleOpenSignup, closeModal } = useLoginContext();
 
 
     const [isServoceDropdownOpen, setIsServiceDropdownOpen] = useState<boolean>(false);
