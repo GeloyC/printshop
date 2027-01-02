@@ -51,9 +51,10 @@ function OrderItemStatus ({
 
 
     return (
-        <div className="flex items-center justify-center w-full">
+        <div className="flex w-full overflow-x-auto">
             {IsOrderDataLoading ? (
                 <div className='flex items-center w-full h-[4rem] gap-[0.5rem] bg-[#e6e6e6]/50 rounded-[5px]'>
+                    dasdasd
                 </div>
             ):statuses.map((item, index) => {
 
@@ -100,7 +101,7 @@ function OrderItemStatus ({
                         <div className="flex flex-col w-full items-start">
                             <span 
                                 className={`
-                                    text-md leading-none
+                                    text-md leading-none text-nowrap
                                     ${passed || current
                                         ? 'text-[#fafafa] font-bold' 
                                         : 'text-[#404040] font-bold group-hover:text-[#292929] transition-all duration-200' // next
@@ -109,7 +110,7 @@ function OrderItemStatus ({
                             >{item.name}</span>
                             <span 
                                 className={`
-                                    text-sm 
+                                    text-sm text-nowrap
                                     ${passed || current
                                         ? 'text-[#fafafa]' 
                                         : 'text-[#404040]' // next

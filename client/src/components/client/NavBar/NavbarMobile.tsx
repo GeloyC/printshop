@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
 // icon
@@ -25,6 +25,7 @@ import { cloudflare_url } from '../../../utils/cloudflarePublicURL';
 function NavbarMobile () {
 
     const location = useLocation();
+    const navigate = useNavigate();
     const { 
         user, 
         handleLogout, 
@@ -47,6 +48,9 @@ function NavbarMobile () {
     const isOrdersPage = location.pathname === '/order';
     const isCartPage = location.pathname === '/cart'
 
+    const navigateTo = (path: string) => {
+        navigate(path);
+    }
 
     return (
         <>
@@ -66,15 +70,15 @@ function NavbarMobile () {
                         <span className='text-xs text-[#292929] font-bold leading-none'>Home</span>
                     </Link>
 
-                    <Link to="/order" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isOrdersPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
+                    <div onClick={()=>navigateTo("/order")} className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isOrdersPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <OrderButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Orders</span>
-                    </Link>
+                    </div>
 
-                    <Link to="/cart" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isCartPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
+                    <div onClick={()=>navigateTo("/cart")} className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isCartPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <CartButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Cart</span>
-                    </Link>
+                    </div>
 
                     {user ? (
                         <div onClick={() => setIsAccountDropdownOpen(true)} className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>

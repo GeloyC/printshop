@@ -50,8 +50,10 @@ function OrderItemDetailForm ({
     }
 
     const selectedItemConfigurations: OrderItem|null = orderItems.find(item => item.id === selectedItemId) ?? null;
-    const { mutateAsync:cancelOrder, isPending:cancelOrderPending } =
-        useCancelOrder(referenceNumber, user?.id);
+    const { 
+        mutateAsync: cancelOrder, 
+        isPending:cancelOrderPending 
+    } = useCancelOrder(referenceNumber, user?.id);
 
 
     const canReview =
@@ -61,12 +63,12 @@ function OrderItemDetailForm ({
 
 
     return (
-        <div className="flex flex-col flex-1 items-start w-full p-[2rem] px-[6rem] gap-[1.5rem]">
-            <div className='flex items-start justify-between w-full'>
+        <div className="flex flex-col flex-1 items-start w-full p-[1rem] xl:p-[2rem] xl:px-[6rem] gap-[1.5rem]">
+            <div className='flex flex-col xl:flex-row items-start justify-between w-full gap-[0.5rem] xl:gap-0'>
                 <div className="flex flex-col items-start gap-[0.5rem]"> 
                     <div className="flex items-center gap-[1rem]">
-                        <HashTag className="size-8 opacity-50" color='#292929'/>
-                        <span className="text-3xl text-[#ff6b00] font-bold leading-none">{referenceNumber}</span>
+                        <HashTag className="size-5 xl:size-8 opacity-50" color='#292929'/>
+                        <span className="text-2xl xl:text-3xl text-[#ff6b00] font-bold leading-none">{referenceNumber}</span>
                     </div>
 
                     {orderData?.rfp_proof_image_url && (
@@ -125,7 +127,6 @@ function OrderItemDetailForm ({
                 IsOrderDataLoading={IsOrderDataLoading}
             />
             
-
             <FileItemsTable
                 orderItems={orderItems} 
                 openFileDetail={(id: string)=>handleSelectFileItem(id)}

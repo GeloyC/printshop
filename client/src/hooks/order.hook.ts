@@ -32,7 +32,7 @@ export function useGetOrderCount () {
 }
 
 
-export function useCancelOrder (reference_number: string|undefined, user_id: string) {
+export function useCancelOrder (reference_number: string|undefined, user_id: string | undefined) {
 
     const queryClient = useQueryClient();
 
