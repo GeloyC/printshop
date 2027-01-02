@@ -81,14 +81,14 @@ function ProfileModal ({
     }
 
     return (
-        <div className="fade-up relative flex flex-col items-center w-[400px] rounded-[15px] bg-[#fafafa] p-[1.5rem] gap-[1rem]">
+        <div className="fade-up relative flex flex-col items-center w-full h-full xl:w-[400px] xl:h-fit xl:rounded-[15px] bg-[#fafafa] p-[1.5rem] gap-[1rem]">
             <button onClick={()=>setIsProfileModalOpen(false)} className="absolute top-3 right-3 cursor-pointer flex rounded-full hover:bg-[#e6e6e6]">
                 <CloseIcon className="size-6" />
             </button>
             
             <span className="text-xl text-[#292929] font-bold leading-none">Profile</span>
 
-            <div className="flex flex-col items-center gap-[0.5rem] w-full">
+            <div className="flex flex-col items-center justify-start gap-[0.5rem] w-full h-full xl:h-fit">
 
                 {!isChangePasswordOpen ? (
                     <>
@@ -231,11 +231,11 @@ function ProfileModal ({
                             </button>
                         </div>
 
-                        <div className="flex w-full justify-end items-center mt-[0.5rem]">
+                        <div className="flex w-full justify-end items-center mt-[1rem]">
                             <button 
                                 disabled={!hasChanges}
                                 onClick={handleUpdateProfile}
-                                className={`flex p-[0.75rem] rounded-[10px] bg-[#292929] ${hasChanges ? 'hover:bg-[#141414] active:bg-[#292929]' : 'opacity-50'} px-[1rem] cursor-pointer`}
+                                className={`flex p-[0.75rem] xl:w-fit rounded-full bg-[#292929] ${hasChanges ? 'hover:bg-[#141414] active:bg-[#292929]' : 'opacity-50'} px-[1rem] cursor-pointer`}
                             >
                                 <span className="text-sm text-[#fafafa] leading-none">
                                     {updateProfileLoading

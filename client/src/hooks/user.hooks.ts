@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { changePassword, getUser, updateProfile } from "../api/user.api";
+import { changePassword, getUser, logout, updateProfile } from "../api/user.api";
 import axios from "axios";
+
 
 export function useGetUser () {
 
@@ -21,6 +22,20 @@ export function useGetUser () {
         refetchOnWindowFocus: true
     });
 };
+
+export function useLogout () {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: logout,
+        onSuccess: () => Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['user'] }),
+            queryClient.invalidateQueries({ queryKey: ['order-placed-count'] }),
+            window.location.href = "/"
+        ])
+    });
+}
+
 
 export function useUpdateProfile () {
     const queryClient = useQueryClient();

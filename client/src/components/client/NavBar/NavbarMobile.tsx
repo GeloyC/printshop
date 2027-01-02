@@ -4,6 +4,9 @@ import { useState } from 'react';
 // icon
 import LoginIcon from '/src/assets/icon/login.svg?react';
 import ArrowWithTail from '/src/assets/icon/arrow-with-tail.svg?react';
+import SettingsIcon from '/src/assets/icon/settings.svg?react';
+import DashboardIcon from '/src/assets/icon/dashboard.svg?react';
+import Cart from '/src/assets/icon/cart.svg?react'
 
 import { Link } from 'react-router-dom';
 import CartButton from './CartButton';
@@ -17,12 +20,19 @@ import Login from "../../modal/client/Login";
 // context
 import { useUserContext } from '../../../context/userContext';
 import { useLoginContext } from "../../../context/loginContext";
+import { cloudflare_url } from '../../../utils/cloudflarePublicURL';
 
 
 function NavbarMobile () {
 
     const location = useLocation();
-    const { user, isAccountDropdownOpen, setIsAccountDropdownOpen } = useUserContext();
+    const { 
+        user, 
+        handleLogout, 
+        isAccountDropdownOpen, 
+        setIsAccountDropdownOpen,
+        setIsProfileOpen,
+    } = useUserContext();
 
     const { 
         loginOpen, 
@@ -42,10 +52,10 @@ function NavbarMobile () {
     return (
         <>
             <div 
-                className="fixed bottom-4 left-1/2 -translate-x-1/2 
-                flex xl:hidden w-full h-[3.5rem] z-20 px-[0.5rem]"
+                className="fixed bottom-0 left-1/2 -translate-x-1/2 
+                flex xl:hidden w-full h-[4rem] z-20"
             >
-                <div className="grid grid-cols-4 place-items-center w-full h-full p-[0.3rem] bg-[#fafafa] shadow-xl rounded-full">
+                <div className="grid grid-cols-4 place-items-center w-full h-full p-[0.3rem] bg-[#fafafa] border-t border-[#292929]/10">
                     {/* 
                         Home
                         Orders
@@ -57,15 +67,15 @@ function NavbarMobile () {
                         <span className='text-xs text-[#292929] font-bold leading-none'>Home</span>
                     </Link>
 
-                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isOrdersPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
+                    <Link to="/order" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isOrdersPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <OrderButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Orders</span>
-                    </div>
+                    </Link>
 
-                    <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isCartPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
+                    <Link to="/cart" className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full rounded-full ${isCartPage ? 'bg-[#e6e6e6]' : 'active:bg-[#B1B2B5]'}`}>
                         <CartButton />
                         <span className='text-xs text-[#292929] font-bold leading-none'>Cart</span>
-                    </div>
+                    </Link>
 
                     {user ? (
                         <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
@@ -84,8 +94,44 @@ function NavbarMobile () {
             {isAccountDropdownOpen && (
                 <>
                     <div onClick={()=>setIsAccountDropdownOpen(open => !open)} className='xl:hidden fixed inset-0 bg-[#292929]/50 z-20' />
-                    <div className='fixed top-0 right-0 flex xl:hidden flex-col w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
-                        
+                    <div className='move-to-left lock-scrolling fixed top-0 right-0 flex xl:hidden flex-col justify-between w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
+                        <div className='flex flex-col w-full'>
+                            <div className='flex flex-col p-[1rem] w-full border-b border-[#292929]/10'>
+                                <div className='flex size-[2.5rem] mb-[0.5rem] rounded-full overflow-hidden'>
+                                    {user?.profile_url
+                                        ? (
+                                            <img src={`${cloudflare_url}${user.profile_url}`} alt="profile photo" className="w-full h-full object-cover" />
+                                        )
+                                        : (
+                                            <span className='text-[50%] text-[#292929] font-bold leading-none'>
+                                                {user?.name.split('')[0].toUpperCase()}
+                                            </span>
+                                        )
+                                    }
+                                </div>
+                                <span className='text-sm text-[#292929] font-bold'>{user?.name}</span>
+                                <span className='text-sm text-[#292929]'>{user?.email}</span>
+                            </div>
+
+                            <div className='flex flex-col w-full'>
+                                <button onClick={()=>{
+                                    setIsProfileOpen(true);
+                                    setIsAccountDropdownOpen(false);
+                                }} className='flex items-center gap-[0.5rem] p-[1rem] active:bg-[#e6e6e6]'>
+                                    <SettingsIcon className="size-5" color="#292929"/>
+                                    <span className='text-md text-[#292929] font-bold leading-none'>Profile</span>
+                                </button>
+
+                                <Link to={"/admin/orders"} className='flex items-center gap-[0.5rem] p-[1rem] active:bg-[#e6e6e6]'>
+                                    <DashboardIcon className="size-5" color="#292929"/>
+                                    <span className='text-md text-[#292929] font-bold leading-none'>Dashboard</span>
+                                </Link>
+                            </div>
+                        </div>
+
+                        <button onClick={()=>handleLogout()} className='flex p-[1rem] active:bg-[#e6e6e6]'>
+                            <span className='text-md text-[#292929] font-bold leading-none'>Sign Out</span>
+                        </button>
                     </div>
                 </>
             )}

@@ -52,6 +52,7 @@ function NavBar () {
     const handleCloseDropdowns = () => {
         setIsNotifDropdownOpen(false);
         setIsServiceDropdownOpen(false);
+        setIsAccountDropdownOpen(false);
     }
 
     

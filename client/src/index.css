@@ -5,6 +5,10 @@ body {
     font-family: "Arimo", sans-serif;
 }
 
+body:has(.lock-scrolling) {
+    overflow: hidden;
+}
+
 .thin-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 5px;
@@ -102,7 +106,7 @@ body {
 }
 
 .move-to-left {
-    animation: moveToLeft 0.5s normal forwards
+    animation: moveToLeft 0.3s ease-in-out forwards
 }
 
 

@@ -9,10 +9,10 @@ function ClientLayout () {
     return (
         <div className={`flex min-h-screen w-full flex-col items-center gap-[1rem] bg-[#fff8ec]`}>
             <NavBar />
-            <NavbarMobile />    
 
             <div className="relative flex flex-1 w-full flex-col">
                 <Outlet />
+                <NavbarMobile />    
             </div>
         </div>
     )

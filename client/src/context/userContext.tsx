@@ -1,11 +1,21 @@
 
-import { createContext, useContext, useState, type SetStateAction } from 'react';
+import { 
+    createContext, 
+    useContext, 
+    useState, 
+    type SetStateAction 
+} from 'react';
+import { useMutation, type UseMutateFunction } from '@tanstack/react-query';
 
 import type { UserType } from '../types/user.type';
-import { useGetUser } from '../hooks/user.hooks';
+import { useGetUser, useLogout } from '../hooks/user.hooks';
+
+import { logout } from '../api/user.api';
+import { useQueryClient } from '@tanstack/react-query';
 
 type UserContextType = {
     user: UserType | null | undefined,
+    handleLogout: UseMutateFunction,
     isLoading: boolean,
     isProfileOpen: boolean,
     setIsProfileOpen: React.Dispatch<SetStateAction<boolean>>,
@@ -23,9 +33,12 @@ export const UserContextProvider = ({ children }: {children: React.ReactNode}) =
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState<boolean>(false);
 
+    const { mutate: handleLogout } = useLogout();
+
     return (
         <UserContext.Provider value={{ 
             user: user,
+            handleLogout,
             isLoading,
             isProfileOpen,
             setIsProfileOpen,
