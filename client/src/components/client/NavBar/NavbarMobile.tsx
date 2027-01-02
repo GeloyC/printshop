@@ -6,7 +6,6 @@ import LoginIcon from '/src/assets/icon/login.svg?react';
 import ArrowWithTail from '/src/assets/icon/arrow-with-tail.svg?react';
 import SettingsIcon from '/src/assets/icon/settings.svg?react';
 import DashboardIcon from '/src/assets/icon/dashboard.svg?react';
-import Cart from '/src/assets/icon/cart.svg?react'
 
 import { Link } from 'react-router-dom';
 import CartButton from './CartButton';
@@ -52,7 +51,7 @@ function NavbarMobile () {
     return (
         <>
             <div 
-                className="fixed bottom-0 left-1/2 -translate-x-1/2 
+                className="sticky bottom-0  
                 flex xl:hidden w-full h-[4rem] z-20"
             >
                 <div className="grid grid-cols-4 place-items-center w-full h-full p-[0.3rem] bg-[#fafafa] border-t border-[#292929]/10">
@@ -78,7 +77,7 @@ function NavbarMobile () {
                     </Link>
 
                     {user ? (
-                        <div className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
+                        <div onClick={() => setIsAccountDropdownOpen(true)} className={`flex flex-col items-center justify-center gap-[0.2rem] w-full h-full`}>
                             <UserAccountIcon />
                             <span className='text-xs text-[#292929] font-bold leading-none'>Account</span>
                         </div>

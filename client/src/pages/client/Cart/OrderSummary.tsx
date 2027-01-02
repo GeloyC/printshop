@@ -76,30 +76,30 @@ function OrderSummary ({
 
 
     return (
-        <section className="sticky top-[5rem] flex flex-col h-fit gap-[0.5rem] rounded-[10px]">
-            <span className="text-[24px] text-[#292929] font-bold leading-none">Order summary</span>
+        <section className="sticky bottom-[4rem] xl:static xl:top-0 flex flex-col w-full bg-[#fff] xl:bg-transparent border-t border-[#292929]/20 xl:border-transparent p-[1rem] xl:p-0 z-10">
+            <span className="text-md xl:text-2xl text-[#292929] text-left font-bold leading-none">Order summary</span>
 
-            <div className="flex items-center justify-between py-[0.5rem]">
-                <span className="text-[16px] text-[#292929] opacity-80">Total ({fileQuantity}x)</span>
-                <span className="text-[16px] text-[#292929] font-bold">{currencyFormat(Number(subTotalPrice))}</span>
+            <div className="flex items-center justify-between py-[0.5rem] w-full">
+                <span className="text-sm xl:text-lg text-[#292929] opacity-80">Total ({fileQuantity}x)</span>
+                <span className="text-sm xl:text-lg text-[#292929] font-bold">{currencyFormat(Number(subTotalPrice))}</span>
             </div>
 
             <button 
                 disabled={isDisabled}
                 onClick={() => handleCheckout.mutate()} 
-                className={`flex items-center justify-center gap-[0.3rem] bg-[#ff6b00] 
+                className={`flex items-center justify-center self-end gap-[0.3rem] bg-[#ff6b00] 
                     ${isDisabled
                         ? 'opacity-50 cursor-not-allowed'
                         : 'hover:bg-[#cc4c02] active:bg-[#ff6b00] cursor-pointer'
-                    } w-full py-[0.5rem] rounded-[5px] transition-all duration-200`}
+                    } w-fit xl:w-full py-[0.5rem] px-[1rem] xl:px-0 rounded-[5px] transition-all duration-200`}
             >
                 {handleCheckout.isPending ? (
                     <>
-                        <span className="text-[16px] text-[#fff]">Confirming order </span>
+                        <span className="text-sm xl:text-md text-[#fff]">Confirming...</span>
                         <LoadingSpinner size={15} color="#FFF" />
                     </>
                 ): (
-                    <span className="text-[16px] text-[#fff]">Confirm Order</span>
+                    <span className="text-sm xl:text-md text-[#fff]">Confirm Order</span>
                 )}
             </button>
             

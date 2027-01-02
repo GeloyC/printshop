@@ -81,7 +81,7 @@ function ProfileModal ({
     }
 
     return (
-        <div className="fade-up relative flex flex-col items-center w-full h-full xl:w-[400px] xl:h-fit xl:rounded-[15px] bg-[#fafafa] p-[1.5rem] gap-[1rem]">
+        <div className="fade-up relative flex flex-col items-center w-full h-full xl:w-[400px] xl:h-fit xl:rounded-[15px] bg-[#fafafa] p-[1.5rem] gap-[1rem] z-60">
             <button onClick={()=>setIsProfileModalOpen(false)} className="absolute top-3 right-3 cursor-pointer flex rounded-full hover:bg-[#e6e6e6]">
                 <CloseIcon className="size-6" />
             </button>

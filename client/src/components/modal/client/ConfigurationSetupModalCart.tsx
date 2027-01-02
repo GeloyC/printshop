@@ -64,7 +64,7 @@ function ConfigurationSetupModalCart ({
     const { mutate: updateCartItemConfiguration, isPending: isUpdateLoading } = 
         useUpdateCartItemConfiguration(
             String(selectedItem?.id), 
-            user.id
+            user?.id
         );
 
     const configUpdated = JSON.stringify(updatedConfiguration) !== JSON.stringify(selectedItem?.configuration ?? []);
@@ -89,28 +89,30 @@ function ConfigurationSetupModalCart ({
 
 
     return (
-        <div className="fade-up flex flex-col items-center w-[600px] bg-[#FFF] p-[2rem] gap-[1rem] rounded-[15px]">
-            <span className='text-3xl text-[#292929] font-bold leading-none'>File setup</span>
+        <div className="absolute bottom-0 xl:static fade-up flex flex-col items-center w-full xl:w-[500px] h-[75%] overflow-y-auto xl:overflow-x-hidden thin-scrollbar bg-[#FFF] p-[1rem] xl:p-0 mb-[4rem] xl:mb-0 gap-[1rem] rounded-t-[15px] xl:rounded-[15px] z-50">
 
-            <div className='flex flex-col w-full '>
-                <span className='text-[14px] font-bold text-[#575757]'>File</span>
-                <div className='flex items-center gap-[0.5rem] w-full p-[1rem]  bg-[#fff0d3] rounded-[5px]'>
+            <div className='flex flex-col gap-[1rem] xl:pt-[2rem] xl:px-[2rem] w-full'>
+                <span className='text-xl xl:text-2xl text-[#292929] font-bold leading-none mt-[0.5rem]'>File setup</span>
+                <div className='flex flex-col w-full '>
+                    <span className='text-[14px] font-bold text-[#575757]'>File</span>
+                    <div className='flex items-center gap-[0.5rem] w-full p-[1rem]  bg-[#fff0d3] rounded-[5px]'>
 
-                    {
-                        selectedItem?.metadata?.file_type === 'application/pdf' 
-                            ? <PDFIcon className="size-6 shrink-0" color="#F40F02"/> 
-                            : selectedItem?.metadata?.file_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' 
-                                ? <DOCXIcon className="size-6 shrink-0" color="#1B5EBE"/>
-                                : selectedItem?.metadata?.file_type === 'image/png' 
-                                    ? <ImageIcon className='size-6 shrink-0' />
-                                    : <ImageIcon className='size-6 shrink-0' />
-                    }
-                    <span className="text-[16px] text-[#292929] font-bold leading-none w-[500px] truncate">{selectedItem?.metadata?.file_name}</span>
+                        {
+                            selectedItem?.metadata?.file_type === 'application/pdf' 
+                                ? <PDFIcon className="size-6 shrink-0" color="#F40F02"/> 
+                                : selectedItem?.metadata?.file_type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' 
+                                    ? <DOCXIcon className="size-6 shrink-0" color="#1B5EBE"/>
+                                    : selectedItem?.metadata?.file_type === 'image/png' 
+                                        ? <ImageIcon className='size-6 shrink-0' />
+                                        : <ImageIcon className='size-6 shrink-0' />
+                        }
+                        <span className="text-[16px] text-[#292929] font-bold leading-none w-[500px] truncate">{selectedItem?.metadata?.file_name}</span>
+                    </div>
                 </div>
             </div>
 
 
-            <div className="flex flex-col w-full gap-[1rem]">
+            <div className="flex flex-col w-full gap-[1rem] xl:px-[2rem] xl:py-[1rem] xl:h-[400px] xl:overflow-y-auto xl:thin-scrollbar">
                 {configurations?.configuration.map(config => 
                     <div key={config.id}>  
                         {config.type === 'checkbox' ? (
@@ -183,6 +185,7 @@ function ConfigurationSetupModalCart ({
                             <ConfigItemWrapper configLabel={config.label} configType={config.type}>
                                 <DropdownType
                                     options={config.options}
+                                    selectedFileId={selectedItem?.id ?? ''}
                                     config={config}
                                     selectedOptions={selectedOptions}
                                     setSelectedOptions={setSelectedOptions}
@@ -210,7 +213,7 @@ function ConfigurationSetupModalCart ({
                 </div>
             </div>
 
-            <div className="flex items-center justify-end w-full gap-[0.3rem] z-20">
+            <div className="flex items-center justify-end w-full gap-[0.3rem] z-20 xl:px-[2rem] xl:mb-[1rem]">
                 <button onClick={closeModal} className="p-[0.5rem] bg-[#f2f2f2] hover:bg-[#d6d6d6] active:bg-[#e6e6e6] rounded-[5px] cursor-pointer">
                     <span className="text-[#272727] px-[1rem]">Cancel</span>
                 </button>

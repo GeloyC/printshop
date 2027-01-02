@@ -1,10 +1,9 @@
-import { Outlet, useLocation } from "react-router-dom"
+import { Outlet } from "react-router-dom"
 import NavBar from "../components/client/NavBar/navbar"
 import NavbarMobile from "../components/client/NavBar/NavbarMobile";
 
 function ClientLayout () {
 
-    const location = useLocation();
 
     return (
         <div className={`flex min-h-screen w-full flex-col items-center gap-[1rem] bg-[#fff8ec]`}>
