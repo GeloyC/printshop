@@ -93,8 +93,8 @@ function NavbarMobile () {
 
             {isAccountDropdownOpen && (
                 <>
-                    <div onClick={()=>setIsAccountDropdownOpen(open => !open)} className='xl:hidden fixed inset-0 bg-[#292929]/50 z-20' />
-                    <div className='move-to-left lock-scrolling fixed top-0 right-0 flex xl:hidden flex-col justify-between w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
+                    <div onClick={()=>setIsAccountDropdownOpen(open => !open)} className='lock-scrolling xl:no-lock-scrolling xl:hidden fixed inset-0 bg-[#292929]/50 z-20' />
+                    <div className='move-to-left fixed top-0 right-0 flex xl:hidden flex-col justify-between w-[75%] h-[100dvh] bg-[#fafafa] z-30'>
                         <div className='flex flex-col w-full'>
                             <div className='flex flex-col p-[1rem] w-full border-b border-[#292929]/10'>
                                 <div className='flex size-[2.5rem] mb-[0.5rem] rounded-full overflow-hidden'>

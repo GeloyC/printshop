@@ -5,8 +5,16 @@ body {
     font-family: "Arimo", sans-serif;
 }
 
-body:has(.lock-scrolling) {
-    overflow: hidden;
+@media (max-width: 1279px) {
+    body:has(.lock-scrolling) {
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 1280px) {
+    body:has(.no-lock-scrolling) {
+        overflow: visible;
+    }
 }
 
 .thin-scrollbar::-webkit-scrollbar {

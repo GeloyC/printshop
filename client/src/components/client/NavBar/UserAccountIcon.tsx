@@ -30,7 +30,7 @@ function UserAccountIcon () {
                 </button>
 
                 {isAccountDropdownOpen && (
-                    <div className="fade-up absolute top-[2.75rem] right-0 hidden xl:flex flex-col bg-[#fff] border border-[#292929]/25 rounded-[10px] box-border shadow-lg">
+                    <div className="fade-up  absolute top-[2.75rem] right-0 hidden xl:flex flex-col bg-[#fff] border border-[#292929]/25 rounded-[10px] box-border shadow-lg">
                         <div className="flex flex-col items-start p-[1rem] gap-[0.2rem] border-b border-[#292929]/25">
                             <span className="text-nowrap text-[#292929] text-[16px] font-bold leading-none">{user?.name}</span>
                             <span className="text-[#292929] text-[14px] leading-none opacity-50">{user?.email}</span>

@@ -59,7 +59,7 @@ function NavBar () {
     return (
         <>
             {(isNotifDropdownOpen || isAccountDropdownOpen || isServoceDropdownOpen) && (
-                <div onClick={handleCloseDropdowns} className="fixed inset-0 z-10"/>
+                <div onClick={handleCloseDropdowns} className="fixed no-lock-scrolling inset-0 z-10"/>
             )}
             <section className="sticky top-0 backdrop-blur xl:grid xl:grid-cols-3 flex justify-between w-full items-center h-[4rem] py-[0.75rem] px-[1rem] xl:px-[6rem] z-20">
 
@@ -72,7 +72,7 @@ function NavBar () {
 
 
                 <div className="flex items-center justify-center h-full">
-                    <button onClick={()=>setIsServiceDropdownOpen(true)} className="relative group flex items-center h-full hover:bg-[#ffc36d] active:bg-[#ff6b00] gap-[0.5rem] xl:gap-[1rem] rounded-[10px] text-[#272727] cursor-pointer transition-all duration-200">
+                    <button onClick={()=>setIsServiceDropdownOpen(true)} className="relative group flex items-center h-full hover:bg-[#ffc36d] active:bg-[#ff6b00] gap-[0.5rem] xl:gap-[1rem] xl:px-[0.5rem] rounded-[10px] text-[#272727] cursor-pointer transition-all duration-200">
                         <span className="text-xl xl:text-xl font-bold text-[#292929] text-nowrap">The Raket Print</span>
                         <Arrow className="size-6 rotate-270 -translate-y-0.5" color="#292929"/>
                     </button>

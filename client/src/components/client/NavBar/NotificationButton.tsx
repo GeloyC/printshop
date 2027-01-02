@@ -34,7 +34,7 @@ function NotificationButton ({
     const unreadNotificationCount = notificationData.filter((notif: Notification) => notif.is_read === false).length;
 
     return (
-        <div className='relative'>
+        <div className='relative flex w-full'>
             <button className="relative group flex items-center justify-center size-[2.5rem] hover:bg-[#ffdca3] active:bg-transparent rounded-[10px] cursor-pointer transition-all duration-100"
                 onClick={()=>{
                     setIsNotifDropdownOpen(open=>!open)
@@ -56,23 +56,26 @@ function NotificationButton ({
             </button>
 
             {isNotifDropdownOpen && (
-                <div className='fade-up absolute top-[2.75rem] right-0 flex flex-col w-[400px] h-auto rounded-[5px] bg-[#fff] border border-[#404040]/25 shadow-lg'>
-                    <div className='flex w-full border-b border-[#404040]/25 p-[0.5rem]'>
-                        <span className='text-[14px] text-[#292929] font-bold leading-none'>Notification</span>
-                    </div>
+                <>
+                    <div onClick={() => setIsNotifDropdownOpen(false)} className='fixed inset-0 lock-scrolling' />
+                    <div className='fade-up fixed top-0 xl:absolute xl:top-[2.75rem] right-0 flex flex-col w-full h-[100dvh] xl:h-fit xl:w-[400px] xl:rounded-[5px] bg-[#fff] border border-[#404040]/25 shadow-lg z-20'>
+                        <div className='flex items-center justify-center w-full border-b border-[#404040]/25 h-[3rem]'>
+                            <span className='text-lg xl:text-sm text-[#292929] font-bold leading-none'>Notification</span>
+                        </div>
 
-                    <div className='flex flex-col bg-[#fff] rounded-b-[10px]'>
-                        {/* add items here */}
-                        {notificationData.map((notification: Notification) => (
-                            <NotificationItem 
-                                itemDropdownId={itemDropdownId}
-                                setItemDropdownId={setItemDropdownId}
-                                handleCloseDropdowns={handleCloseDropdowns}
-                                notification={notification}
-                            />
-                        ))}
+                        <div className='flex flex-col bg-[#fff] rounded-b-[10px] w-full'>
+                            {/* add items here */}
+                            {notificationData.map((notification: Notification) => (
+                                <NotificationItem 
+                                    itemDropdownId={itemDropdownId}
+                                    setItemDropdownId={setItemDropdownId}
+                                    handleCloseDropdowns={handleCloseDropdowns}
+                                    notification={notification}
+                                />
+                            ))}
+                        </div>
                     </div>
-                </div>
+                </>
             )}
         </div>
         
